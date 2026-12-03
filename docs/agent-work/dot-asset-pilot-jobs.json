@@ -46,6 +46,10 @@
           "fileName": "a_clean_isolated_pixel_art_icon_on_a_transparent_b.png",
           "persistentRepositoryPath": null
         },
+        "storage": {
+          "status": "pending",
+          "candidateKey": "pickup-exp/v01.png"
+        },
         "checks": [
           {
             "check": "現行と同じ用途・視点・方向になっている",
