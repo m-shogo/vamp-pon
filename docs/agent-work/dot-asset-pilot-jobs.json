@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "purpose": "候補生成を始める前に、納品形式と画面内の比較条件を揃える。記載の角度・修正方針は候補制作案。",
+  "executionScope": "candidate-only",
+  "assets": [
+    {
+      "id": "pickup-exp",
+      "type": "item",
+      "baseline": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/pickup-exp.png",
+      "referenceIds": [
+        "global:visual-style-v1"
+      ],
+      "view": "ゲーム画面と同じ正面寄り。紙面と折り角が見える固定角度。回転差分は不要。",
+      "states": [
+        "default"
+      ],
+      "deliverables": [
+        {
+          "name": "pickup-exp",
+          "sizePx": [
+            180,
+            180
+          ],
+          "count": 1,
+          "alpha": "required"
+        }
+      ],
+      "generate": "単独の折れた記憶の紙片。紙地と折り目で形を読ませる。文字・レア枠・背景は含めない。",
+      "finish": "Asepriteで紙の輪郭、折り目、発光を別々に調整。セル端は透明。",
+      "compare": "現行と同じゲーム表示サイズで、夜の地面に弾と回復瓶も配置して識別を確認。"
+    },
+    {
+      "id": "enemy-onbu",
+      "type": "enemy",
+      "baseline": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/enemy-onbu.png",
+      "referenceIds": [
+        "global:visual-style-v1"
+      ],
+      "view": "本番スプライトと同じ視点と向き。別角度や鏡像を追加しない。",
+      "layout": {
+        "sheetPx": [
+          1440,
+          1080
+        ],
+        "cellPx": [
+          180,
+          180
+        ],
+        "rowsTopToBottom": [
+          "idle",
+          "move",
+          "hurt",
+          "impact",
+          "recover",
+          "death"
+        ],
+        "framesPerRow": 8,
+        "runtimeStates": [
+          "idle",
+          "move",
+          "hurt",
+          "death"
+        ],
+        "runtimeFrameDurationMs": 100
+      },
+      "deliverables": [
+        {
+          "name": "enemy-onbu",
+          "sizePx": [
+            1440,
+            1080
+          ],
+          "count": 1,
+          "alpha": "required"
+        }
+      ],
+      "generate": "承認済みのオンブを参照。丸い墨の胴体、短い一本の芽、腕のない輪郭。初回は移動の問題セルに限る。",
+      "finish": "Asepriteでタグ・フレーム・基準位置を維持し、指定外セルを固定。シート出力時はUnityの既存スライス順を維持。",
+      "compare": "接地付近での形の読みやすさと移動の一周を確認。固定セルはピクセル比較。"
+    },
+    {
+      "id": "stage1-background",
+      "type": "background",
+      "baseline": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/stage1-background.png",
+      "referenceIds": [
+        "global:visual-style-v1"
+      ],
+      "view": "Stage1の現行カメラと縦画面。別方向の背景は初回対象外。",
+      "states": [
+        "night"
+      ],
+      "deliverables": [
+        {
+          "name": "ground-candidate",
+          "sizePx": [
+            390,
+            844
+          ],
+          "count": 1,
+          "alpha": "opaque-for-comparison"
+        }
+      ],
+      "generate": "現行画面で地面の改善箇所が確認できた場合に、夜道の地面候補を作る。敵や弾に似た強い模様、読める文字は含めない。",
+      "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
+      "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
+      "activation": "review-required"
+    }
+  ]
+}
