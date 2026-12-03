@@ -28,12 +28,92 @@
       "generate": "単独の折れた記憶の紙片。紙地と折り目で形を読ませる。文字・レア枠・背景は含めない。",
       "finish": "Asepriteで紙の輪郭、折り目、発光を別々に調整。セル端は透明。",
       "compare": "現行と同じゲーム表示サイズで、夜の地面に弾と回復瓶も配置して識別を確認。",
-      "queueStatus": "ready",
+      "queueStatus": "external-qa",
       "checks": [
         "紙片の輪郭と折り目が縮小表示で読める",
         "暗い地面で弾・回復と区別できる"
       ],
-      "progress": null
+      "progress": {
+        "state": "external-qa",
+        "candidate": {
+          "version": "v01",
+          "parentCandidate": null,
+          "generatedAt": "2026-12-03T17:57:00+09:00",
+          "chatUrl": null,
+          "chatUrlNote": "現在のチャットのURLを取得できないため未記録。生成IDとファイルIDで識別。",
+          "generationId": "44cc6027-942f-4079-ad64-9d9b3a5c468f",
+          "fileId": "file_000000006d6c820980488231f3003541",
+          "fileName": "a_clean_isolated_pixel_art_icon_on_a_transparent_b.png",
+          "persistentRepositoryPath": null
+        },
+        "checks": [
+          {
+            "check": "現行と同じ用途・視点・方向になっている",
+            "result": "UNVERIFIED",
+            "evidence": "v01は正面寄りの折れた紙片。現行画像未取得のため一致は未検証。"
+          },
+          {
+            "check": "指定外の装備・輪郭・固定箇所の見た目が維持されている",
+            "result": "UNVERIFIED",
+            "evidence": "現行画像がプロジェクトソースから確認できず比較不能。"
+          },
+          {
+            "check": "不要な文字・ロゴ・背景がない",
+            "result": "PASS",
+            "evidence": "v01の目視で文字・ロゴ・描画背景なし。"
+          },
+          {
+            "check": "納品寸法",
+            "result": "FAIL",
+            "evidence": "v01実ファイル1254×1254px、契約180×180px。"
+          },
+          {
+            "check": "透過",
+            "result": "PASS",
+            "evidence": "v01実ファイルRGBA、alpha=0の画素1380365。"
+          },
+          {
+            "check": "セル余白",
+            "result": "FAIL",
+            "evidence": "v01実ファイル左端にalpha=1の画素5個。セル端の完全透過要件を満たさない。"
+          },
+          {
+            "check": "紙片の輪郭と折り目が縮小表示で読める",
+            "result": "UNVERIFIED",
+            "evidence": "候補単体の輪郭・折り目は目視可能。実ゲーム表示サイズは未確認。"
+          },
+          {
+            "check": "暗い地面で弾・回復と区別できる",
+            "result": "UNVERIFIED",
+            "evidence": "現行の戦闘背景・弾・回復瓶との同条件比較なし。"
+          },
+          {
+            "check": "現行より発光を弱めても形が読める",
+            "result": "UNVERIFIED",
+            "evidence": "v01は周囲に目立つ光暈なし。現行との相対比較は未実施。"
+          }
+        ],
+        "nextRevision": {
+          "target": "Aseprite仕上げおよびUnity実画面比較",
+          "changes": [
+            "180×180pxの正方形セルにドット格子を整えて配置し、セル端の微小alphaノイズを除去。",
+            "紙の輪郭・折り目・発光を分離調整し、現行と同サイズの暗い地面に弾・回復瓶を並べて識別性を評価。",
+            "現行の紙の形・角度との差を確認し、発光を弱めた候補が識別できるか比較。"
+          ],
+          "preserve": [
+            "単独の折れた記憶の紙片",
+            "紙地と折り目による識別",
+            "文字・レア枠・背景なし",
+            "回転差分なし"
+          ],
+          "regenerateThisTurn": false
+        },
+        "notes": [
+          "候補1枚のみ生成。実ファイルはチャット内の生成物で、Gitへの画像保存は未実施。",
+          "GitHubの画像ファイル・画像フォルダは開いていない。プロジェクトソースから現行画像を取得できず、現行比較は外部QAへ。",
+          "現行バックログは自動生成と本番昇格を許可しないため、明示依頼とpilot作業表readyに基づく手動候補に限定。本番素材の変更・採用なし。"
+        ]
+      }
     },
     {
       "id": "enemy-onbu",
