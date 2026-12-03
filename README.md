@@ -47,6 +47,8 @@ docs/unity-u44-to-u51-app-quality-roadmap-2026-07-06.md
 
 古いprototype資料や個別Phase資料と矛盾した場合は、上記、`src/game/data/*`、現行Unity runtime、最新evidence/checkerを優先します。
 
+画像素材の制作リスト、参照画像、候補の比較手順は[ドット素材制作索引](docs/agent-work/DOT_ASSET_PRODUCTION_INDEX.md)から辿れます。
+
 ## 現在の開発状態
 
 ### Web
