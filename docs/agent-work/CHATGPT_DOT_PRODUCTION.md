@@ -126,6 +126,17 @@ node scripts/aseprite/prepare-dot-candidate.mjs pickup-exp v02 "$RAW_CANDIDATE_P
 
 Drive の現行画像を照合できても、ブラウザ版 ChatGPT の画像ツールが部分編集として処理するとは限らない。v02 ではチャットが新規描画を不適合と判断し、原本は保存されなかった。比較用の候補が取得できたときは、同じ寸法・画角に合わせ、Aseprite の `scripts/aseprite/compose-background-review.lua` に `baseline`、`candidate`、未使用の `output`、承認済みの矩形 `x`・`y`・`width`・`height` を渡す。矩形以外は現行画像を保つ。v01 の比較 PNG を使った実機試験で、矩形外の画素が変わらないことを確認した。矩形の品質と Unity 上の視認性は別途確認する。
 
+### Mac で背景候補の加工と照合をまとめて実行する
+
+Drive メタデータの SHA-256 を取得し、原本を Mac に読み戻してから実行する。
+
+```sh
+node scripts/aseprite/prepare-background-review.mjs stage1-background v06 \
+  "$RAW_CANDIDATE_PNG" "$DRIVE_SHA256" "$REVIEW_ROOT"
+```
+
+作業表の版と矩形を読み、原本の SHA-256 を確認してから縮小・合成する。比較 PNG を開き直して矩形外の差分がないことを確認し、`patch.png`、`review.png`、`processing.json` を素材 ID・版のフォルダにまとめる。同じ入力で再実行するとハッシュを照合して再利用する。実機の視認性判断は別工程。Drive の自動取得と作業表の自動更新はまだ接続していない。
+
 ## チャットで確認できる範囲
 
 この手順はChatGPTで同じメッセージを送るたびに進める。送るたびに新しいチャットになっても、作業表を読めば続きから再開できる。画像生成と目視比較はチャットで行い、実寸表示、透過、固定セルの一致、現行画像との比較など、確認手段がなければ `UNVERIFIED` とする。保存確認が済み、Asepriteの仕上げやUnityでの比較が残る候補は `external-qa` とし、必要な作業を記録する。TOPの生成、ユイの再生成保留に該当する作業、本番素材の置き換えはこの作業表の対象外。
