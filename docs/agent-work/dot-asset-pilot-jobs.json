@@ -252,8 +252,14 @@
           "verifiedAt": "2026-12-04T11:33:50+09:00"
         },
         "processing": {
-          "status": "pending",
-          "next": "不透明な縦画面背景を390×844の比較用画像に整え、同じ位置にキャラ・敵・弾・拾得物を重ねて比較する。単体透過素材用の加工処理は適用対象外。"
+          "status": "review-exported",
+          "sizePx": [390, 844],
+          "pngSha256": "06c8dd2aa11665a5f86f1ca9e105d6959cb4c63e40f87144b7917c4f3958a3d3",
+          "method": "Drive原本のSHA-256を照合後、縦横比を保って縮小し1pxクロップ。比較PNGはMacの作業領域に出力。",
+          "baselineMatch": "FAIL",
+          "observation": "生成候補は右上に街灯本体を描き、左右に側溝や壁際の植生を加えた。道路全体の暗さと描画の質感も変わり、右上の地面だけの比較にならない。",
+          "runtimeReadability": "UNVERIFIED",
+          "next": "次の候補では現行背景をプロジェクト参照に用意し、右上の地面だけを部分編集し、外側の画素を原本と一致させてからUnityで比較する。"
         },
         "approvedRun": {
           "version": "v01",
