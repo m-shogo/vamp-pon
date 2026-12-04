@@ -369,6 +369,12 @@
               "candidateHighDensitySha256": "6d0fbca07434fa82854c31605ed906a10056ac03d995e708055dfee894a8c743",
               "result": "現行とv06の通常・高密度のライブ描画を確認。両方ともプレビュー終了時の例外とアサーション失敗なし。高密度の敵と拾得物の位置が一致しなかったため、同一位置での視認性改善は判定保留。"
             },
+            "sameFrameCameraComparison": {
+              "method": "比較専用worktreeの同一フレームで、URPカメラを背景だけ切り替えて2回描画。背景以外の有効なSpriteRenderer 5件の数とワールド位置が一致。カメラ単体のためHUDは含まない。",
+              "baselineSha256": "48284e7db50b0f197c3f7af14ec04bf3f9f5a29352379d138c0a76619edb8fc0",
+              "candidateSha256": "429ba6ad3988661b3b545d24f40b83490c4b15386c009c377383a28df852a61a",
+              "result": "橙色の照明がある同一画角で背景の写り方を比較できた。参照したフレームには変更領域を横切る弾・拾得物が見当たらず、戦闘中の識別性の改善は未判定。"
+            },
             "runtimeReadability": "UNVERIFIED"
           }
         },
