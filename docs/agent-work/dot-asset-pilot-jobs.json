@@ -350,6 +350,8 @@
             "sourceSizePx": [1122, 1402]
           },
           "processing": {
+            "insideChangedPixels": 7553,
+            "patchSha256": "8fe01ad1b6fd1158c0f7454eb5a0ca5a200a8a1e5d13ef69010fa8acec672bec",
             "status": "review-exported",
             "patchPx": [80, 100],
             "sizePx": [390, 844],
