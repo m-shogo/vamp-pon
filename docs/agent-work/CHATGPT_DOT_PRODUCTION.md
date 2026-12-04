@@ -3,7 +3,7 @@
 ## 毎回送る固定メッセージ
 
 ```text
-ヨルノシルベの候補素材制作を続けてください。Gitの固定手順 https://github.com/m-shogo/vamp-pon/blob/main/docs/agent-work/CHATGPT_DOT_PRODUCTION.md を開き、「制作手順」に従って優先順の次の1件を、候補1枚の生成・保存確認・記録まで進めてください。対象や修正点はGitの作業表から取得してください。GitHubからPNGなどの画像ファイルは開かないでください。
+ヨルノシルベの候補制作を1件進めてください。Gitの作業表 https://github.com/m-shogo/vamp-pon/blob/main/docs/agent-work/dot-asset-pilot-jobs.json をテキストで読み、生成が承認済みの ready / revise の先頭1件から候補を1枚だけ生成してください。対象がなければ保留理由だけ報告してください。GitHubの画像ファイルは開かないでください。画像が出たら、再生成や加工をせず、そのPNG原本をGoogle Drive接続でマイドライブに yorunoshirube-<素材ID>-<候補版>.png として保存してください。同名ファイルがすでにあれば上書きせず照合してください。保存できたら素材ID・候補版とDriveファイルのリンクを返してください。保存できなければ、生成済み・保存待ちとして素材ID・候補版と止まった操作を報告してください。
 ```
 
 ## 制作手順
