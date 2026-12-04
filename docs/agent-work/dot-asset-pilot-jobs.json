@@ -232,13 +232,29 @@
       "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
       "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
       "activation": "human-approved-single-candidate",
-      "queueStatus": "ready",
+      "queueStatus": "external-qa",
       "checks": [
         "同条件でキャラ・敵・弾・拾得物が読める",
         "縦画面で切れる箇所を確認する"
       ],
       "progress": {
-        "state": "ready",
+        "state": "external-qa",
+        "candidate": {
+          "version": "v01",
+          "generationMethod": "browser ChatGPT, one-shot",
+          "sizePxObservedInChat": [852, 1846]
+        },
+        "storage": {
+          "status": "verified",
+          "provider": "google-drive",
+          "candidateKey": "yorunoshirube-stage1-background-v01.png",
+          "sha256": "55b1a93bf965eb18bf806cb6242d61742d536802eab269d70ef9b9aa713a5004",
+          "verifiedAt": "2026-12-04T11:33:50+09:00"
+        },
+        "processing": {
+          "status": "pending",
+          "next": "不透明な縦画面背景を390×844の比較用画像に整え、同じ位置にキャラ・敵・弾・拾得物を重ねて比較する。単体透過素材用の加工処理は適用対象外。"
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
