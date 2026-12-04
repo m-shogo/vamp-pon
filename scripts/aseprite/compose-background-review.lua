@@ -55,3 +55,18 @@ end
 assert(changed > 0, "candidate has no changes inside the review rectangle")
 assert(result:saveCopyAs(output), "could not write review PNG")
 print("Changed pixels inside review rectangle: " .. changed)
+
+local saved = assert(app.open(output), "could not reopen review PNG")
+assert(saved.width == baseline.width and saved.height == baseline.height, "review dimensions differ")
+local savedImage = Image(saved.spec)
+savedImage:drawSprite(saved, 1)
+local inside = 0
+for pixel in savedImage:pixels() do
+  if pixel() ~= original:getPixel(pixel.x, pixel.y) then
+    assert(pixel.x >= x and pixel.x < x + width and pixel.y >= y and pixel.y < y + height,
+      "review PNG changed pixels outside the rectangle")
+    inside = inside + 1
+  end
+end
+assert(inside > 0, "the exported review has no changes")
+print("Verified review: inside=" .. inside .. " outside=0")
