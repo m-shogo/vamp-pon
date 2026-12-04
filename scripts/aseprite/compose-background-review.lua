@@ -17,6 +17,16 @@ assert(x and y and width and height and x % 1 == 0 and y % 1 == 0 and
 local fullFrame = candidate.width == baseline.width and candidate.height == baseline.height
 assert(fullFrame or (candidate.width == width and candidate.height == height),
   "candidate must match the baseline or the review rectangle")
+local feather = tonumber(app.params.feather or "0")
+assert(feather and feather % 1 == 0 and feather >= 0 and feather * 2 < math.min(width, height),
+  "feather must be a non-negative integer smaller than half the review rectangle")
+local color = app.pixelColor
+local function blend(originalPixel, candidatePixel, weight)
+  local function channel(read)
+    return math.floor(read(originalPixel) * (1 - weight) + read(candidatePixel) * weight + 0.5)
+  end
+  return color.rgba(channel(color.rgbaR), channel(color.rgbaG), channel(color.rgbaB), channel(color.rgbaA))
+end
 local candidateX = fullFrame and x or 0
 local candidateY = fullFrame and y or 0
 
@@ -31,7 +41,12 @@ local changed = 0
 for row = y, y + height - 1 do
   for column = x, x + width - 1 do
     local pixel = edits:getPixel(candidateX + column - x, candidateY + row - y)
-    if pixel ~= original:getPixel(column, row) then
+    local old = original:getPixel(column, row)
+    if feather > 0 then
+      local edge = math.min(column - x, x + width - 1 - column, row - y, y + height - 1 - row)
+      pixel = blend(old, pixel, math.min(1, edge / feather))
+    end
+    if pixel ~= old then
       image:drawPixel(column, row, pixel)
       changed = changed + 1
     end

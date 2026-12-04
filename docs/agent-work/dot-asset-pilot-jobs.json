@@ -232,13 +232,35 @@
       "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
       "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
       "activation": "human-approved-single-candidate",
-      "queueStatus": "ready",
+      "queueStatus": "external-qa",
       "checks": [
         "同条件でキャラ・敵・弾・拾得物が読める",
         "縦画面で切れる箇所を確認する"
       ],
       "progress": {
-        "state": "ready",
+        "state": "external-qa",
+        "candidate": {
+          "version": "v03",
+          "generationMethod": "拡張が初回投稿。ChatGPTは画像ツールを使えないと返答。画像モードを手動選択した同じチャットで生成し、保存のみの追送でDriveへ保存。"
+        },
+        "storage": {
+          "status": "verified",
+          "provider": "google-drive",
+          "candidateKey": "yorunoshirube-stage1-background-v03.png",
+          "sha256": "06ae6ef62506652d870d5999a1976e63a0f01f7cea96df19ad7fd26e80622284",
+          "verifiedAt": "2026-12-04T12:29:26+09:00"
+        },
+        "processing": {
+          "status": "review-exported",
+          "sizePx": [390, 844],
+          "patchPx": [80, 100],
+          "featherPx": 8,
+          "pngSha256": "0138786ec25cccfb53e5e21843b00b2d971a9c5a6a5186adefb2759d57dd3e08",
+          "outsidePixelsUnchanged": true,
+          "observation": "矩形外と外周の画素は現行と一致。合成の境界を内側で弱めたが、パッチは周囲より均一で質感の差が残る。",
+          "runtimeReadability": "UNVERIFIED",
+          "next": "地面の質感がなじむかと、弾・拾得物の識別性を同条件で確認する。本番へ置き換えない。"
+        },
         "additionalCandidates": [
           {
             "version": "v01",
