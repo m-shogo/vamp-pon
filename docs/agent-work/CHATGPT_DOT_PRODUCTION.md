@@ -144,7 +144,16 @@ node scripts/aseprite/prepare-background-review.mjs stage1-background v06 \
   "$DRIVE_INBOX" --inbox "$REVIEW_ROOT"
 ```
 
-作業表に照合済みの Drive 原本が記録されるまでは `waiting-for-verified-storage`、記録済みの原本がフォルダに届くまでは `waiting-for-inbox-file` を返す。ファイルが届いたら実データの SHA-256 を照合して加工する。Drive 接続から原本を取得して Mac 上で v06 を加工する手順は確認済み。末尾に `--record` を付けると、加工後にローカルの作業表へ加工の証跡を追記する。既存の証跡と値が食い違えば更新せず、同じ値での再実行では差分を作らない。GitHub への公開は通常の PR 経由。Drive の新規保存を検知して自動取得・起動する部分は未接続。
+作業表に照合済みの Drive 原本が記録されるまでは `waiting-for-verified-storage`、記録済みの原本がフォルダに届くまでは `waiting-for-inbox-file` を返す。ファイルが届いたら実データの SHA-256 を照合して加工する。Drive 接続から原本を取得して Mac 上で v06 を加工する手順は確認済み。末尾に `--record` を付けると、加工後にローカルの作業表へ加工の証跡を追記する。既存の証跡と値が食い違えば更新せず、同じ値での再実行では差分を作らない。GitHub への公開は通常の PR 経由。
+
+読み取り専用 Drive OAuth アクセストークンを `BACKGROUND_DRIVE_ACCESS_TOKEN` として実行環境から供給できる場合、受け渡しフォルダを経由せずに一回の確認・加工を実行できる。
+
+```sh
+node scripts/aseprite/prepare-background-review.mjs stage1-background "$CANDIDATE_VERSION" \
+  "$DRIVE_FOLDER_ID" --drive "$REVIEW_ROOT" --record
+```
+
+指定フォルダ内で作業表と完全一致する名前を確認する。まだ保存されていなければ `waiting-for-drive-file`、同名が複数ならエラーを返す。単一の PNG のバイト数と SHA-256 を Drive の値と照合し、加工と作業表への記録まで実行する。トークンの更新と定期起動は実行環境で設定する。トークンは引数や作業表に書かない。
 
 ## チャットで確認できる範囲
 
