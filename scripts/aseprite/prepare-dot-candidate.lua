@@ -3,6 +3,8 @@ local input = assert(app.params.input, "input PNG is required")
 local output = assert(app.params.output, "output base path is required")
 local width = tonumber(app.params.width)
 local height = tonumber(app.params.height)
+local minAlpha = tonumber(app.params["min-alpha"] or "1")
+assert(minAlpha and minAlpha >= 1 and minAlpha <= 255 and minAlpha % 1 == 0, "invalid alpha threshold")
 assert(width and width >= 3 and width % 1 == 0, "invalid cell width")
 assert(height and height >= 3 and height % 1 == 0, "invalid cell height")
 assert(input:lower():match("%.png$"), "input must be PNG")
@@ -26,6 +28,10 @@ local hasTransparent = false
 local hasVisible = false
 for pixel in source:pixels() do
   local alpha = rgbaA(pixel())
+  if alpha > 0 and alpha < minAlpha then
+    pixel(0)
+    alpha = 0
+  end
   hasTransparent = hasTransparent or alpha == 0
   hasVisible = hasVisible or alpha > 0
 end

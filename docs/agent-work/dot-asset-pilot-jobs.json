@@ -116,6 +116,37 @@
           "候補1枚のみ生成。実ファイルはチャット内の生成物で、Gitへの画像保存は未実施。",
           "GitHubの画像ファイル・画像フォルダは開いていない。プロジェクトソースから現行画像を取得できず、現行比較は外部QAへ。",
           "現行バックログは自動生成と本番昇格を許可しないため、明示依頼とpilot作業表readyに基づく手動候補に限定。本番素材の変更・採用なし。"
+        ],
+        "additionalCandidates": [
+          {
+            "version": "v02",
+            "parentCandidate": null,
+            "generatedAt": "2026-12-04T10:58:50+09:00",
+            "generationMethod": "Codex image_gen",
+            "prompt": "背景透過の単体ドット絵。斜めに傾いた折れ紙片、淡い紙色と茶色の輪郭、控えめな青緑の折り目。光暈・文字・影・枠は不要。180pxセル出力に備え透明余白を確保。",
+            "storage": {
+              "status": "verified",
+              "scope": "local-checkout",
+              "candidateKey": "pickup-exp/v02.png",
+              "path": "assets/import-staging/dot-candidates/pickup-exp/v02/original.png",
+              "sha256": "5f291cd644eedfff060eff3b66a807ebe575a61951277eb964ddf973872d5cce",
+              "verifiedAt": "2026-12-04T10:58:50+09:00"
+            },
+            "processing": {
+              "status": "review-exported",
+              "tool": "Aseprite 1.3.18.6-arm64",
+              "png": "assets/import-staging/dot-candidates/pickup-exp/v02/review.png",
+              "source": "assets/import-staging/dot-candidates/pickup-exp/v02/review.aseprite",
+              "sizePx": [
+                180,
+                180
+              ],
+              "alpha": true,
+              "fullyTransparentBorder": true,
+              "minAlpha": 8
+            },
+            "next": "現行と同サイズで暗い地面に重ね、弾・回復瓶との識別性を確認する。"
+          }
         ]
       }
     },
@@ -206,7 +237,20 @@
         "同条件でキャラ・敵・弾・拾得物が読める",
         "縦画面で切れる箇所を確認する"
       ],
-      "progress": null,
+      "progress": {
+        "state": "review-required",
+        "baselineReview": {
+          "evidence": "docs/design-targets/generated/unity-u48/batch-a/live-captures/stage1-background/stage1-background-c-night-street/screenshots/stage1-background-c-night-street--standard--high-density.png",
+          "observation": "画面右上寄りの橙色光と足元の明るい小模様が重なる辺りで、淡いシアンの弾が背景と競合しうる。静止画からの仮説。",
+          "target": "標準縦画面の右上寄りで橙色光のかかる地面。局所のコントラストを確認する。",
+          "preserve": [
+            "現行のカメラと外周",
+            "敵、弾、拾得物の位置",
+            "照明の位置とHUD"
+          ],
+          "next": "同一位置に弾と拾得物を重ねた比較で競合を確認し、再現できた範囲を地面候補にする。"
+        }
+      },
       "holdReason": "現行戦闘画面で改善が必要な地面の範囲を特定する。"
     }
   ],
