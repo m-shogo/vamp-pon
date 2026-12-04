@@ -228,7 +228,7 @@
           "alpha": "opaque-for-comparison"
         }
       ],
-      "generate": "背景全体は作らず、右上の試験領域に合成する地面パッチだけを生成する。生成前にGoogle Drive接続で参照画像 https://drive.google.com/file/d/1E-rXKw5mxeiTB4kEPiai219cd9sMX-Di/view を開き、その地面と同じ色、明るさ、粒度、暗い染みの密度に合わせる。参照は現行背景の同じ範囲を4倍に拡大したもので、模様の位置を写す必要はない。4:5の縦長、真上から見た地面。四辺に枠や明暗の境目を作らない。照明、側溝、壁、植生、キャラ、敵、弾、拾得物、HUD、文字は描かない。",
+      "generate": "背景全体は作らず、右上の試験領域に合成する地面パッチだけを生成する。投稿に添付した参照画像の地面と同じ色、明るさ、粒度、暗い染みの密度に合わせる。参照は現行背景の同じ範囲を4倍に拡大したもので、模様の位置を写す必要はない。4:5の縦長、真上から見た地面。四辺に枠や明暗の境目を作らない。照明、側溝、壁、植生、キャラ、敵、弾、拾得物、HUD、文字は描かない。",
       "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
       "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
       "activation": "human-approved-single-candidate",
@@ -332,11 +332,22 @@
           "observation": "Drive参照のSHA-256は現行PNGと一致。ブラウザ版ChatGPTは参照を取得したと報告したが、画像ツールが部分編集の代わりに新規画像を出したと判定し保存しなかった。Driveにv02の原本がないことを確認。",
           "next": "既存背景を基準に、寸法の合う地面パッチを指定範囲内だけ合成し、範囲外の画素一致を検査する。"
         },
-        "approvedRun": {
+        "candidateV05": {
           "version": "v05",
+          "status": "no-image",
+          "observation": "2026-12-04 14:09 に新規チャットへ Create image 付きで投稿し受領を確認。ブラウザ版ChatGPTは生成指示内の Google Drive 参照画像を開けないと返し、画像を出さなかった。14:15 の再依頼1回でも画像なし。Driveにv05の原本は無い（14:16 Drive接続で確認）。",
+          "next": "参照画像をDriveリンクではなく投稿へ直接添付する（拡張 0.19.0）。"
+        },
+        "approvedRun": {
+          "version": "v06",
           "count": 1,
-          "driveFileName": "yorunoshirube-stage1-background-v05.png",
-          "scope": "2026-12-04 Humanが「参照つきで試す」を選択。現行背景の同じ範囲をDrive参照として渡し、色と粒度を合わせた地面パッチを比較候補として一度生成する。採用は外部QA後に別途判断する。",
+          "driveFileName": "yorunoshirube-stage1-background-v06.png",
+          "scope": "2026-12-04 Humanが参照画像の直接添付（Attach it directly）を選択。v05 と同じ参照を投稿に添付し、色と粒度を合わせた地面パッチを比較候補として一度生成する。採用は外部QA後に別途判断する。",
+          "referenceImage": {
+            "path": "docs/agent-work/refs/yorunoshirube-stage1-background-ground-reference.png",
+            "sha256": "91d182c304eee1a8e682fd106837fd4bedd0e5e35bee5843d6eeda2ba63b2737",
+            "delivery": "Chrome拡張がGitHubから取得しSHA-256一致を確認して投稿に添付する。ChatGPTにGitHubの画像を開かせない。"
+          },
           "patch": {"x": 240, "y": 90, "width": 80, "height": 100, "basis": "390×844比較画像上の試験領域。Unityでの読みやすさは未検証。"},
           "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
         },
