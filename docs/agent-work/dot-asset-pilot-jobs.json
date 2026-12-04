@@ -232,13 +232,28 @@
       "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
       "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
       "activation": "human-approved-single-candidate",
-      "queueStatus": "ready",
+      "queueStatus": "external-qa",
       "checks": [
         "同条件でキャラ・敵・弾・拾得物が読める",
         "縦画面で切れる箇所を確認する"
       ],
       "progress": {
-        "state": "ready",
+        "state": "external-qa",
+        "candidate": {
+          "version": "v03",
+          "generationMethod": "拡張が初回投稿。ChatGPTは画像ツールを使えないと返答。画像モードを手動選択した同じチャットで生成し、保存のみの追送でDriveへ保存。"
+        },
+        "storage": {
+          "status": "verified",
+          "provider": "google-drive",
+          "candidateKey": "yorunoshirube-stage1-background-v03.png",
+          "sha256": "06ae6ef62506652d870d5999a1976e63a0f01f7cea96df19ad7fd26e80622284",
+          "verifiedAt": "2026-12-04T12:29:26+09:00"
+        },
+        "processing": {
+          "status": "pending",
+          "next": "原本を照合し、試験領域の寸法に整えて現行背景に合成する。"
+        },
         "additionalCandidates": [
           {
             "version": "v01",
