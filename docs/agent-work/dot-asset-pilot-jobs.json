@@ -232,13 +232,13 @@
       "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
       "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
       "activation": "human-approved-single-candidate",
-      "queueStatus": "ready",
+      "queueStatus": "external-qa",
       "checks": [
         "同条件でキャラ・敵・弾・拾得物が読める",
         "縦画面で切れる箇所を確認する"
       ],
       "progress": {
-        "state": "ready",
+        "state": "external-qa",
         "referenceImage": {
           "provider": "google-drive",
           "fileId": "1E-rXKw5mxeiTB4kEPiai219cd9sMX-Di",
@@ -337,6 +337,28 @@
           "status": "no-image",
           "observation": "2026-12-04 14:09 に新規チャットへ Create image 付きで投稿し受領を確認。ブラウザ版ChatGPTは生成指示内の Google Drive 参照画像を開けないと返し、画像を出さなかった。14:15 の再依頼1回でも画像なし。Driveにv05の原本は無い（14:16 Drive接続で確認）。",
           "next": "参照画像をDriveリンクではなく投稿へ直接添付する（拡張 0.19.0）。"
+        },
+        "candidateV06": {
+          "version": "v06",
+          "generation": "拡張0.19.0で参照添付指定の投稿を15:05:18 JSTに受領確認。再生成なし。",
+          "storage": {
+            "status": "verified",
+            "provider": "google-drive",
+            "candidateKey": "yorunoshirube-stage1-background-v06.png",
+            "sizeBytes": 1170175,
+            "sha256": "4a9076fadeea5a0593e1e7c42f73f27631b229a12078610c55022764ec82c7f6",
+            "sourceSizePx": [1122, 1402]
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [80, 100],
+            "sizePx": [390, 844],
+            "featherPx": 8,
+            "outsideChangedPixels": 0,
+            "pngSha256": "641fcb8a5fef3c5326d26efd087b0f263b4b5c850e62c6f5f2fd71dbf13f7d8a",
+            "observation": "v04の暗く青い矩形より周囲の青紫に近く、境界も目立たない。周辺との質感差はわずかに残る。",
+            "runtimeReadability": "UNVERIFIED"
+          }
         },
         "approvedRun": {
           "version": "v06",
