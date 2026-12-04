@@ -144,7 +144,7 @@ node scripts/aseprite/prepare-background-review.mjs stage1-background v06 \
   "$DRIVE_INBOX" --inbox "$REVIEW_ROOT"
 ```
 
-作業表に照合済みの Drive 原本が記録されるまでは `waiting-for-verified-storage`、記録済みの原本がフォルダに届くまでは `waiting-for-inbox-file` を返す。ファイルが届いたら実データの SHA-256 を照合して加工する。Drive 接続から原本を取得して Mac 上で v06 を加工する手順は確認済み。無人での取得・起動と作業表の自動更新は未接続。
+作業表に照合済みの Drive 原本が記録されるまでは `waiting-for-verified-storage`、記録済みの原本がフォルダに届くまでは `waiting-for-inbox-file` を返す。ファイルが届いたら実データの SHA-256 を照合して加工する。Drive 接続から原本を取得して Mac 上で v06 を加工する手順は確認済み。末尾に `--record` を付けると、加工後にローカルの作業表へ加工の証跡を追記する。既存の証跡と値が食い違えば更新せず、同じ値での再実行では差分を作らない。GitHub への公開は通常の PR 経由。Drive の新規保存を検知して自動取得・起動する部分は未接続。
 
 ## チャットで確認できる範囲
 

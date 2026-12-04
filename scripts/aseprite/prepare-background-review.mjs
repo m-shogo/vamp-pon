@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { asepriteCandidatePaths, canExecute } from './aseprite-config.mjs';
 
@@ -10,14 +10,73 @@ const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex
 const pngName = 'review.png';
 const recordName = 'processing.json';
 
+const queuePath = join(repo, 'docs/agent-work/dot-asset-pilot-jobs.json');
+
+function recordProcessing(record) {
+  const { id, version, originalSha256, patch, featherPx } = record.recipe;
+  const key = `candidate${version.toUpperCase()}`;
+  const scratch = mkdtempSync(join(dirname(queuePath), '.processing-record-'));
+  try {
+    const original = readFileSync(queuePath, 'utf8');
+    const row = JSON.parse(original).assets.find(asset => asset.id === id);
+    const candidate = row?.progress?.[key];
+    if (row?.progress?.approvedRun?.version !== version || candidate?.storage?.status !== 'verified' ||
+        candidate.storage.sha256 !== originalSha256) {
+      throw new Error('The work table no longer identifies this verified original.');
+    }
+    const fields = {
+      status: record.status,
+      patchPx: [patch.width, patch.height],
+      featherPx,
+      outsideChangedPixels: record.outsideChangedPixels,
+      insideChangedPixels: record.insideChangedPixels,
+      pngSha256: record.reviewSha256,
+      patchSha256: record.patchSha256,
+    };
+    for (const [name, value] of Object.entries(fields)) {
+      if (candidate.processing?.[name] !== undefined &&
+          JSON.stringify(candidate.processing[name]) !== JSON.stringify(value)) {
+        throw new Error(`Existing work-table processing evidence differs at ${name}.`);
+      }
+    }
+    const missing = Object.entries(fields).filter(([name]) => candidate.processing?.[name] === undefined);
+    if (!missing.length) return 'already-recorded';
+
+    // Match the recorded candidate block without reformatting unrelated rows or QA notes.
+    const blocks = [...original.matchAll(new RegExp(`^        "${key}": \\{[\\s\\S]*?^        \\}`, 'gm'))]
+      .filter(match => match[0].includes(`"sha256": "${originalSha256}"`));
+    if (blocks.length !== 1) throw new Error('Cannot identify a unique candidate block in the work table.');
+    const [{ index, 0: before }] = blocks;
+    const additions = missing.map(([name, value]) => `            "${name}": ${JSON.stringify(value)}`).join(',\n');
+    const processing = '\n          "processing": {';
+    const after = candidate.processing
+      ? before.replace(processing + '\n', processing + '\n' + additions + ',\n')
+      : before.slice(0, -10).trimEnd() + ',' + processing + '\n' + additions + '\n          }\n        }';
+    if (after === before) throw new Error('Unsupported processing entry formatting.');
+    const next = original.slice(0, index) + after + original.slice(index + before.length);
+    const nextCandidate = JSON.parse(next).assets.find(asset => asset.id === id).progress[key];
+    if (!missing.every(([name, value]) => JSON.stringify(nextCandidate.processing?.[name]) === JSON.stringify(value))) {
+      throw new Error('Work table update did not target the expected candidate.');
+    }
+    const temporary = join(scratch, 'jobs.json');
+    writeFileSync(temporary, next);
+    if (readFileSync(queuePath, 'utf8') !== original) throw new Error('The work table changed. Retry with the latest table.');
+    renameSync(temporary, queuePath);
+    return 'updated';
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
 function run() {
-  const [id, version, source, checksumOrInbox, reviewRoot] = process.argv.slice(2);
+  const [id, version, source, checksumOrInbox, reviewRoot, recordFlag, extra] = process.argv.slice(2);
   const fromInbox = checksumOrInbox === '--inbox';
   if (!/^[a-z0-9-]+$/.test(id ?? '') || !/^v\d+$/.test(version ?? '') ||
+      extra !== undefined || (recordFlag !== undefined && (recordFlag !== '--record' || !fromInbox)) ||
       !source || (!fromInbox && !/^[a-f0-9]{64}$/.test(checksumOrInbox ?? '')) || !reviewRoot) {
-    throw new Error('Usage: node prepare-background-review.mjs <asset-id> <version> <original.png> <Drive SHA-256> <review-root> or <asset-id> <version> <inbox-dir> --inbox <review-root>');
+    throw new Error('Usage: node prepare-background-review.mjs <asset-id> <version> <original.png> <Drive SHA-256> <review-root> or <asset-id> <version> <inbox-dir> --inbox <review-root> [--record]');
   }
-  const queue = JSON.parse(readFileSync(join(repo, 'docs/agent-work/dot-asset-pilot-jobs.json'), 'utf8'));
+  const queue = JSON.parse(readFileSync(queuePath, 'utf8'));
   const row = queue.assets.find(asset => asset.id === id);
   const approved = row?.progress?.approvedRun;
   const patch = approved?.patch;
@@ -67,7 +126,7 @@ function run() {
         record.outsideChangedPixels !== 0) {
       throw new Error('Existing output does not match the recipe or recorded hashes.');
     }
-    return { ...record, output, reused: true };
+    return { ...record, output, reused: true, ...(recordFlag && { workTable: recordProcessing(record) }) };
   }
 
   const aseprite = asepriteCandidatePaths().find(canExecute);
@@ -87,7 +146,7 @@ function run() {
       insideChangedPixels: Number(verified[1]), reviewSha256: hash(review), patchSha256: hash(patchPng) };
     writeFileSync(join(scratch, recordName), JSON.stringify(record, null, 2) + '\n');
     renameSync(scratch, output);
-    return { ...record, output, reused: false };
+    return { ...record, output, reused: false, ...(recordFlag && { workTable: recordProcessing(record) }) };
   } finally {
     if (existsSync(scratch)) rmSync(scratch, { recursive: true, force: true });
   }
