@@ -261,6 +261,12 @@
           "runtimeReadability": "UNVERIFIED",
           "next": "次の候補では現行背景をプロジェクト参照に用意し、右上の地面だけを部分編集し、外側の画素を原本と一致させてからUnityで比較する。"
         },
+        "partialEditTrial": {
+          "version": "v02",
+          "status": "rejected-before-storage",
+          "observation": "Drive参照のSHA-256は現行PNGと一致。ブラウザ版ChatGPTは参照を取得したと報告したが、画像ツールが部分編集の代わりに新規画像を出したと判定し保存しなかった。Driveにv02の原本がないことを確認。",
+          "next": "既存背景を基準に、寸法の合う地面パッチを指定範囲内だけ合成し、範囲外の画素一致を検査する。"
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
