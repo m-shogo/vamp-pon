@@ -162,7 +162,7 @@ node scripts/aseprite/prepare-background-review.mjs stage1-background "$CANDIDAT
   "$DRIVE_REMOTE" --rclone "$REVIEW_ROOT" --record
 ```
 
-`DRIVE_REMOTE` は末尾にコロンが付くリモート名。rclone が PATH にない環境では `BACKGROUND_RCLONE_BIN` に実行ファイルのパスを設定する。共有 OAuth クライアントでは Drive API の利用枠に達した応答を実機で確認した。長期運用では rclone の専用 OAuth クライアントを使える環境で再検証する。
+`DRIVE_REMOTE` は末尾にコロンが付くリモート名。rclone が PATH にない環境では `BACKGROUND_RCLONE_BIN` に実行ファイルのパスを設定する。共有 OAuth クライアントで Drive API の利用枠に達した場合は `drive-rate-limited` を返す。未保存を示す `waiting-for-drive-file` とは区別する。長期運用では rclone の専用 OAuth クライアントを使える環境で再検証する。
 
 ## チャットで確認できる範囲
 

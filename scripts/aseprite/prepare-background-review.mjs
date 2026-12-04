@@ -63,7 +63,7 @@ function fetchRcloneOriginal(remote, name) {
   const read = (command, args, limit) => execFileSync(rclone, [
     command, ...args, '--drive-scope', 'drive.readonly', '--retries', '1',
     '--low-level-retries', '4', '--contimeout', '8s', '--timeout', '30s',
-  ], { maxBuffer: limit, timeout: 45_000 });
+  ], { maxBuffer: limit, timeout: 45_000, stdio: ['ignore', 'pipe', 'pipe'] });
   const files = JSON.parse(read('lsjson', [remote, '--files-only', '--include', '/' + name,
     '--hash-type', 'SHA-256'], 1024 * 1024));
   if (!Array.isArray(files) || files.length > 1) throw new Error('Drive search did not establish a unique original.');
@@ -187,7 +187,14 @@ async function run() {
     if ((fromDrive && !/^[a-zA-Z0-9_-]+$/.test(source)) || !/^[a-zA-Z0-9_-]+\.png$/.test(approved.driveFileName ?? '')) {
       throw new Error('Invalid Drive folder ID or approved PNG name.');
     }
-    drive = fromRclone ? fetchRcloneOriginal(source, approved.driveFileName) : await fetchDriveOriginal(source, approved.driveFileName);
+    try {
+      drive = fromRclone ? fetchRcloneOriginal(source, approved.driveFileName) : await fetchDriveOriginal(source, approved.driveFileName);
+    } catch (error) {
+      if (fromRclone && /rateLimitExceeded|RATE_LIMIT_EXCEEDED|Quota exceeded/i.test(String(error.stderr ?? ''))) {
+        return { id, version, status: 'drive-rate-limited' };
+      }
+      throw error;
+    }
     if (!drive) return { id, version, status: 'waiting-for-drive-file' };
   }
   const expectedSha256 = drive?.storage.sha256 ?? (fromInbox ? recorded.sha256 : checksumOrInbox);
