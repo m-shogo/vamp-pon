@@ -251,8 +251,15 @@
           "verifiedAt": "2026-12-04T12:29:26+09:00"
         },
         "processing": {
-          "status": "pending",
-          "next": "原本を照合し、試験領域の寸法に整えて現行背景に合成する。"
+          "status": "review-exported",
+          "sizePx": [390, 844],
+          "patchPx": [80, 100],
+          "featherPx": 8,
+          "pngSha256": "0138786ec25cccfb53e5e21843b00b2d971a9c5a6a5186adefb2759d57dd3e08",
+          "outsidePixelsUnchanged": true,
+          "observation": "矩形外と外周の画素は現行と一致。合成の境界を内側で弱めたが、パッチは周囲より均一で質感の差が残る。",
+          "runtimeReadability": "UNVERIFIED",
+          "next": "地面の質感がなじむかと、弾・拾得物の識別性を同条件で確認する。本番へ置き換えない。"
         },
         "additionalCandidates": [
           {
