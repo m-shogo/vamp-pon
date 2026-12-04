@@ -155,6 +155,15 @@ node scripts/aseprite/prepare-background-review.mjs stage1-background "$CANDIDAT
 
 指定フォルダ内で作業表と完全一致する名前を確認する。まだ保存されていなければ `waiting-for-drive-file`、同名が複数ならエラーを返す。単一の PNG のバイト数と SHA-256 を Drive の値と照合し、加工と作業表への記録まで実行する。トークンの更新と定期起動は実行環境で設定する。トークンは引数や作業表に書かない。
 
+Mac で読み取り専用の rclone 接続を認証済みなら、トークンは rclone が管理する。保存先フォルダを root に設定したリモートを使う。
+
+```sh
+node scripts/aseprite/prepare-background-review.mjs stage1-background "$CANDIDATE_VERSION" \
+  "$DRIVE_REMOTE" --rclone "$REVIEW_ROOT" --record
+```
+
+`DRIVE_REMOTE` は末尾にコロンが付くリモート名。rclone が PATH にない環境では `BACKGROUND_RCLONE_BIN` に実行ファイルのパスを設定する。共有 OAuth クライアントで Drive API の利用枠に達した場合は `drive-rate-limited` を返す。未保存を示す `waiting-for-drive-file` とは区別する。長期運用では rclone の専用 OAuth クライアントを使える環境で再検証する。
+
 ## チャットで確認できる範囲
 
 この手順はChatGPTで同じメッセージを送るたびに進める。送るたびに新しいチャットになっても、作業表を読めば続きから再開できる。画像生成と目視比較はチャットで行い、実寸表示、透過、固定セルの一致、現行画像との比較など、確認手段がなければ `UNVERIFIED` とする。保存確認が済み、Asepriteの仕上げやUnityでの比較が残る候補は `external-qa` とし、必要な作業を記録する。TOPの生成、ユイの再生成保留に該当する作業、本番素材の置き換えはこの作業表の対象外。

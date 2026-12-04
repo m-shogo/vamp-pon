@@ -57,6 +57,31 @@ async function fetchDriveOriginal(folder, name) {
     sizeBytes, sha256: file.sha256Checksum } };
 }
 
+function fetchRcloneOriginal(remote, name) {
+  if (!/^[a-zA-Z0-9_-]+:$/.test(remote)) throw new Error('Expected a configured rclone remote name followed by a colon.');
+  const rclone = process.env.BACKGROUND_RCLONE_BIN || 'rclone';
+  const read = (command, args, limit) => execFileSync(rclone, [
+    command, ...args, '--drive-scope', 'drive.readonly', '--retries', '1',
+    '--low-level-retries', '4', '--contimeout', '8s', '--timeout', '30s',
+  ], { maxBuffer: limit, timeout: 45_000, stdio: ['ignore', 'pipe', 'pipe'] });
+  const files = JSON.parse(read('lsjson', [remote, '--files-only', '--include', '/' + name,
+    '--hash-type', 'SHA-256'], 1024 * 1024));
+  if (!Array.isArray(files) || files.length > 1) throw new Error('Drive search did not establish a unique original.');
+  if (!files.length) return null;
+  const [file] = files;
+  const sha256 = file.Hashes?.sha256;
+  const sizeBytes = file.Size;
+  if (file.Name !== name || file.MimeType !== 'image/png' || !/^[a-f0-9]{64}$/.test(sha256 ?? '') ||
+      !Number.isSafeInteger(sizeBytes) || sizeBytes < 24 || sizeBytes > 20 * 1024 * 1024) {
+    throw new Error('Drive original has missing or invalid PNG metadata.');
+  }
+  const png = read('cat', [remote + name], sizeBytes + 64 * 1024);
+  if (png.length !== sizeBytes || createHash('sha256').update(png).digest('hex') !== sha256) {
+    throw new Error('Drive original does not match its metadata.');
+  }
+  return { png, storage: { status: 'verified', provider: 'google-drive', candidateKey: name, sizeBytes, sha256 } };
+}
+
 function recordProcessing(record, storage) {
   const { id, version, originalSha256, patch, featherPx } = record.recipe;
   const key = `candidate${version.toUpperCase()}`;
@@ -136,10 +161,11 @@ async function run() {
   const [id, version, source, checksumOrInbox, reviewRoot, recordFlag, extra] = process.argv.slice(2);
   const fromInbox = checksumOrInbox === '--inbox';
   const fromDrive = checksumOrInbox === '--drive';
+  const fromRclone = checksumOrInbox === '--rclone';
   if (!/^[a-z0-9-]+$/.test(id ?? '') || !/^v\d+$/.test(version ?? '') ||
-      extra !== undefined || (recordFlag !== undefined && (recordFlag !== '--record' || (!fromInbox && !fromDrive))) ||
-      !source || (!fromInbox && !fromDrive && !/^[a-f0-9]{64}$/.test(checksumOrInbox ?? '')) || !reviewRoot) {
-    throw new Error('Usage: node prepare-background-review.mjs <asset-id> <version> <original.png> <Drive SHA-256> <review-root> or <asset-id> <version> <inbox-dir> --inbox <review-root> [--record] or <asset-id> <version> <Drive-folder-id> --drive <review-root> [--record]');
+      extra !== undefined || (recordFlag !== undefined && (recordFlag !== '--record' || (!fromInbox && !fromDrive && !fromRclone))) ||
+      !source || (!fromInbox && !fromDrive && !fromRclone && !/^[a-f0-9]{64}$/.test(checksumOrInbox ?? '')) || !reviewRoot) {
+    throw new Error('Usage: node prepare-background-review.mjs <asset-id> <version> <original.png> <Drive SHA-256> <review-root> or <asset-id> <version> <inbox-dir> --inbox <review-root> [--record] or <asset-id> <version> <Drive-folder-id> --drive <review-root> [--record] or <asset-id> <version> <rclone-remote:> --rclone <review-root> [--record]');
   }
   const queue = JSON.parse(readFileSync(queuePath, 'utf8'));
   const row = queue.assets.find(asset => asset.id === id);
@@ -157,11 +183,18 @@ async function run() {
     return { id, version, status: 'waiting-for-verified-storage' };
   }
   let drive;
-  if (fromDrive) {
-    if (!/^[a-zA-Z0-9_-]+$/.test(source) || !/^[a-zA-Z0-9_-]+\.png$/.test(approved.driveFileName ?? '')) {
+  if (fromDrive || fromRclone) {
+    if ((fromDrive && !/^[a-zA-Z0-9_-]+$/.test(source)) || !/^[a-zA-Z0-9_-]+\.png$/.test(approved.driveFileName ?? '')) {
       throw new Error('Invalid Drive folder ID or approved PNG name.');
     }
-    drive = await fetchDriveOriginal(source, approved.driveFileName);
+    try {
+      drive = fromRclone ? fetchRcloneOriginal(source, approved.driveFileName) : await fetchDriveOriginal(source, approved.driveFileName);
+    } catch (error) {
+      if (fromRclone && /rateLimitExceeded|RATE_LIMIT_EXCEEDED|Quota exceeded/i.test(String(error.stderr ?? ''))) {
+        return { id, version, status: 'drive-rate-limited' };
+      }
+      throw error;
+    }
     if (!drive) return { id, version, status: 'waiting-for-drive-file' };
   }
   const expectedSha256 = drive?.storage.sha256 ?? (fromInbox ? recorded.sha256 : checksumOrInbox);
