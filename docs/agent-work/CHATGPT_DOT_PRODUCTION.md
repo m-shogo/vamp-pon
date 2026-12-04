@@ -135,7 +135,16 @@ node scripts/aseprite/prepare-background-review.mjs stage1-background v06 \
   "$RAW_CANDIDATE_PNG" "$DRIVE_SHA256" "$REVIEW_ROOT"
 ```
 
-作業表の版と矩形を読み、原本の SHA-256 を確認してから縮小・合成する。比較 PNG を開き直して矩形外の差分がないことを確認し、`patch.png`、`review.png`、`processing.json` を素材 ID・版のフォルダにまとめる。同じ入力で再実行するとハッシュを照合して再利用する。実機の視認性判断は別工程。Drive の自動取得と作業表の自動更新はまだ接続していない。
+作業表の版と矩形を読み、原本の SHA-256 を確認してから縮小・合成する。比較 PNG を開き直して矩形外の差分がないことを確認し、`patch.png`、`review.png`、`processing.json` を素材 ID・版のフォルダにまとめる。同じ入力で再実行するとハッシュを照合して再利用する。実機の視認性判断は別工程。
+
+Drive から取得した原本を作業表と同じファイル名で受け渡しフォルダに置いた場合は、SHA-256 をコマンドに転記せずに実行できる。
+
+```sh
+node scripts/aseprite/prepare-background-review.mjs stage1-background v06 \
+  "$DRIVE_INBOX" --inbox "$REVIEW_ROOT"
+```
+
+作業表に照合済みの Drive 原本が記録されるまでは `waiting-for-verified-storage`、記録済みの原本がフォルダに届くまでは `waiting-for-inbox-file` を返す。ファイルが届いたら実データの SHA-256 を照合して加工する。Drive 接続から原本を取得して Mac 上で v06 を加工する手順は確認済み。無人での取得・起動と作業表の自動更新は未接続。
 
 ## チャットで確認できる範囲
 
