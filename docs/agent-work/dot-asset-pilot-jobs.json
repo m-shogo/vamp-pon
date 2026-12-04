@@ -46,6 +46,10 @@
           "fileName": "a_clean_isolated_pixel_art_icon_on_a_transparent_b.png",
           "persistentRepositoryPath": null
         },
+        "storage": {
+          "status": "pending",
+          "candidateKey": "pickup-exp/v01.png"
+        },
         "checks": [
           {
             "check": "現行と同じ用途・視点・方向になっている",
@@ -112,6 +116,37 @@
           "候補1枚のみ生成。実ファイルはチャット内の生成物で、Gitへの画像保存は未実施。",
           "GitHubの画像ファイル・画像フォルダは開いていない。プロジェクトソースから現行画像を取得できず、現行比較は外部QAへ。",
           "現行バックログは自動生成と本番昇格を許可しないため、明示依頼とpilot作業表readyに基づく手動候補に限定。本番素材の変更・採用なし。"
+        ],
+        "additionalCandidates": [
+          {
+            "version": "v02",
+            "parentCandidate": null,
+            "generatedAt": "2026-12-04T10:58:50+09:00",
+            "generationMethod": "Codex image_gen",
+            "prompt": "背景透過の単体ドット絵。斜めに傾いた折れ紙片、淡い紙色と茶色の輪郭、控えめな青緑の折り目。光暈・文字・影・枠は不要。180pxセル出力に備え透明余白を確保。",
+            "storage": {
+              "status": "verified",
+              "scope": "local-checkout",
+              "candidateKey": "pickup-exp/v02.png",
+              "path": "assets/import-staging/dot-candidates/pickup-exp/v02/original.png",
+              "sha256": "5f291cd644eedfff060eff3b66a807ebe575a61951277eb964ddf973872d5cce",
+              "verifiedAt": "2026-12-04T10:58:50+09:00"
+            },
+            "processing": {
+              "status": "review-exported",
+              "tool": "Aseprite 1.3.18.6-arm64",
+              "png": "assets/import-staging/dot-candidates/pickup-exp/v02/review.png",
+              "source": "assets/import-staging/dot-candidates/pickup-exp/v02/review.aseprite",
+              "sizePx": [
+                180,
+                180
+              ],
+              "alpha": true,
+              "fullyTransparentBorder": true,
+              "minAlpha": 8
+            },
+            "next": "現行と同サイズで暗い地面に重ね、弾・回復瓶との識別性を確認する。"
+          }
         ]
       }
     },
@@ -193,17 +228,58 @@
           "alpha": "opaque-for-comparison"
         }
       ],
-      "generate": "現行画面で地面の改善箇所が確認できた場合に、夜道の地面候補を作る。敵や弾に似た強い模様、読める文字は含めない。",
+      "generate": "現行の縦画面と同じカメラで、右上の橙色光がかかる夜道の地面だけを比較用に調整する。灯りの位置と色は保ち、地面の明るい小模様の強さと密度を抑える。キャラ・敵・弾・拾得物・HUD・読める文字を画像に描かない。",
       "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
       "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
-      "activation": "review-required",
-      "queueStatus": "review-required",
+      "activation": "human-approved-single-candidate",
+      "queueStatus": "external-qa",
       "checks": [
         "同条件でキャラ・敵・弾・拾得物が読める",
         "縦画面で切れる箇所を確認する"
       ],
-      "progress": null,
-      "holdReason": "現行戦闘画面で改善が必要な地面の範囲を特定する。"
+      "progress": {
+        "state": "external-qa",
+        "candidate": {
+          "version": "v01",
+          "generationMethod": "browser ChatGPT, one-shot",
+          "sizePxObservedInChat": [852, 1846]
+        },
+        "storage": {
+          "status": "verified",
+          "provider": "google-drive",
+          "candidateKey": "yorunoshirube-stage1-background-v01.png",
+          "sha256": "55b1a93bf965eb18bf806cb6242d61742d536802eab269d70ef9b9aa713a5004",
+          "verifiedAt": "2026-12-04T11:33:50+09:00"
+        },
+        "processing": {
+          "status": "review-exported",
+          "sizePx": [390, 844],
+          "pngSha256": "06c8dd2aa11665a5f86f1ca9e105d6959cb4c63e40f87144b7917c4f3958a3d3",
+          "method": "Drive原本のSHA-256を照合後、縦横比を保って縮小し1pxクロップ。比較PNGはMacの作業領域に出力。",
+          "baselineMatch": "FAIL",
+          "observation": "生成候補は右上に街灯本体を描き、左右に側溝や壁際の植生を加えた。道路全体の暗さと描画の質感も変わり、右上の地面だけの比較にならない。",
+          "runtimeReadability": "UNVERIFIED",
+          "next": "次の候補では現行背景をプロジェクト参照に用意し、右上の地面だけを部分編集し、外側の画素を原本と一致させてからUnityで比較する。"
+        },
+        "approvedRun": {
+          "version": "v01",
+          "count": 1,
+          "driveFileName": "yorunoshirube-stage1-background-v01.png",
+          "scope": "2026-12-04 Human承認。右上の照明下の地面だけを比較候補として一度生成する。採用は外部QA後に別途判断する。",
+          "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
+        },
+        "baselineReview": {
+          "evidence": "docs/design-targets/generated/unity-u48/batch-a/live-captures/stage1-background/stage1-background-c-night-street/screenshots/stage1-background-c-night-street--standard--high-density.png",
+          "observation": "画面右上寄りの橙色光と足元の明るい小模様が重なる辺りで、淡いシアンの弾が背景と競合しうる。静止画からの仮説。",
+          "target": "標準縦画面の右上寄りで橙色光のかかる地面。局所のコントラストを確認する。",
+          "preserve": [
+            "現行のカメラと外周",
+            "敵、弾、拾得物の位置",
+            "照明の位置とHUD"
+          ],
+          "next": "原本保存後に現行と候補へ同一位置で弾と拾得物を重ね、競合が減ったか確認する。"
+        }
+      }
     }
   ],
   "commonChecks": [
