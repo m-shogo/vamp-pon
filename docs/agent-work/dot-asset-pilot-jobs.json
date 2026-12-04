@@ -362,6 +362,13 @@
               "evidenceSha256": "0751154377a06fc9603f39ebee53c3bc70bc58487e317e717a071117030c4821",
               "result": "両方で3種を見分けられた。この配置ではv06の明確な改善を確認できなかった。Unity照明、動き、重なりは未検証。"
             },
+            "runtimePreview": {
+              "environment": "Unity 6000.5.1f1、iPhone 18 Pro Simulator、iOS 27.2。U48の比較専用ビルド。候補用の枠に現行・v06をそれぞれ入れて撮影。",
+              "captureSizePx": [390, 844],
+              "baselineHighDensitySha256": "e70153455b19949cc455658dab016ceaa2c6a42b1311285993bf7d96e9ef1093",
+              "candidateHighDensitySha256": "6d0fbca07434fa82854c31605ed906a10056ac03d995e708055dfee894a8c743",
+              "result": "現行とv06の通常・高密度のライブ描画を確認。両方ともプレビュー終了時の例外とアサーション失敗なし。高密度の敵と拾得物の位置が一致しなかったため、同一位置での視認性改善は判定保留。"
+            },
             "runtimeReadability": "UNVERIFIED"
           }
         },
