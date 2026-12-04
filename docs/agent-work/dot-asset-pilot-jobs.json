@@ -228,44 +228,59 @@
           "alpha": "opaque-for-comparison"
         }
       ],
-      "generate": "現行の縦画面と同じカメラで、右上の橙色光がかかる夜道の地面だけを比較用に調整する。灯りの位置と色は保ち、地面の明るい小模様の強さと密度を抑える。キャラ・敵・弾・拾得物・HUD・読める文字を画像に描かない。",
+      "generate": "背景全体は作らず、右上の試験領域に合成する地面パッチだけを1枚生成する。4:5の縦長、真上から見た青紫寄りの暗い夜道の地面。橙色照明下でも淡いシアンの弾と競合しない、低コントラストで密度の低い細かなドット質感。照明はUnity側のため描かない。側溝、壁、植生、キャラ、敵、弾、拾得物、HUD、文字は描かない。",
       "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
       "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
       "activation": "human-approved-single-candidate",
-      "queueStatus": "external-qa",
+      "queueStatus": "ready",
       "checks": [
         "同条件でキャラ・敵・弾・拾得物が読める",
         "縦画面で切れる箇所を確認する"
       ],
       "progress": {
-        "state": "external-qa",
-        "candidate": {
-          "version": "v01",
-          "generationMethod": "browser ChatGPT, one-shot",
-          "sizePxObservedInChat": [852, 1846]
-        },
-        "storage": {
-          "status": "verified",
-          "provider": "google-drive",
-          "candidateKey": "yorunoshirube-stage1-background-v01.png",
-          "sha256": "55b1a93bf965eb18bf806cb6242d61742d536802eab269d70ef9b9aa713a5004",
-          "verifiedAt": "2026-12-04T11:33:50+09:00"
-        },
-        "processing": {
-          "status": "review-exported",
-          "sizePx": [390, 844],
-          "pngSha256": "06c8dd2aa11665a5f86f1ca9e105d6959cb4c63e40f87144b7917c4f3958a3d3",
-          "method": "Drive原本のSHA-256を照合後、縦横比を保って縮小し1pxクロップ。比較PNGはMacの作業領域に出力。",
-          "baselineMatch": "FAIL",
-          "observation": "生成候補は右上に街灯本体を描き、左右に側溝や壁際の植生を加えた。道路全体の暗さと描画の質感も変わり、右上の地面だけの比較にならない。",
-          "runtimeReadability": "UNVERIFIED",
-          "next": "次の候補では現行背景をプロジェクト参照に用意し、右上の地面だけを部分編集し、外側の画素を原本と一致させてからUnityで比較する。"
+        "state": "ready",
+        "additionalCandidates": [
+          {
+            "version": "v01",
+            "generationMethod": "browser ChatGPT, one-shot",
+            "sizePxObservedInChat": [
+              852,
+              1846
+            ],
+            "storage": {
+              "status": "verified",
+              "provider": "google-drive",
+              "candidateKey": "yorunoshirube-stage1-background-v01.png",
+              "sha256": "55b1a93bf965eb18bf806cb6242d61742d536802eab269d70ef9b9aa713a5004",
+              "verifiedAt": "2026-12-04T11:33:50+09:00"
+            },
+            "processing": {
+              "status": "review-exported",
+              "sizePx": [
+                390,
+                844
+              ],
+              "pngSha256": "06c8dd2aa11665a5f86f1ca9e105d6959cb4c63e40f87144b7917c4f3958a3d3",
+              "method": "Drive原本のSHA-256を照合後、縦横比を保って縮小し1pxクロップ。比較PNGはMacの作業領域に出力。",
+              "baselineMatch": "FAIL",
+              "observation": "生成候補は右上に街灯本体を描き、左右に側溝や壁際の植生を加えた。道路全体の暗さと描画の質感も変わり、右上の地面だけの比較にならない。",
+              "runtimeReadability": "UNVERIFIED",
+              "next": "次の候補では現行背景をプロジェクト参照に用意し、右上の地面だけを部分編集し、外側の画素を原本と一致させてからUnityで比較する。"
+            }
+          }
+        ],
+        "partialEditTrial": {
+          "version": "v02",
+          "status": "rejected-before-storage",
+          "observation": "Drive参照のSHA-256は現行PNGと一致。ブラウザ版ChatGPTは参照を取得したと報告したが、画像ツールが部分編集の代わりに新規画像を出したと判定し保存しなかった。Driveにv02の原本がないことを確認。",
+          "next": "既存背景を基準に、寸法の合う地面パッチを指定範囲内だけ合成し、範囲外の画素一致を検査する。"
         },
         "approvedRun": {
-          "version": "v01",
+          "version": "v03",
           "count": 1,
-          "driveFileName": "yorunoshirube-stage1-background-v01.png",
-          "scope": "2026-12-04 Human承認。右上の照明下の地面だけを比較候補として一度生成する。採用は外部QA後に別途判断する。",
+          "driveFileName": "yorunoshirube-stage1-background-v03.png",
+          "scope": "2026-12-04 Humanが確認待ちなしの候補検証継続を指示。右上の照明下の地面パッチだけを比較候補として一度生成する。採用は外部QA後に別途判断する。",
+          "patch": {"x": 240, "y": 90, "width": 80, "height": 100, "basis": "390×844比較画像上の試験領域。Unityでの読みやすさは未検証。"},
           "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
         },
         "baselineReview": {
