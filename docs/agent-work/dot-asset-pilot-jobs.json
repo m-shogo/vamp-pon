@@ -228,38 +228,38 @@
           "alpha": "opaque-for-comparison"
         }
       ],
-      "generate": "背景全体は作らず、右上の試験領域に合成する地面パッチだけを1枚生成する。4:5の縦長、真上から見た青紫寄りの暗い夜道の地面。橙色照明下でも淡いシアンの弾と競合しない、低コントラストで密度の低い細かなドット質感。照明はUnity側のため描かない。側溝、壁、植生、キャラ、敵、弾、拾得物、HUD、文字は描かない。",
+      "generate": "背景全体は作らず、右上の試験領域に合成する地面パッチだけを生成する。4:5の縦長、真上から見た暗い紺色の夜道の地面で、紫寄りや明るい色にしない。平らな単色にせず、2〜4px単位のごく弱い色むらと、まばらな小さい暗い染みを入れる。淡いシアンの弾と競合しない低コントラスト。端まで模様が続き、四辺に枠や明暗の境目を作らない。照明、側溝、壁、植生、キャラ、敵、弾、拾得物、HUD、文字は描かない。",
       "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
       "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
       "activation": "human-approved-single-candidate",
-      "queueStatus": "external-qa",
+      "queueStatus": "ready",
       "checks": [
         "同条件でキャラ・敵・弾・拾得物が読める",
         "縦画面で切れる箇所を確認する"
       ],
       "progress": {
-        "state": "external-qa",
-        "candidate": {
+        "state": "ready",
+        "previousCandidate": {
           "version": "v03",
-          "generationMethod": "拡張が初回投稿。ChatGPTは画像ツールを使えないと返答。画像モードを手動選択した同じチャットで生成し、保存のみの追送でDriveへ保存。"
-        },
-        "storage": {
-          "status": "verified",
-          "provider": "google-drive",
-          "candidateKey": "yorunoshirube-stage1-background-v03.png",
-          "sha256": "06ae6ef62506652d870d5999a1976e63a0f01f7cea96df19ad7fd26e80622284",
-          "verifiedAt": "2026-12-04T12:29:26+09:00"
-        },
-        "processing": {
-          "status": "review-exported",
-          "sizePx": [390, 844],
-          "patchPx": [80, 100],
-          "featherPx": 8,
-          "pngSha256": "0138786ec25cccfb53e5e21843b00b2d971a9c5a6a5186adefb2759d57dd3e08",
-          "outsidePixelsUnchanged": true,
-          "observation": "矩形外と外周の画素は現行と一致。合成の境界を内側で弱めたが、パッチは周囲より均一で質感の差が残る。",
-          "runtimeReadability": "UNVERIFIED",
-          "next": "地面の質感がなじむかと、弾・拾得物の識別性を同条件で確認する。本番へ置き換えない。"
+          "generationMethod": "拡張が初回投稿。ChatGPTは画像ツールを使えないと返答。画像モードを手動選択した同じチャットで生成し、保存のみの追送でDriveへ保存。",
+          "storage": {
+            "status": "verified",
+            "provider": "google-drive",
+            "candidateKey": "yorunoshirube-stage1-background-v03.png",
+            "sha256": "06ae6ef62506652d870d5999a1976e63a0f01f7cea96df19ad7fd26e80622284",
+            "verifiedAt": "2026-12-04T12:29:26+09:00"
+          },
+          "processing": {
+            "status": "review-exported",
+            "sizePx": [390, 844],
+            "patchPx": [80, 100],
+            "featherPx": 8,
+            "pngSha256": "0138786ec25cccfb53e5e21843b00b2d971a9c5a6a5186adefb2759d57dd3e08",
+            "outsidePixelsUnchanged": true,
+            "observation": "矩形外と外周の画素は現行と一致。合成の境界を内側で弱めたが、パッチは周囲より均一で質感の差が残る。2026-12-04 拡大比較では、周囲より明るく紫寄りの単色面で矩形が見分けられる。",
+            "runtimeReadability": "UNVERIFIED",
+            "next": "v04で色と粒度を周囲に寄せた候補と比較する。本番へ置き換えない。"
+          }
         },
         "additionalCandidates": [
           {
@@ -298,10 +298,10 @@
           "next": "既存背景を基準に、寸法の合う地面パッチを指定範囲内だけ合成し、範囲外の画素一致を検査する。"
         },
         "approvedRun": {
-          "version": "v03",
+          "version": "v04",
           "count": 1,
-          "driveFileName": "yorunoshirube-stage1-background-v03.png",
-          "scope": "2026-12-04 Humanが確認待ちなしの候補検証継続を指示。右上の照明下の地面パッチだけを比較候補として一度生成する。採用は外部QA後に別途判断する。",
+          "driveFileName": "yorunoshirube-stage1-background-v04.png",
+          "scope": "2026-12-04 Humanが拡張0.18.0の実機一周試験としてv04を1枚承認。v03で残った色と粒度の差だけを直した地面パッチを比較候補として一度生成する。採用は外部QA後に別途判断する。",
           "patch": {"x": 240, "y": 90, "width": 80, "height": 100, "basis": "390×844比較画像上の試験領域。Unityでの読みやすさは未検証。"},
           "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
         },
