@@ -228,43 +228,51 @@
           "alpha": "opaque-for-comparison"
         }
       ],
-      "generate": "背景全体は作らず、右上の試験領域に合成する地面パッチだけを生成する。4:5の縦長、真上から見た暗い紺色の夜道の地面で、紫寄りや明るい色にしない。平らな単色にせず、2〜4px単位のごく弱い色むらと、まばらな小さい暗い染みを入れる。淡いシアンの弾と競合しない低コントラスト。端まで模様が続き、四辺に枠や明暗の境目を作らない。照明、側溝、壁、植生、キャラ、敵、弾、拾得物、HUD、文字は描かない。",
+      "generate": "背景全体は作らず、右上の試験領域に合成する地面パッチだけを生成する。生成前にGoogle Drive接続で参照画像 https://drive.google.com/file/d/1E-rXKw5mxeiTB4kEPiai219cd9sMX-Di/view を開き、その地面と同じ色、明るさ、粒度、暗い染みの密度に合わせる。参照は現行背景の同じ範囲を4倍に拡大したもので、模様の位置を写す必要はない。4:5の縦長、真上から見た地面。四辺に枠や明暗の境目を作らない。照明、側溝、壁、植生、キャラ、敵、弾、拾得物、HUD、文字は描かない。",
       "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
       "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
       "activation": "human-approved-single-candidate",
-      "queueStatus": "external-qa",
+      "queueStatus": "ready",
       "checks": [
         "同条件でキャラ・敵・弾・拾得物が読める",
         "縦画面で切れる箇所を確認する"
       ],
       "progress": {
-        "state": "external-qa",
-        "candidate": {
+        "state": "ready",
+        "referenceImage": {
+          "provider": "google-drive",
+          "fileId": "1E-rXKw5mxeiTB4kEPiai219cd9sMX-Di",
+          "name": "yorunoshirube-stage1-background-ground-reference.png",
+          "sizePx": [320, 400],
+          "sha256": "91d182c304eee1a8e682fd106837fd4bedd0e5e35bee5843d6eeda2ba63b2737",
+          "source": "main の stage1-background.png から x=240, y=90, 80×100 を切り出し、Asepriteで最近傍4倍。"
+        },
+        "candidateV04": {
           "version": "v04",
           "generationMethod": "拡張0.18.1が新規チャットにCreate image付きで作業表の短い仕様を投稿し、画像1枚を生成。返答にDriveリンクがなく、拡張が同じチャットへ保存だけを1回追送してDriveへ保存。人の操作なし。",
           "chatUrl": "https://chatgpt.com/g/g-p-6a2bcee56ca481918a4bd3fe0c67256a-uansahagai/c/6b123d22-2120-83ec-a436-04f802bcd67b",
-          "sizePx": [1122, 1402]
-        },
-        "storage": {
-          "status": "verified",
-          "provider": "google-drive",
-          "candidateKey": "yorunoshirube-stage1-background-v04.png",
-          "fileSizeBytes": 1529647,
-          "sha256": "dc1fa70a7da68b378742cd5c24b33a8988623c8e6ec9769a81e6d4f3edb99903",
-          "verifiedAt": "2026-12-04T13:43:00+09:00"
-        },
-        "processing": {
-          "status": "review-exported",
-          "sizePx": [390, 844],
-          "patchPx": [80, 100],
-          "featherPx": 8,
-          "pngSha256": "b8eb013961d95dd016f261f21f8b1c39b9e4c1c9a83a0aba36d3e4bd840a1f9f",
-          "outsidePixelsUnchanged": true,
-          "method": "Drive原本をMacで読み戻し、80×100へ縮小してcompose-background-review.luaで現行背景に合成。矩形外の差分0画素をAsepriteで確認。",
-          "observation": "原本はほぼ均一な暗い紺。合成すると周囲より暗く青い面になり、v03より矩形が目立つ。指定した色むらと染みは縮小後ほとんど見えない。",
-          "baselineMatch": "FAIL",
-          "runtimeReadability": "UNVERIFIED",
-          "next": "文字の仕様だけでは周囲の色と粒度に合わない。次の候補を承認する場合は、現行背景の同じ範囲を参照として渡す方法か、Aseprite側で現行の地面から作る方法を比較する。本番へ置き換えない。"
+          "sizePx": [1122, 1402],
+          "storage": {
+            "status": "verified",
+            "provider": "google-drive",
+            "candidateKey": "yorunoshirube-stage1-background-v04.png",
+            "fileSizeBytes": 1529647,
+            "sha256": "dc1fa70a7da68b378742cd5c24b33a8988623c8e6ec9769a81e6d4f3edb99903",
+            "verifiedAt": "2026-12-04T13:43:00+09:00"
+          },
+          "processing": {
+            "status": "review-exported",
+            "sizePx": [390, 844],
+            "patchPx": [80, 100],
+            "featherPx": 8,
+            "pngSha256": "b8eb013961d95dd016f261f21f8b1c39b9e4c1c9a83a0aba36d3e4bd840a1f9f",
+            "outsidePixelsUnchanged": true,
+            "method": "Drive原本をMacで読み戻し、80×100へ縮小してcompose-background-review.luaで現行背景に合成。矩形外の差分0画素をAsepriteで確認。",
+            "observation": "原本はほぼ均一な暗い紺。合成すると周囲より暗く青い面になり、v03より矩形が目立つ。指定した色むらと染みは縮小後ほとんど見えない。",
+            "baselineMatch": "FAIL",
+            "runtimeReadability": "UNVERIFIED",
+            "next": "文字の仕様だけでは周囲の色と粒度に合わない。次の候補を承認する場合は、現行背景の同じ範囲を参照として渡す方法か、Aseprite側で現行の地面から作る方法を比較する。本番へ置き換えない。"
+          }
         },
         "previousCandidate": {
           "version": "v03",
@@ -325,10 +333,10 @@
           "next": "既存背景を基準に、寸法の合う地面パッチを指定範囲内だけ合成し、範囲外の画素一致を検査する。"
         },
         "approvedRun": {
-          "version": "v04",
+          "version": "v05",
           "count": 1,
-          "driveFileName": "yorunoshirube-stage1-background-v04.png",
-          "scope": "2026-12-04 Humanが拡張0.18.0の実機一周試験としてv04を1枚承認。v03で残った色と粒度の差だけを直した地面パッチを比較候補として一度生成する。採用は外部QA後に別途判断する。",
+          "driveFileName": "yorunoshirube-stage1-background-v05.png",
+          "scope": "2026-12-04 Humanが「参照つきで試す」を選択。現行背景の同じ範囲をDrive参照として渡し、色と粒度を合わせた地面パッチを比較候補として一度生成する。採用は外部QA後に別途判断する。",
           "patch": {"x": 240, "y": 90, "width": 80, "height": 100, "basis": "390×844比較画像上の試験領域。Unityでの読みやすさは未検証。"},
           "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
         },
