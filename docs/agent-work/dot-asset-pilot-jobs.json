@@ -357,6 +357,11 @@
             "outsideChangedPixels": 0,
             "pngSha256": "641fcb8a5fef3c5326d26efd087b0f263b4b5c850e62c6f5f2fd71dbf13f7d8a",
             "observation": "v04の暗く青い矩形より周囲の青紫に近く、境界も目立たない。周辺との質感差はわずかに残る。",
+            "staticReadability": {
+              "method": "現行とv06の390×844背景に、本番の弾・記憶片・回復瓶を同じ位置・寸法で重ねた静止画比較。",
+              "evidenceSha256": "0751154377a06fc9603f39ebee53c3bc70bc58487e317e717a071117030c4821",
+              "result": "両方で3種を見分けられた。この配置ではv06の明確な改善を確認できなかった。Unity照明、動き、重なりは未検証。"
+            },
             "runtimeReadability": "UNVERIFIED"
           }
         },
