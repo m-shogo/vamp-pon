@@ -12,16 +12,68 @@ const recordName = 'processing.json';
 
 const queuePath = join(repo, 'docs/agent-work/dot-asset-pilot-jobs.json');
 
-function recordProcessing(record) {
+async function fetchDriveOriginal(folder, name) {
+  const token = process.env.BACKGROUND_DRIVE_ACCESS_TOKEN;
+  if (!token) throw new Error('Drive read-only authorization is required.');
+  const endpoint = new URL('https://www.googleapis.com/drive/v3/files');
+  const request = async url => {
+    const response = await fetch(url, {
+      headers: { Authorization: `Bearer ${token}` },
+      redirect: 'error', signal: AbortSignal.timeout(30_000),
+    });
+    if (!response.ok) throw new Error(`Drive API returned HTTP ${response.status}.`);
+    return response;
+  };
+  endpoint.search = new URLSearchParams({
+    q: `'${folder}' in parents and name = '${name}' and trashed = false`,
+    fields: 'nextPageToken,incompleteSearch,files(id,name,mimeType,size,sha256Checksum)',
+  });
+  const { files, nextPageToken, incompleteSearch } = await (await request(endpoint)).json();
+  if (incompleteSearch || nextPageToken || !Array.isArray(files) || files.length > 1) {
+    throw new Error('Drive search did not establish a unique original.');
+  }
+  if (!files.length) return null;
+  const [file] = files;
+  const sizeBytes = Number(file.size);
+  if (file.name !== name || file.mimeType !== 'image/png' || !/^[a-zA-Z0-9_-]+$/.test(file.id ?? '') ||
+      !/^[a-f0-9]{64}$/.test(file.sha256Checksum ?? '') ||
+      !Number.isSafeInteger(sizeBytes) || sizeBytes < 24 || sizeBytes > 20 * 1024 * 1024) {
+    throw new Error('Drive original has missing or invalid PNG metadata.');
+  }
+  const media = new URL(file.id + '?alt=media', 'https://www.googleapis.com/drive/v3/files/');
+  const response = await request(media);
+  const chunks = [];
+  let received = 0;
+  for await (const chunk of response.body) {
+    received += chunk.length;
+    if (received > sizeBytes) throw new Error('Drive original exceeds its recorded size.');
+    chunks.push(chunk);
+  }
+  const png = Buffer.concat(chunks);
+  if (received !== sizeBytes || createHash('sha256').update(png).digest('hex') !== file.sha256Checksum) {
+    throw new Error('Drive original does not match its metadata.');
+  }
+  return { png, storage: { status: 'verified', provider: 'google-drive', candidateKey: name,
+    sizeBytes, sha256: file.sha256Checksum } };
+}
+
+function recordProcessing(record, storage) {
   const { id, version, originalSha256, patch, featherPx } = record.recipe;
   const key = `candidate${version.toUpperCase()}`;
   const scratch = mkdtempSync(join(dirname(queuePath), '.processing-record-'));
   try {
     const original = readFileSync(queuePath, 'utf8');
+    const publish = next => {
+      const temporary = join(scratch, 'jobs.json');
+      writeFileSync(temporary, next);
+      if (readFileSync(queuePath, 'utf8') !== original) throw new Error('The work table changed. Retry with the latest table.');
+      renameSync(temporary, queuePath);
+    };
     const row = JSON.parse(original).assets.find(asset => asset.id === id);
     const candidate = row?.progress?.[key];
-    if (row?.progress?.approvedRun?.version !== version || candidate?.storage?.status !== 'verified' ||
-        candidate.storage.sha256 !== originalSha256) {
+    if (row?.progress?.approvedRun?.version !== version || row.progress.approvedRun.count !== 1 ||
+        (candidate && (candidate.storage?.status !== 'verified' || candidate.storage.sha256 !== originalSha256)) ||
+        (!candidate && (!storage || storage.candidateKey !== row.progress.approvedRun.driveFileName))) {
       throw new Error('The work table no longer identifies this verified original.');
     }
     const fields = {
@@ -34,13 +86,28 @@ function recordProcessing(record) {
       patchSha256: record.patchSha256,
     };
     for (const [name, value] of Object.entries(fields)) {
-      if (candidate.processing?.[name] !== undefined &&
+      if (candidate?.processing?.[name] !== undefined &&
           JSON.stringify(candidate.processing[name]) !== JSON.stringify(value)) {
         throw new Error(`Existing work-table processing evidence differs at ${name}.`);
       }
     }
-    const missing = Object.entries(fields).filter(([name]) => candidate.processing?.[name] === undefined);
+    const missing = Object.entries(fields).filter(([name]) => candidate?.processing?.[name] === undefined);
     if (!missing.length) return 'already-recorded';
+
+    if (!candidate) {
+      const marker = `          "driveFileName": ${JSON.stringify(storage.candidateKey)}`;
+      const approvedStart = original.lastIndexOf('        "approvedRun": {', original.indexOf(marker));
+      if (approvedStart === -1 || original.indexOf(marker) !== original.lastIndexOf(marker)) {
+        throw new Error('Cannot locate the unique approved run in the work table.');
+      }
+      const entry = JSON.stringify({ version, storage, processing: fields }, null, 2).replaceAll('\n', '\n        ');
+      const next = original.slice(0, approvedStart) + `        "${key}": ${entry},\n` + original.slice(approvedStart);
+      if (JSON.parse(next).assets.find(asset => asset.id === id)?.progress?.[key]?.storage?.sha256 !== originalSha256) {
+        throw new Error('Work table update did not target the expected run.');
+      }
+      publish(next);
+      return 'updated';
+    }
 
     // Match the recorded candidate block without reformatting unrelated rows or QA notes.
     const blocks = [...original.matchAll(new RegExp(`^        "${key}": \\{[\\s\\S]*?^        \\}`, 'gm'))]
@@ -58,23 +125,21 @@ function recordProcessing(record) {
     if (!missing.every(([name, value]) => JSON.stringify(nextCandidate.processing?.[name]) === JSON.stringify(value))) {
       throw new Error('Work table update did not target the expected candidate.');
     }
-    const temporary = join(scratch, 'jobs.json');
-    writeFileSync(temporary, next);
-    if (readFileSync(queuePath, 'utf8') !== original) throw new Error('The work table changed. Retry with the latest table.');
-    renameSync(temporary, queuePath);
+    publish(next);
     return 'updated';
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
 }
 
-function run() {
+async function run() {
   const [id, version, source, checksumOrInbox, reviewRoot, recordFlag, extra] = process.argv.slice(2);
   const fromInbox = checksumOrInbox === '--inbox';
+  const fromDrive = checksumOrInbox === '--drive';
   if (!/^[a-z0-9-]+$/.test(id ?? '') || !/^v\d+$/.test(version ?? '') ||
-      extra !== undefined || (recordFlag !== undefined && (recordFlag !== '--record' || !fromInbox)) ||
-      !source || (!fromInbox && !/^[a-f0-9]{64}$/.test(checksumOrInbox ?? '')) || !reviewRoot) {
-    throw new Error('Usage: node prepare-background-review.mjs <asset-id> <version> <original.png> <Drive SHA-256> <review-root> or <asset-id> <version> <inbox-dir> --inbox <review-root> [--record]');
+      extra !== undefined || (recordFlag !== undefined && (recordFlag !== '--record' || (!fromInbox && !fromDrive))) ||
+      !source || (!fromInbox && !fromDrive && !/^[a-f0-9]{64}$/.test(checksumOrInbox ?? '')) || !reviewRoot) {
+    throw new Error('Usage: node prepare-background-review.mjs <asset-id> <version> <original.png> <Drive SHA-256> <review-root> or <asset-id> <version> <inbox-dir> --inbox <review-root> [--record] or <asset-id> <version> <Drive-folder-id> --drive <review-root> [--record]');
   }
   const queue = JSON.parse(readFileSync(queuePath, 'utf8'));
   const row = queue.assets.find(asset => asset.id === id);
@@ -91,14 +156,24 @@ function run() {
       recorded.candidateKey !== approved.driveFileName)) {
     return { id, version, status: 'waiting-for-verified-storage' };
   }
-  const expectedSha256 = fromInbox ? recorded.sha256 : checksumOrInbox;
+  let drive;
+  if (fromDrive) {
+    if (!/^[a-zA-Z0-9_-]+$/.test(source) || !/^[a-zA-Z0-9_-]+\.png$/.test(approved.driveFileName ?? '')) {
+      throw new Error('Invalid Drive folder ID or approved PNG name.');
+    }
+    drive = await fetchDriveOriginal(source, approved.driveFileName);
+    if (!drive) return { id, version, status: 'waiting-for-drive-file' };
+  }
+  const expectedSha256 = drive?.storage.sha256 ?? (fromInbox ? recorded.sha256 : checksumOrInbox);
   if (recorded?.sha256 && recorded.sha256 !== expectedSha256) {
     throw new Error('Drive SHA-256 differs from the recorded original.');
   }
   const input = fromInbox ? resolve(source, approved.driveFileName) : resolve(source);
   if (fromInbox && !existsSync(input)) return { id, version, status: 'waiting-for-inbox-file' };
-  if (hash(input) !== expectedSha256) throw new Error('Downloaded original does not match the Drive SHA-256.');
-  const png = readFileSync(input);
+  const png = drive?.png ?? readFileSync(input);
+  if (!drive && createHash('sha256').update(png).digest('hex') !== expectedSha256) {
+    throw new Error('Downloaded original does not match the Drive SHA-256.');
+  }
   if (png.length < 24 || png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' ||
       png.toString('ascii', 12, 16) !== 'IHDR') {
     throw new Error('Expected a PNG original.');
@@ -126,7 +201,7 @@ function run() {
         record.outsideChangedPixels !== 0) {
       throw new Error('Existing output does not match the recipe or recorded hashes.');
     }
-    return { ...record, output, reused: true, ...(recordFlag && { workTable: recordProcessing(record) }) };
+    return { ...record, output, reused: true, ...(recordFlag && { workTable: recordProcessing(record, drive?.storage) }) };
   }
 
   const aseprite = asepriteCandidatePaths().find(canExecute);
@@ -136,7 +211,9 @@ function run() {
   try {
     const patchPng = join(scratch, 'patch.png');
     const review = join(scratch, pngName);
-    execFileSync('/usr/bin/sips', ['-z', String(patch.height), String(patch.width), input, '--out', patchPng]);
+    const original = drive ? join(scratch, 'original.png') : input;
+    if (drive) writeFileSync(original, png);
+    execFileSync('/usr/bin/sips', ['-z', String(patch.height), String(patch.width), original, '--out', patchPng]);
     const params = { baseline, candidate: patchPng, output: review, ...recipe.patch, feather: recipe.featherPx };
     const args = Object.entries(params).flatMap(([key, value]) => ['--script-param', `${key}=${value}`]);
     const result = execFileSync(aseprite, ['-b', ...args, '--script', lua], { encoding: 'utf8' });
@@ -146,14 +223,14 @@ function run() {
       insideChangedPixels: Number(verified[1]), reviewSha256: hash(review), patchSha256: hash(patchPng) };
     writeFileSync(join(scratch, recordName), JSON.stringify(record, null, 2) + '\n');
     renameSync(scratch, output);
-    return { ...record, output, reused: false, ...(recordFlag && { workTable: recordProcessing(record) }) };
+    return { ...record, output, reused: false, ...(recordFlag && { workTable: recordProcessing(record, drive?.storage) }) };
   } finally {
     if (existsSync(scratch)) rmSync(scratch, { recursive: true, force: true });
   }
 }
 
 try {
-  console.log(JSON.stringify(run()));
+  console.log(JSON.stringify(await run()));
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
