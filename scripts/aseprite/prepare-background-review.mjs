@@ -11,10 +11,11 @@ const pngName = 'review.png';
 const recordName = 'processing.json';
 
 function run() {
-  const [id, version, source, expectedSha256, reviewRoot] = process.argv.slice(2);
+  const [id, version, source, checksumOrInbox, reviewRoot] = process.argv.slice(2);
+  const fromInbox = checksumOrInbox === '--inbox';
   if (!/^[a-z0-9-]+$/.test(id ?? '') || !/^v\d+$/.test(version ?? '') ||
-      !source || !/^[a-f0-9]{64}$/.test(expectedSha256 ?? '') || !reviewRoot) {
-    throw new Error('Usage: node prepare-background-review.mjs <asset-id> <version> <original.png> <Drive SHA-256> <review-root>');
+      !source || (!fromInbox && !/^[a-f0-9]{64}$/.test(checksumOrInbox ?? '')) || !reviewRoot) {
+    throw new Error('Usage: node prepare-background-review.mjs <asset-id> <version> <original.png> <Drive SHA-256> <review-root> or <asset-id> <version> <inbox-dir> --inbox <review-root>');
   }
   const queue = JSON.parse(readFileSync(join(repo, 'docs/agent-work/dot-asset-pilot-jobs.json'), 'utf8'));
   const row = queue.assets.find(asset => asset.id === id);
@@ -25,10 +26,18 @@ function run() {
     throw new Error('No matching single-candidate background recipe in the work table.');
   }
   const recorded = row.progress[`candidate${version.toUpperCase()}`]?.storage;
+  if (fromInbox && (recorded?.status !== 'verified' || recorded.provider !== 'google-drive' ||
+      !/^[a-f0-9]{64}$/.test(recorded.sha256 ?? '') ||
+      !/^[a-zA-Z0-9_-]+\.png$/.test(approved.driveFileName ?? '') ||
+      recorded.candidateKey !== approved.driveFileName)) {
+    return { id, version, status: 'waiting-for-verified-storage' };
+  }
+  const expectedSha256 = fromInbox ? recorded.sha256 : checksumOrInbox;
   if (recorded?.sha256 && recorded.sha256 !== expectedSha256) {
     throw new Error('Drive SHA-256 differs from the recorded original.');
   }
-  const input = resolve(source);
+  const input = fromInbox ? resolve(source, approved.driveFileName) : resolve(source);
+  if (fromInbox && !existsSync(input)) return { id, version, status: 'waiting-for-inbox-file' };
   if (hash(input) !== expectedSha256) throw new Error('Downloaded original does not match the Drive SHA-256.');
   const png = readFileSync(input);
   if (png.length < 24 || png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' ||
