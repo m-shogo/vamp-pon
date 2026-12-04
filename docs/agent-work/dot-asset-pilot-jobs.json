@@ -375,7 +375,14 @@
               "candidateSha256": "429ba6ad3988661b3b545d24f40b83490c4b15386c009c377383a28df852a61a",
               "result": "橙色の照明がある同一画角で背景の写り方を比較できた。参照したフレームには変更領域を横切る弾・拾得物が見当たらず、戦闘中の識別性の改善は未判定。"
             },
-            "runtimeReadability": "UNVERIFIED"
+            "fixedFixtureComparison": {
+              "method": "iOS Simulator の同一フレームを背景だけ切り替えて390×844で描画。差分の出る画面領域内の(300,70)、(325,100)、(350,125)に本番の弾・記憶片・回復瓶を固定配置。カメラ単体のためHUDは含まない。",
+              "nonBackgroundRendererCount": 10,
+              "baselineSha256": "25e54a691edc1dc9a82d828105277ffe62705acccdf221f390b9384e9388b2a6",
+              "candidateSha256": "ffe4fd7d53403603aac41cf8ef6e980d89cd90c2fea46ff46186ab1b932b0e70",
+              "result": "固定した3種はいずれの背景でも識別でき、この配置でv06の明確な改善は観察できなかった。プレビュー終了時の例外・アサーション失敗なし。動的な視認性と採用は別途判断。"
+            },
+            "runtimeReadability": "NO_CLEAR_GAIN_IN_FIXED_COMPARISON"
           }
         },
         "approvedRun": {
