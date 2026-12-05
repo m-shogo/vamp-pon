@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template only. Replace __HOME__ / __WORKTREE__ / __REVIEW_ROOT__, copy to
+     ~/Library/LaunchAgents/, then load it with launchctl bootstrap. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.vamp-pon.background-intake</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__WORKTREE__/scripts/aseprite/run-background-intake.sh</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>INTAKE_WORKTREE</key>
+    <string>__WORKTREE__</string>
+    <key>INTAKE_REVIEW_ROOT</key>
+    <string>__REVIEW_ROOT__</string>
+  </dict>
+  <key>StartInterval</key>
+  <integer>600</integer>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>__REVIEW_ROOT__/intake.log</string>
+  <key>StandardErrorPath</key>
+  <string>__REVIEW_ROOT__/intake.log</string>
+</dict>
+</plist>

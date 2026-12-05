@@ -3,7 +3,7 @@ import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { BRANCH_PREFIX, QUEUE, classify, intake, selectTargets } from './intake-approved-backgrounds.mjs';
+import { BACKOFF_MAX_MS, BACKOFF_MIN_MS, BRANCH_PREFIX, QUEUE, classify, intake, nextBackoff, selectTargets } from './intake-approved-backgrounds.mjs';
 
 const row = (version, processing) => ({
   id: 'stage1-background', type: 'background',
@@ -61,8 +61,9 @@ describe('intake pass against an isolated origin', () => {
     writeFileSync(join(seed, 'scripts/aseprite/prepare-background-review.mjs'), `
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 appendFileSync(process.env.FAKE_LOG, 'prepare ' + process.argv.slice(2, 4).join(' ') + '\\n');
-const mode = process.env.FAKE_MODE;
+const mode = process.env.FAKE_MODE_FILE ? readFileSync(process.env.FAKE_MODE_FILE, 'utf8').trim() : process.env.FAKE_MODE;
 if (mode === 'missing') console.log(JSON.stringify({ status: 'waiting-for-drive-file' }));
+else if (mode === 'limited') console.log(JSON.stringify({ status: 'drive-rate-limited' }));
 else if (mode === 'duplicate') { console.error('Drive search did not establish a unique original.'); process.exit(1); }
 else {
   const path = 'docs/agent-work/dot-asset-pilot-jobs.json';
@@ -86,7 +87,7 @@ else {
     chmodSync(ghBin, 0o755);
     writeFileSync(join(root, 'prs.json'), '[]');
     const env = { ...process.env, FAKE_MODE: mode, FAKE_LOG: log, INTAKE_GH_BIN: ghBin, INTAKE_REPO_CHECK: 'skip' };
-    const run = (publish = true) => intake({ worktree: work, remote: 'drive:', reviewRoot: join(root, 'review'), publish, env });
+    const run = (publish = true, now = Date.now) => intake({ worktree: work, remote: 'drive:', reviewRoot: join(root, 'review'), publish, env, now });
     return { root, work, origin, log, env, run, git, prs: list => writeFileSync(join(root, 'prs.json'), JSON.stringify(list)) };
   };
 
@@ -137,5 +138,29 @@ else {
     expect((await t.run(false)).items[0].status).toBe('recorded-local');
     expect(t.git(t.work, 'status', '--porcelain').trim()).toBe(`M ${QUEUE}`);
     expect((await t.run(false)).status).toBe('worktree-dirty');
+  });
+
+  it('leaves Drive alone after a rate limit, doubling the wait, and resets once Drive answers', async () => {
+    const t = setup([row('v07')], 'limited');
+    const modeFile = join(t.root, 'mode');
+    writeFileSync(modeFile, 'limited');
+    t.env.FAKE_MODE_FILE = modeFile;
+    let clock = Date.parse('2026-12-05T00:00:00Z');
+    const now = () => clock;
+    const prepares = () => (readFileSync(t.log, 'utf8').match(/^prepare /gm) ?? []).length;
+    expect((await t.run(true, now)).items[0].status).toBe('drive-rate-limited');
+    clock += BACKOFF_MIN_MS - 1000;
+    const held = await t.run(true, now);
+    expect(held.status).toBe('ok');
+    expect(held.items[0].status).toBe('drive-backoff');
+    expect(prepares()).toBe(1);
+    clock += 2000;
+    expect((await t.run(true, now)).items[0].status).toBe('drive-rate-limited');
+    expect(JSON.parse(readFileSync(join(t.root, 'review/intake-state.json'), 'utf8')).backoffMs).toBe(2 * BACKOFF_MIN_MS);
+    clock += 2 * BACKOFF_MIN_MS;
+    writeFileSync(modeFile, 'missing');
+    expect((await t.run(true, now)).items[0].status).toBe('waiting-for-drive-file');
+    expect(JSON.parse(readFileSync(join(t.root, 'review/intake-state.json'), 'utf8'))).toEqual({});
+    expect(nextBackoff(BACKOFF_MAX_MS)).toBe(BACKOFF_MAX_MS);
   });
 });

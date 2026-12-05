@@ -19,6 +19,11 @@ export const QUEUE = 'docs/agent-work/dot-asset-pilot-jobs.json';
 export const BRANCH_PREFIX = 'automation/background-intake/';
 const PROCESSING_FIELDS = ['status', 'patchPx', 'featherPx', 'outsideChangedPixels', 'insideChangedPixels', 'pngSha256', 'patchSha256'];
 const LOCK_STALE_MS = 2 * 60 * 60 * 1000;
+// Drive's shared OAuth client hits its quota now and then (observed 2026-12-04).
+// After a rate limit, Drive is left alone for a while, doubling up to 4 hours.
+export const BACKOFF_MIN_MS = 15 * 60 * 1000;
+export const BACKOFF_MAX_MS = 4 * 60 * 60 * 1000;
+export const nextBackoff = previous => Math.min(BACKOFF_MAX_MS, Math.max(BACKOFF_MIN_MS, (previous ?? 0) * 2));
 
 // Approved single-candidate backgrounds from a parsed work table. A row whose
 // candidate already holds every processing field needs no Drive call.
@@ -55,13 +60,13 @@ export function classify({ stdout = '', stderr = '', code = 0 }) {
   return { status: 'error', detail: text.trim().slice(0, 200) };
 }
 
-const RETRYABLE = new Set(['waiting-for-drive-file', 'drive-rate-limited', 'already-recorded', 'recorded', 'pr-open', 'pr-created', 'pr-closed']);
+const RETRYABLE = new Set(['drive-backoff', 'waiting-for-drive-file', 'drive-rate-limited', 'already-recorded', 'recorded', 'pr-open', 'pr-created', 'pr-closed']);
 
 function sh(cmd, args, opts = {}) {
   return execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024, ...opts });
 }
 
-export async function intake({ worktree, remote, reviewRoot, publish = false, env = process.env, log = () => {} }) {
+export async function intake({ worktree, remote, reviewRoot, publish = false, env = process.env, now = Date.now }) {
   const git = (...args) => sh('git', ['-C', worktree, ...args], { env });
   const gh = (...args) => sh(env.INTAKE_GH_BIN || 'gh', args, { cwd: worktree, env });
   const node = env.INTAKE_NODE_BIN || process.execPath;
@@ -76,6 +81,10 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
     mkdirSync(lock);
   }
   const items = [];
+  const statePath = join(reviewRoot, 'intake-state.json');
+  let state = {};
+  try { state = JSON.parse(readFileSync(statePath, 'utf8')); } catch {}
+  const saveState = next => { state = next; writeFileSync(statePath, JSON.stringify(state) + '\n'); };
   // Only this pass writes in the dedicated worktree; ignored files are kept.
   const discard = () => { git('checkout', '--quiet', '--', '.'); git('clean', '--quiet', '-fd'); };
   try {
@@ -88,6 +97,7 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
       const item = { id: target.id, version: target.version, branch };
       items.push(item);
       if (target.recorded) { item.status = 'already-recorded'; continue; }
+      if (state.backoffUntil && now() < state.backoffUntil) { item.status = 'drive-backoff'; item.until = new Date(state.backoffUntil).toISOString(); continue; }
       // A branch already pushed for this version holds the record: never redo it.
       if (git('branch', '-r', '--list', `origin/${branch}`).trim()) {
         const prs = JSON.parse(gh('pr', 'list', '--head', branch, '--state', 'all', '--json', 'number,state,url'));
@@ -107,6 +117,13 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
       }
       const outcome = classify(run);
       item.status = outcome.status;
+      if (outcome.status === 'drive-rate-limited') {
+        const backoffMs = nextBackoff(state.backoffMs);
+        saveState({ backoffMs, backoffUntil: now() + backoffMs, rateLimitedAt: now() });
+        item.until = new Date(state.backoffUntil).toISOString();
+      } else if (['waiting-for-drive-file', 'recorded', 'already-recorded'].includes(outcome.status) && state.backoffMs) {
+        saveState({});
+      }
       if (outcome.detail) item.detail = outcome.detail;
       if (outcome.result) item.review = { output: outcome.result.output, pngSha256: outcome.result.reviewSha256, originalSha256: outcome.result.recipe?.originalSha256 };
       const changed = git('status', '--porcelain', '--untracked-files=all').split('\n').filter(Boolean).map(line => line.slice(3));
