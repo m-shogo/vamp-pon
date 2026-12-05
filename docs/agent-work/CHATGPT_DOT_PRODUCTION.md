@@ -164,6 +164,37 @@ node scripts/aseprite/prepare-background-review.mjs stage1-background "$CANDIDAT
 
 `DRIVE_REMOTE` は末尾にコロンが付くリモート名。rclone が PATH にない環境では `BACKGROUND_RCLONE_BIN` に実行ファイルのパスを設定する。共有 OAuth クライアントで Drive API の利用枠に達した場合は `drive-rate-limited` を返す。未保存を示す `waiting-for-drive-file` とは区別する。長期運用では rclone の専用 OAuth クライアントを使える環境で再検証する。
 
+### 承認済み背景候補を1回でまとめて取り込む
+
+加工専用の worktree（未コミット変更のないもの）で実行する。
+
+```sh
+node scripts/aseprite/intake-approved-backgrounds.mjs "$DRIVE_REMOTE" "$REVIEW_ROOT" --publish
+```
+
+1回の実行で次を行う。
+
+1. `origin/main` を取得し、その作業表から承認済み（`count: 1`）の背景候補を選ぶ。worktree は `origin/main` の detached HEAD になる。
+2. 加工記録がそろっている版は Drive を呼ばずに `already-recorded` とする。
+3. 記録のない版だけ、上の rclone 経由の加工を `--record` 付きで呼ぶ。
+4. 作業表だけが変わった場合に限り、`automation/background-intake/<素材ID>-<版>` ブランチへ commit して push し、PR を作る。`--publish` が無ければ commit せず、変更を worktree に残す（次回は `worktree-dirty` で止まる）。
+5. 同じ版のブランチがすでにあれば、Drive も加工も呼ばず、PR の状態（`pr-open` / `pr-closed`）だけを返す。
+
+その他の動作:
+
+- 結果は1行の JSON で出し、`$REVIEW_ROOT/intake-last.json` にも書く。
+- `waiting-for-drive-file` と `drive-rate-limited` は次回に再試行してよい状態。`duplicate-original`、`hash-mismatch`、作業表以外の変更（破棄して `error`）は `attention` として終了コード 1 を返す。
+- 同時実行は `$REVIEW_ROOT/.intake.lock` で防ぐ。2時間より古いロックは外す。
+- push 前に `~/.local/bin/repo-check` を実行する。
+
+検証状況（2026-12-05）:
+
+- 実際の `origin/main`：v06 は `already-recorded` で、Drive 呼び出し・ブランチ作成とも無し。
+- ローカルの隔離 origin（v06 の記録だけを外した作業表、`gh` はテスト用の代替）：
+  - 実 Drive（rclone）と実 Aseprite で v06 を取り込んだ。作業表だけの差分でブランチと PR 作成まで進み、比較 PNG の SHA-256 は main の記録と一致した。
+  - 2回目は `pr-open` で、Drive・加工・PR 作成を繰り返さなかった。
+- 実 GitHub への PR 作成と定期起動は未実施。新規保存を検知して起動する仕組みは無い。定期起動するかは Human が決める。
+
 ## チャットで確認できる範囲
 
 この手順はChatGPTで同じメッセージを送るたびに進める。送るたびに新しいチャットになっても、作業表を読めば続きから再開できる。画像生成と目視比較はチャットで行い、実寸表示、透過、固定セルの一致、現行画像との比較など、確認手段がなければ `UNVERIFIED` とする。保存確認が済み、Asepriteの仕上げやUnityでの比較が残る候補は `external-qa` とし、必要な作業を記録する。TOPの生成、ユイの再生成保留に該当する作業、本番素材の置き換えはこの作業表の対象外。
