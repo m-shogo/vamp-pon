@@ -4,40 +4,47 @@
 # A macOS notification is shown when a pass opens a PR, and when the overall
 # status turns into something other than ok/locked (once, not every pass).
 set -eu
-: "${INTAKE_WORKTREE:?set INTAKE_WORKTREE to the dedicated vamp-pon worktree}"
-: "${INTAKE_REVIEW_ROOT:?set INTAKE_REVIEW_ROOT to the review output folder}"
-REMOTE="${INTAKE_DRIVE_REMOTE:-vamp-pon-drive:}"
-PATH="/opt/homebrew/bin:/usr/bin:/bin:$HOME/.local/share/mise/shims"
-export PATH
-BACKGROUND_RCLONE_BIN="${BACKGROUND_RCLONE_BIN:-/opt/homebrew/bin/rclone}"
-export BACKGROUND_RCLONE_BIN
-NODE="${INTAKE_NODE:-$HOME/.local/share/mise/shims/node}"
-LAST="$INTAKE_REVIEW_ROOT/intake-last.json"
+# The pass moves this worktree to the latest main, which may replace this file
+# while it runs; sh reads scripts as it goes, so everything sits in one function
+# that is parsed in full before anything runs.
+main() {
+  : "${INTAKE_WORKTREE:?set INTAKE_WORKTREE to the dedicated vamp-pon worktree}"
+  : "${INTAKE_REVIEW_ROOT:?set INTAKE_REVIEW_ROOT to the review output folder}"
+  REMOTE="${INTAKE_DRIVE_REMOTE:-vamp-pon-drive:}"
+  PATH="/opt/homebrew/bin:/usr/bin:/bin:$HOME/.local/share/mise/shims"
+  export PATH
+  BACKGROUND_RCLONE_BIN="${BACKGROUND_RCLONE_BIN:-/opt/homebrew/bin/rclone}"
+  export BACKGROUND_RCLONE_BIN
+  NODE="${INTAKE_NODE:-$HOME/.local/share/mise/shims/node}"
+  LAST="$INTAKE_REVIEW_ROOT/intake-last.json"
 
-# The overall status is the first "status" field of the one-line result.
-status_of() { sed -n 's/^{"at":"[^"]*","status":"\([a-z-]*\)".*/\1/p' "$1" 2>/dev/null | head -n 1; }
-notify() {
-  [ "${INTAKE_NOTIFY:-1}" = 0 ] && return 0
-  /usr/bin/osascript -e "display notification \"$1\" with title \"vamp-pon 背景取り込み\"" >/dev/null 2>&1 || true
+  # The overall status is the first "status" field of the one-line result.
+  status_of() { sed -n 's/^{"at":"[^"]*","status":"\([a-z-]*\)".*/\1/p' "$1" 2>/dev/null | head -n 1; }
+  notify() {
+    [ "${INTAKE_NOTIFY:-1}" = 0 ] && return 0
+    /usr/bin/osascript -e "display notification \"$1\" with title \"vamp-pon 背景取り込み\"" >/dev/null 2>&1 || true
+  }
+
+  # Last status seen by this script, so a lasting failure is announced only once.
+  SEEN="$INTAKE_REVIEW_ROOT/intake-seen-status"
+  PREV="$(cat "$SEEN" 2>/dev/null || true)"
+  mkdir -p "$INTAKE_REVIEW_ROOT"
+  # Keep the previous result aside so a fresh intake-last.json proves this pass finished.
+  if [ -f "$LAST" ]; then mv "$LAST" "$LAST.prev"; fi
+  cd "$INTAKE_WORKTREE"
+  CODE=0
+  "$NODE" scripts/aseprite/intake-approved-backgrounds.mjs "$REMOTE" "$INTAKE_REVIEW_ROOT" --publish || CODE=$?
+  # The CLI writes intake-last.json unless it failed before finishing a pass.
+  if [ -f "$LAST" ]; then NOW="$(status_of "$LAST")"; else NOW=failed; fi
+  printf '%s\n' "$NOW" > "$SEEN"
+  if [ -f "$LAST" ] && grep -q '"status":"pr-created"' "$LAST"; then
+    notify "加工記録の PR を作成しました。作業表の確認をお願いします。"
+  fi
+  case "$NOW" in
+    ok|locked|'') ;;
+    *) [ "$NOW" != "$PREV" ] && notify "取り込みが止まっています（$NOW）。intake.log を確認してください。" ;;
+  esac
+  return "$CODE"
 }
-
-# Last status seen by this script, so a lasting failure is announced only once.
-SEEN="$INTAKE_REVIEW_ROOT/intake-seen-status"
-PREV="$(cat "$SEEN" 2>/dev/null || true)"
-mkdir -p "$INTAKE_REVIEW_ROOT"
-# Keep the previous result aside so a fresh intake-last.json proves this pass finished.
-if [ -f "$LAST" ]; then mv "$LAST" "$LAST.prev"; fi
-cd "$INTAKE_WORKTREE"
-CODE=0
-"$NODE" scripts/aseprite/intake-approved-backgrounds.mjs "$REMOTE" "$INTAKE_REVIEW_ROOT" --publish || CODE=$?
-# The CLI writes intake-last.json unless it failed before finishing a pass.
-if [ -f "$LAST" ]; then NOW="$(status_of "$LAST")"; else NOW=failed; fi
-printf '%s\n' "$NOW" > "$SEEN"
-if [ -f "$LAST" ] && grep -q '"status":"pr-created"' "$LAST"; then
-  notify "加工記録の PR を作成しました。作業表の確認をお願いします。"
-fi
-case "$NOW" in
-  ok|locked|'') ;;
-  *) [ "$NOW" != "$PREV" ] && notify "取り込みが止まっています（$NOW）。intake.log を確認してください。" ;;
-esac
-exit "$CODE"
+main "$@"
+exit
