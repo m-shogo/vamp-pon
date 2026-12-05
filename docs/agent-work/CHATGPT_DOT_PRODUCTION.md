@@ -194,14 +194,20 @@ node scripts/aseprite/intake-approved-backgrounds.mjs "$DRIVE_REMOTE" "$REVIEW_R
 - ローカルの隔離 origin（v06 の記録だけを外した作業表、`gh` はテスト用の代替）：
   - 実 Drive（rclone）と実 Aseprite で v06 を取り込んだ。作業表だけの差分でブランチと PR 作成まで進み、比較 PNG の SHA-256 は main の記録と一致した。
   - 2回目は `pr-open` で、Drive・加工・PR 作成を繰り返さなかった。
-- 実 GitHub への PR 作成と定期起動は未実施。新規保存を検知して起動する仕組みは無い。定期起動するかは Human が決める。
+- 実 GitHub への PR 作成は未実施。新規保存を検知して起動する仕組みは無く、下記の launchd が10分ごとに確認する。
 
-定期起動の準備（2026-12-05、未有効化）:
+定期起動（2026-12-05 準備、同日 Human の承認で有効化）:
 
 - 実行スクリプト：`scripts/aseprite/run-background-intake.sh`。`INTAKE_WORKTREE` と `INTAKE_REVIEW_ROOT` を環境変数で受け取り、1回分を `--publish` 付きで実行する。
   - `env -i` の最小環境でも git・gh・rclone の認証が通ることを確認した。
   - その状態で未コミット差分のある worktree から実行すると、`worktree-dirty` で止まった。
-- launchd の雛形：`scripts/aseprite/launchd/vamp-pon-background-intake.plist.example`。10分間隔で、ログは `$REVIEW_ROOT/intake.log`。`~/Library/LaunchAgents` への配置と読み込みはまだしていない。
+- launchd の雛形：`scripts/aseprite/launchd/vamp-pon-background-intake.plist.example`。10分間隔で、ログは `$REVIEW_ROOT/intake.log`。
+- 有効化した構成（この Mac）：
+  - 専用 worktree は `~/Developer/personal/vamp-pon-intake`（detached origin/main）。ほかの作業ではこの worktree を編集しない。
+  - 出力先は `~/AI/outputs/vamp-pon/background-intake`。
+  - 配置先は `~/Library/LaunchAgents/local.vamp-pon.background-intake.plist`。
+  - 有効化した直後、launchd から1回実行し、終了コード 0、v06 は `already-recorded` だった。
+- 停止するとき：`launchctl bootout gui/$(id -u)/local.vamp-pon.background-intake`。
 - rclone の注意：この接続は rclone 共有の client_id を使っている。rclone は「共有 client_id は2026年中に使えなくなる」と通知している。無人運転の前に、Google Cloud で読み取り専用の専用 OAuth クライアントを作り、`rclone config` で差し替える必要がある（Human の操作）。
 
 ## チャットで確認できる範囲
