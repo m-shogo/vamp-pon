@@ -207,6 +207,7 @@ node scripts/aseprite/intake-approved-backgrounds.mjs "$DRIVE_REMOTE" "$REVIEW_R
   - 出力先は `~/AI/outputs/vamp-pon/background-intake`。
   - 配置先は `~/Library/LaunchAgents/local.vamp-pon.background-intake.plist`。
   - 有効化した直後、launchd から1回実行し、終了コード 0、v06 は `already-recorded` だった。
+- 通知：PR を作った回と、全体の状態が ok/locked 以外へ変わった回に macOS の通知を出す。同じ失敗が続く間は繰り返さない。最後に見た状態は `$REVIEW_ROOT/intake-seen-status`、前回の結果は `intake-last.json.prev`。`INTAKE_NOTIFY=0` で通知を止める。
 - 停止するとき：`launchctl bootout gui/$(id -u)/local.vamp-pon.background-intake`。
 - rclone の注意：この接続は rclone 共有の client_id を使っている。rclone は「共有 client_id は2026年中に使えなくなる」と通知している。無人運転の前に、Google Cloud で読み取り専用の専用 OAuth クライアントを作り、`rclone config` で差し替える必要がある（Human の操作）。
 
