@@ -69,7 +69,8 @@
       "candidateSourcePath": "unity/VampPonUnity/Assets/_Project/Art/Candidates/U48/BatchA/stage1-background/stage1-background-c-night-street.png",
       "candidateSourceSha256": "b07e10ab845f6e342dee06f81cbbf22a50a8ce3ea8f89a79ce810f57d4ac1c17",
       "productionPath": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/stage1-background.png",
-      "productionSha256": "b07e10ab845f6e342dee06f81cbbf22a50a8ce3ea8f89a79ce810f57d4ac1c17",
+      "productionSha256": "e98a6e27e06792f23f0e7fbc888292222616faf2fc1f283d09a1434844ea56fe",
+      "humanOverride": "docs/design-targets/generated/unity-u48/human-production-overrides.json#stage1-background",
       "productionGuid": "09a8aa1dee5f527282b79c3e2c3e7821",
       "candidateGuid": "8609971eda803b7ff707aeb7c06bbaa5",
       "importContract": {

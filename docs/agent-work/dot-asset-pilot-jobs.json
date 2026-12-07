@@ -565,7 +565,14 @@
           "originalPath": "docs/agent-work/originals/yorunoshirube-stage1-background-v11.png",
           "originalSha256": "062d6a7fbde450c03266fef8f8323206a1166d21357ad20e4a45b8ae632ee419",
           "reviewPngSha256": "e98a6e27e06792f23f0e7fbc888292222616faf2fc1f283d09a1434844ea56fe",
-          "productionReplacement": "NOT_STARTED"
+          "productionReplacement": {
+            "status": "DONE",
+            "doneAt": "2026-12-07",
+            "productionPath": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/stage1-background.png",
+            "productionSha256": "e98a6e27e06792f23f0e7fbc888292222616faf2fc1f283d09a1434844ea56fe",
+            "overrideRecord": "docs/design-targets/generated/unity-u48/human-production-overrides.json#stage1-background",
+            "verification": "docs/design-targets/generated/unity-u48/production-verification/live-captures/stage1-background/"
+          }
         },
         "approvedRun": {
           "version": "v11",
