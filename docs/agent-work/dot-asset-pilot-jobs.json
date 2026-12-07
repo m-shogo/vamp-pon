@@ -232,13 +232,13 @@
       "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
       "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
       "activation": "human-approved-single-candidate",
-      "queueStatus": "external-qa",
+      "queueStatus": "revise",
       "checks": [
         "同条件でキャラ・敵・弾・拾得物が読める",
         "縦画面で切れる箇所を確認する"
       ],
       "progress": {
-        "state": "external-qa",
+        "state": "revise",
         "referenceImage": {
           "provider": "google-drive",
           "fileId": "1E-rXKw5mxeiTB4kEPiai219cd9sMX-Di",
@@ -385,13 +385,14 @@
               "result": "固定した3種はいずれの背景でも識別でき、この配置でv06の明確な改善は観察できなかった。プレビュー終了時の例外・アサーション失敗なし。動的な視認性と採用は別途判断。"
             },
             "runtimeReadability": "NO_CLEAR_GAIN_IN_FIXED_COMPARISON"
-          }
+          },
+          "decision": "2026-12-07 Humanが見送りを決定（v06見送り、v07を承認）。固定配置の比較で明確な改善が無かったため。本番素材への差し替えはしない。"
         },
         "approvedRun": {
-          "version": "v06",
+          "version": "v07",
           "count": 1,
-          "driveFileName": "yorunoshirube-stage1-background-v06.png",
-          "scope": "2026-12-04 Humanが参照画像の直接添付（Attach it directly）を選択。v05 と同じ参照を投稿に添付し、色と粒度を合わせた地面パッチを比較候補として一度生成する。採用は外部QA後に別途判断する。",
+          "driveFileName": "yorunoshirube-stage1-background-v07.png",
+          "scope": "2026-12-07 Humanがv06を見送り、v07を承認。v06と同じ生成指示と参照添付で、地面パッチを比較候補として一度生成する。採用は外部QA後に別途判断する。",
           "referenceImage": {
             "path": "docs/agent-work/refs/yorunoshirube-stage1-background-ground-reference.png",
             "sha256": "91d182c304eee1a8e682fd106837fd4bedd0e5e35bee5843d6eeda2ba63b2737",
