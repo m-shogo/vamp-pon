@@ -555,7 +555,17 @@
             "candidateSha256": "9a7a3ba2f26e29762152634c2ed5aa879856de3528ebdfc837c7297f1077f459",
             "result": "差分は画面右上（x 276〜389、y 42〜153）に限られる。暗い染みはv10と同じく輪郭のある形で残り、v10より大きい。弾のまわり（x 285〜314、y 58〜82）の地面の平均はRGB 36/35/55 → 32/29/47で、v07〜v11の中で最も暗い。記憶片と回復瓶のまわりも各色2〜10段階暗い。差し替え範囲全体の平均はRGB 61/46/55 → 59/42/47（およそ9割）で、指示のおよそ7割には届いていない。明るい点や細かい模様はない。固定した3種はいずれの背景でも識別でき、淡い弾との明暗差はv10より広がった。明確に見やすくなったとまでは言えない。4種の描画で例外・アサーション失敗なし。動的な視認性と採用は別途判断する。"
           },
-          "runtimeReadability": "NO_CLEAR_GAIN_IN_FIXED_COMPARISON"
+          "runtimeReadability": "NO_CLEAR_GAIN_IN_FIXED_COMPARISON",
+          "decision": "2026-12-07 Humanが採用を決定（「v11を採用」）。採用は右上の試験領域に合成した比較画像（processing.pngSha256）としての採用。本番素材の差し替えはこの作業表の対象外で、別工程で行う。"
+        },
+        "adoptedCandidate": {
+          "version": "v11",
+          "decidedAt": "2026-12-07",
+          "decidedBy": "Human",
+          "originalPath": "docs/agent-work/originals/yorunoshirube-stage1-background-v11.png",
+          "originalSha256": "062d6a7fbde450c03266fef8f8323206a1166d21357ad20e4a45b8ae632ee419",
+          "reviewPngSha256": "e98a6e27e06792f23f0e7fbc888292222616faf2fc1f283d09a1434844ea56fe",
+          "productionReplacement": "NOT_STARTED"
         },
         "approvedRun": {
           "version": "v11",
