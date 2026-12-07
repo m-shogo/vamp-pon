@@ -456,6 +456,29 @@
           "runtimeReadability": "NO_CLEAR_GAIN_IN_FIXED_COMPARISON",
           "decision": "2026-12-07 Humanが見送りを決定し、生成指示の変更を指示（「見送って指示を変える」）。明るい小模様は消えたが、弾のまわりの地面が現行より明るくなり、固定配置で改善が無かったため。本番素材への差し替えはしない。"
         },
+        "candidateV09": {
+          "version": "v09",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-stage1-background-v09.png",
+            "path": "docs/agent-work/originals/yorunoshirube-stage1-background-v09.png",
+            "sizeBytes": 1146805,
+            "sha256": "bbcf814b4f2a6f1cb5f4ff662565d80f55221907789212d80dbdf1fe79c40dfa"
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [
+              80,
+              100
+            ],
+            "featherPx": 8,
+            "outsideChangedPixels": 0,
+            "insideChangedPixels": 7323,
+            "pngSha256": "b42b8554cbf258dc3439f8c34e9e754ecfdc544baa0779a0c5601857bdf5d0ad",
+            "patchSha256": "4cb8905d50dbc446b97d5f745c82feb0cd1555bfe5f2c7f1f8573a0141467385"
+          }
+        },
         "approvedRun": {
           "version": "v09",
           "count": 1,
