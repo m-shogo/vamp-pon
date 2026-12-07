@@ -229,4 +229,4 @@ node scripts/aseprite/intake-approved-backgrounds.mjs "$DRIVE_REMOTE" "$REVIEW_R
 
 ## チャットで確認できる範囲
 
-この手順はChatGPTで同じメッセージを送るたびに進める。送るたびに新しいチャットになっても、作業表を読めば続きから再開できる。画像生成と目視比較はチャットで行い、実寸表示、透過、固定セルの一致、現行画像との比較など、確認手段がなければ `UNVERIFIED` とする。保存確認が済み、Asepriteの仕上げやUnityでの比較が残る候補は `external-qa` とし、必要な作業を記録する。TOPの生成、ユイの再生成保留に該当する作業、本番素材の置き換えはこの作業表の対象外。
+この手順はChatGPTで同じメッセージを送るたびに進める。送るたびに新しいチャットになっても、作業表を読めば続きから再開できる。画像生成と目視比較はチャットで行い、実寸表示、透過、固定セルの一致、現行画像との比較など、確認手段がなければ `UNVERIFIED` とする。保存確認が済み、Asepriteの仕上げやUnityでの比較が残る候補は `external-qa` とし、必要な作業を記録する。TOPの生成、ユイの再生成保留に該当する作業、本番素材の置き換えはこの作業表の対象外。Human が候補の採用と本番への差し替えを決めたら、作業表には `adoptedCandidate` だけを記録し、本番素材は `docs/design-targets/generated/unity-u48/human-production-overrides.json` に上書き記録を足して差し替え、そのグループの本番表示を `scripts/unity/capture-u48-production-visuals-simulator.py --only <group>` で撮り直す。
