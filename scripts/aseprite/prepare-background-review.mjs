@@ -82,6 +82,18 @@ function fetchRcloneOriginal(remote, name) {
   return { png, storage: { status: 'verified', provider: 'google-drive', candidateKey: name, sizeBytes, sha256 } };
 }
 
+// Originals committed to this repository (used when Drive cannot accept the
+// upload). The file must sit in ORIGINALS_DIR under the approved PNG name.
+const ORIGINALS_DIR = 'docs/agent-work/originals';
+function readGitOriginal(name) {
+  const path = `${ORIGINALS_DIR}/${name}`;
+  const absolute = join(repo, path);
+  if (!existsSync(absolute)) return null;
+  const png = readFileSync(absolute);
+  return { png, storage: { status: 'verified', provider: 'git', candidateKey: name, path,
+    sizeBytes: png.length, sha256: createHash('sha256').update(png).digest('hex') } };
+}
+
 function recordProcessing(record, storage) {
   const { id, version, originalSha256, patch, featherPx } = record.recipe;
   const key = `candidate${version.toUpperCase()}`;
@@ -162,10 +174,11 @@ async function run() {
   const fromInbox = checksumOrInbox === '--inbox';
   const fromDrive = checksumOrInbox === '--drive';
   const fromRclone = checksumOrInbox === '--rclone';
+  const fromGit = checksumOrInbox === '--git';
   if (!/^[a-z0-9-]+$/.test(id ?? '') || !/^v\d+$/.test(version ?? '') ||
-      extra !== undefined || (recordFlag !== undefined && (recordFlag !== '--record' || (!fromInbox && !fromDrive && !fromRclone))) ||
-      !source || (!fromInbox && !fromDrive && !fromRclone && !/^[a-f0-9]{64}$/.test(checksumOrInbox ?? '')) || !reviewRoot) {
-    throw new Error('Usage: node prepare-background-review.mjs <asset-id> <version> <original.png> <Drive SHA-256> <review-root> or <asset-id> <version> <inbox-dir> --inbox <review-root> [--record] or <asset-id> <version> <Drive-folder-id> --drive <review-root> [--record] or <asset-id> <version> <rclone-remote:> --rclone <review-root> [--record]');
+      extra !== undefined || (recordFlag !== undefined && (recordFlag !== '--record' || (!fromInbox && !fromDrive && !fromRclone && !fromGit))) ||
+      !source || (!fromInbox && !fromDrive && !fromRclone && !fromGit && !/^[a-f0-9]{64}$/.test(checksumOrInbox ?? '')) || !reviewRoot) {
+    throw new Error('Usage: node prepare-background-review.mjs <asset-id> <version> <original.png> <Drive SHA-256> <review-root> or <asset-id> <version> <inbox-dir> --inbox <review-root> [--record] or <asset-id> <version> <Drive-folder-id> --drive <review-root> [--record] or <asset-id> <version> <rclone-remote:> --rclone <review-root> [--record] or <asset-id> <version> . --git <review-root> [--record]');
   }
   const queue = JSON.parse(readFileSync(queuePath, 'utf8'));
   const row = queue.assets.find(asset => asset.id === id);
@@ -183,6 +196,13 @@ async function run() {
     return { id, version, status: 'waiting-for-verified-storage' };
   }
   let drive;
+  if (fromGit) {
+    if (source !== '.' || !/^[a-zA-Z0-9_-]+\.png$/.test(approved.driveFileName ?? '')) {
+      throw new Error('Use "." as the source for --git and an approved PNG name.');
+    }
+    drive = readGitOriginal(approved.driveFileName);
+    if (!drive) return { id, version, status: 'waiting-for-git-file' };
+  }
   if (fromDrive || fromRclone) {
     if ((fromDrive && !/^[a-zA-Z0-9_-]+$/.test(source)) || !/^[a-zA-Z0-9_-]+\.png$/.test(approved.driveFileName ?? '')) {
       throw new Error('Invalid Drive folder ID or approved PNG name.');

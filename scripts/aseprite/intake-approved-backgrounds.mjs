@@ -17,6 +17,8 @@ import { fileURLToPath } from 'node:url';
 
 export const QUEUE = 'docs/agent-work/dot-asset-pilot-jobs.json';
 export const BRANCH_PREFIX = 'automation/background-intake/';
+// Originals committed here are used before Drive (for when Drive cannot take the upload).
+export const ORIGINALS_DIR = 'docs/agent-work/originals';
 const PROCESSING_FIELDS = ['status', 'patchPx', 'featherPx', 'outsideChangedPixels', 'insideChangedPixels', 'pngSha256', 'patchSha256'];
 const LOCK_STALE_MS = 2 * 60 * 60 * 1000;
 // Drive's shared OAuth client hits its quota now and then (observed 2026-12-04).
@@ -102,7 +104,9 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
       items.push(item);
       if (target.recorded) { item.status = 'already-recorded'; continue; }
       if (target.noImage) { item.status = 'no-image'; continue; }
-      if (state.backoffUntil && now() < state.backoffUntil) { item.status = 'drive-backoff'; item.until = new Date(state.backoffUntil).toISOString(); continue; }
+      let inGit = true;
+      try { git('cat-file', '-e', `${main}:${ORIGINALS_DIR}/${target.file}`); } catch { inGit = false; }
+      if (!inGit && state.backoffUntil && now() < state.backoffUntil) { item.status = 'drive-backoff'; item.until = new Date(state.backoffUntil).toISOString(); continue; }
       // A branch already pushed for this version holds the record: never redo it.
       if (git('branch', '-r', '--list', `origin/${branch}`).trim()) {
         const prs = JSON.parse(gh('pr', 'list', '--head', branch, '--state', 'all', '--json', 'number,state,url'));
@@ -115,13 +119,14 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
       let run;
       try {
         run = { stdout: execFileSync(node, [join(worktree, 'scripts/aseprite/prepare-background-review.mjs'),
-          target.id, target.version, remote, '--rclone', reviewRoot, '--record'],
+          target.id, target.version, ...(inGit ? ['.', '--git'] : [remote, '--rclone']), reviewRoot, '--record'],
         { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env, cwd: worktree, timeout: 10 * 60 * 1000 }), code: 0 };
       } catch (error) {
         run = { stdout: String(error.stdout ?? ''), stderr: String(error.stderr ?? error.message), code: error.status ?? 1 };
       }
       const outcome = classify(run);
       item.status = outcome.status;
+      if (inGit) item.source = 'git';
       if (outcome.status === 'drive-rate-limited') {
         const backoffMs = nextBackoff(state.backoffMs);
         saveState({ backoffMs, backoffUntil: now() + backoffMs, rateLimitedAt: now() });
