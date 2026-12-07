@@ -524,6 +524,29 @@
           "runtimeReadability": "NO_CLEAR_GAIN_IN_FIXED_COMPARISON",
           "decision": "2026-12-07 Humanが見送りを決定し、生成指示の変更を指示（「見送って指示を変える」）。暗い染みは残り弾のまわりも暗くなったが、暗さが指示に届かず、固定配置で明確な改善が無かったため。本番素材への差し替えはしない。"
         },
+        "candidateV11": {
+          "version": "v11",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-stage1-background-v11.png",
+            "path": "docs/agent-work/originals/yorunoshirube-stage1-background-v11.png",
+            "sizeBytes": 1166056,
+            "sha256": "062d6a7fbde450c03266fef8f8323206a1166d21357ad20e4a45b8ae632ee419"
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [
+              80,
+              100
+            ],
+            "featherPx": 8,
+            "outsideChangedPixels": 0,
+            "insideChangedPixels": 7528,
+            "pngSha256": "e98a6e27e06792f23f0e7fbc888292222616faf2fc1f283d09a1434844ea56fe",
+            "patchSha256": "1f5a8f4bb5cebaf67500b9927cf953881346b680d6d712af24b3f01ba0670f84"
+          }
+        },
         "approvedRun": {
           "version": "v11",
           "count": 1,
