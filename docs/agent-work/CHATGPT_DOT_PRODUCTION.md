@@ -135,7 +135,7 @@ node scripts/aseprite/prepare-background-review.mjs stage1-background v06 \
   "$RAW_CANDIDATE_PNG" "$DRIVE_SHA256" "$REVIEW_ROOT"
 ```
 
-作業表の版と矩形を読み、原本の SHA-256 を確認してから縮小・合成する。比較 PNG を開き直して矩形外の差分がないことを確認し、`patch.png`、`review.png`、`processing.json` を素材 ID・版のフォルダにまとめる。同じ入力で再実行するとハッシュを照合して再利用する。実機の視認性判断は別工程。
+作業表の版と矩形を読み、原本の SHA-256 を確認してから縮小・合成する。比較 PNG を開き直して矩形外の差分がないことを確認し、`patch.png`、`review.png`、`processing.json` を素材 ID・版のフォルダにまとめる。同じ入力で再実行するとハッシュを照合して再利用する。実機の視認性判断は別工程。背景全体を置き換える版は、作業表の `patch` を画面全体（390×844）にし、`featherPx: 0` と `cropToAspect: true` を付ける。縦横比が違う原本は中央を切り出してから縮小し、切り出した寸法を `cropPx` に記録する。
 
 Drive から取得した原本を作業表と同じファイル名で受け渡しフォルダに置いた場合は、SHA-256 をコマンドに転記せずに実行できる。
 

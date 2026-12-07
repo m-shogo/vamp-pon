@@ -95,7 +95,7 @@ function readGitOriginal(name) {
 }
 
 function recordProcessing(record, storage) {
-  const { id, version, originalSha256, patch, featherPx } = record.recipe;
+  const { id, version, originalSha256, patch, featherPx, cropPx } = record.recipe;
   const key = `candidate${version.toUpperCase()}`;
   const scratch = mkdtempSync(join(dirname(queuePath), '.processing-record-'));
   try {
@@ -117,6 +117,7 @@ function recordProcessing(record, storage) {
       status: record.status,
       patchPx: [patch.width, patch.height],
       featherPx,
+      ...(cropPx && { cropPx }),
       outsideChangedPixels: record.outsideChangedPixels,
       insideChangedPixels: record.insideChangedPixels,
       pngSha256: record.reviewSha256,
@@ -233,8 +234,17 @@ async function run() {
   }
   const width = png.readUInt32BE(16);
   const height = png.readUInt32BE(20);
-  if (!width || !height || Math.abs(width * patch.height / height - patch.width) > 1) {
-    throw new Error('Original and patch aspect ratios differ by more than one output pixel.');
+  // A full-frame run may set patch.featherPx (default 8) and patch.cropToAspect, which
+  // centre-crops an original whose aspect ratio differs from the patch before scaling.
+  const featherPx = patch.featherPx ?? 8;
+  if (!Number.isSafeInteger(featherPx) || featherPx < 0) throw new Error('patch.featherPx must be a non-negative integer.');
+  let crop = null;
+  if (!width || !height) throw new Error('Original PNG has no size.');
+  if (Math.abs(width * patch.height / height - patch.width) > 1) {
+    if (patch.cropToAspect !== true) throw new Error('Original and patch aspect ratios differ by more than one output pixel.');
+    crop = width * patch.height > height * patch.width
+      ? { width: Math.round(height * patch.width / patch.height), height }
+      : { width, height: Math.round(width * patch.height / patch.width) };
   }
 
   const baseline = resolve(repo, row.baseline);
@@ -242,7 +252,7 @@ async function run() {
   const recipe = {
     id, version, originalSha256: expectedSha256, baselineSha256: hash(baseline),
     compositorSha256: hash(lua), patch: { x: patch.x, y: patch.y, width: patch.width, height: patch.height },
-    featherPx: 8,
+    featherPx, ...(crop && { cropPx: [crop.width, crop.height] }),
   };
   const parent = resolve(reviewRoot, id);
   const output = join(parent, version);
@@ -266,7 +276,12 @@ async function run() {
     const review = join(scratch, pngName);
     const original = drive ? join(scratch, 'original.png') : input;
     if (drive) writeFileSync(original, png);
-    execFileSync('/usr/bin/sips', ['-z', String(patch.height), String(patch.width), original, '--out', patchPng]);
+    let scaled = original;
+    if (crop) {
+      scaled = join(scratch, 'cropped.png');
+      execFileSync('/usr/bin/sips', ['-c', String(crop.height), String(crop.width), original, '--out', scaled]);
+    }
+    execFileSync('/usr/bin/sips', ['-z', String(patch.height), String(patch.width), scaled, '--out', patchPng]);
     const params = { baseline, candidate: patchPng, output: review, ...recipe.patch, feather: recipe.featherPx };
     const args = Object.entries(params).flatMap(([key, value]) => ['--script-param', `${key}=${value}`]);
     const result = execFileSync(aseprite, ['-b', ...args, '--script', lua], { encoding: 'utf8' });
