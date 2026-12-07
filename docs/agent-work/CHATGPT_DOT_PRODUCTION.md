@@ -171,6 +171,15 @@ ChatGPT の Drive 接続が保存に失敗した場合（2026-12-07 の v07 は 
 - 処理スクリプトは `node scripts/aseprite/prepare-background-review.mjs <id> <version> . --git <review-root> [--record]` で、この原本を読み、`provider: "git"` の storage として記録する。
 - 定期取り込みは main にこの原本があれば Drive より先に使う（Drive の待機中でも処理する）。加工記録は従来どおり作業表だけの PR になる。
 
+### 拡張がダウンロードへ保存した原本を取り込む（2026-12-07 から）
+
+Chrome 拡張（figma-ai-project の 0.20.0 以降）は Drive に保存を頼まない。画像が出たら、そのチャットに表示された PNG 原本を `~/Downloads/vamp-pon-originals/<作業表の保存名>` に保存する。
+
+- 定期取り込みは、main に原本がなく、このフォルダに同名の PNG があれば、それを使う。Git の原本の次で、Drive より先。Drive の待機中でも使う。
+- 原本は `docs/agent-work/originals/` へコピーし、作業表の加工記録と一緒に1つの PR にする。その PR の変更はこの2ファイルだけ。
+- PNG でないファイルは使わない（`download-invalid` で通知）。加工記録の原本 SHA-256 がそのファイルと違えば、PR は作らない（`hash-mismatch`）。
+- 保存先は `INTAKE_DOWNLOADS_DIR` で変えられる。
+
 ### 承認済み背景候補を1回でまとめて取り込む
 
 加工専用の worktree（未コミット変更のないもの）で実行する。
