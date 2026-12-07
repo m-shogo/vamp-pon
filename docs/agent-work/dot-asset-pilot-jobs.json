@@ -422,6 +422,29 @@
           "runtimeReadability": "NO_CLEAR_GAIN_IN_FIXED_COMPARISON",
           "decision": "2026-12-07 Humanが見送りを決定し、生成指示の変更を指示（「見送って指示を変える」）。v06と同じ指示で同じ結果だったため。本番素材への差し替えはしない。"
         },
+        "candidateV08": {
+          "version": "v08",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-stage1-background-v08.png",
+            "path": "docs/agent-work/originals/yorunoshirube-stage1-background-v08.png",
+            "sizeBytes": 1219557,
+            "sha256": "af3fa321707ec044a9f86aef7edbed8a7cd26973fe9a050688a49fa18ccc8f4e"
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [
+              80,
+              100
+            ],
+            "featherPx": 8,
+            "outsideChangedPixels": 0,
+            "insideChangedPixels": 7533,
+            "pngSha256": "5267bb7b096957c893540518088d84b5ad45c3ca4f5db4dafb12de0b23b82a48",
+            "patchSha256": "8113c97562305101d8dcfa7233393217575222ba625d61f665ae711355792cb0"
+          }
+        },
         "approvedRun": {
           "version": "v08",
           "count": 1,
