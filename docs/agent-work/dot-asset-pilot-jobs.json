@@ -388,6 +388,29 @@
           },
           "decision": "2026-12-07 Humanが見送りを決定（v06見送り、v07を承認）。固定配置の比較で明確な改善が無かったため。本番素材への差し替えはしない。"
         },
+        "candidateV07": {
+          "version": "v07",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-stage1-background-v07.png",
+            "path": "docs/agent-work/originals/yorunoshirube-stage1-background-v07.png",
+            "sizeBytes": 1157643,
+            "sha256": "5bb7b721836f96d2452cf6b39ce6f368431c407f84ce8ca4a73dbbc8e841914b"
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [
+              80,
+              100
+            ],
+            "featherPx": 8,
+            "outsideChangedPixels": 0,
+            "insideChangedPixels": 7442,
+            "pngSha256": "5025dae2e7a633097e02676cf2b945dcc0876746b3c0a4eae7843839f0880942",
+            "patchSha256": "61b4cfe624bcbe27b59923f276c6b8f5c190da3686be577cfac847c956c5f46e"
+          }
+        },
         "approvedRun": {
           "version": "v07",
           "count": 1,
