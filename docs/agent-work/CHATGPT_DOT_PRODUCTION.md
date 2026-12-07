@@ -164,6 +164,13 @@ node scripts/aseprite/prepare-background-review.mjs stage1-background "$CANDIDAT
 
 `DRIVE_REMOTE` は末尾にコロンが付くリモート名。rclone が PATH にない環境では `BACKGROUND_RCLONE_BIN` に実行ファイルのパスを設定する。共有 OAuth クライアントで Drive API の利用枠に達した場合は `drive-rate-limited` を返す。未保存を示す `waiting-for-drive-file` とは区別する。長期運用では rclone の専用 OAuth クライアントを使える環境で再検証する。
 
+### Drive に保存できないときは原本を Git に置く
+
+ChatGPT の Drive 接続が保存に失敗した場合（2026-12-07 の v07 は Google アカウントの容量超過で 403 Forbidden）、チャットの画像表示からダウンロードした PNG 原本を、作業表の保存名のまま `docs/agent-work/originals/` に置いて PR で main へ入れる。再生成や加工はしない。
+
+- 処理スクリプトは `node scripts/aseprite/prepare-background-review.mjs <id> <version> . --git <review-root> [--record]` で、この原本を読み、`provider: "git"` の storage として記録する。
+- 定期取り込みは main にこの原本があれば Drive より先に使う（Drive の待機中でも処理する）。加工記録は従来どおり作業表だけの PR になる。
+
 ### 承認済み背景候補を1回でまとめて取り込む
 
 加工専用の worktree（未コミット変更のないもの）で実行する。

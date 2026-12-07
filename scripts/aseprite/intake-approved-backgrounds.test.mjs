@@ -3,7 +3,7 @@ import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { BACKOFF_MAX_MS, BACKOFF_MIN_MS, BRANCH_PREFIX, QUEUE, classify, intake, nextBackoff, selectTargets } from './intake-approved-backgrounds.mjs';
+import { BACKOFF_MAX_MS, BACKOFF_MIN_MS, BRANCH_PREFIX, ORIGINALS_DIR, QUEUE, classify, intake, nextBackoff, selectTargets } from './intake-approved-backgrounds.mjs';
 
 const row = (version, processing) => ({
   id: 'stage1-background', type: 'background',
@@ -51,7 +51,7 @@ describe('intake pass against an isolated origin', () => {
   const dirs = [];
   afterEach(() => { for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true }); });
 
-  const setup = (assets, mode) => {
+  const setup = (assets, mode, opts = {}) => {
     const root = mkdtempSync(join(tmpdir(), 'intake-'));
     dirs.push(root);
     const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -68,7 +68,7 @@ describe('intake pass against an isolated origin', () => {
     // Stand-in for prepare-background-review.mjs: behaves as FAKE_MODE says.
     writeFileSync(join(seed, 'scripts/aseprite/prepare-background-review.mjs'), `
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
-appendFileSync(process.env.FAKE_LOG, 'prepare ' + process.argv.slice(2, 4).join(' ') + '\\n');
+appendFileSync(process.env.FAKE_LOG, 'prepare ' + process.argv.slice(2, 6).join(' ') + '\\n');
 const mode = process.env.FAKE_MODE_FILE ? readFileSync(process.env.FAKE_MODE_FILE, 'utf8').trim() : process.env.FAKE_MODE;
 if (mode === 'missing') console.log(JSON.stringify({ status: 'waiting-for-drive-file' }));
 else if (mode === 'limited') console.log(JSON.stringify({ status: 'drive-rate-limited' }));
@@ -82,6 +82,10 @@ else {
   console.log(JSON.stringify({ status: 'review-exported', workTable: 'updated', output: '/tmp/out', reviewSha256: 'r', recipe: { originalSha256: 'o' } }));
 }
 `);
+    if (opts.gitOriginal) {
+      mkdirSync(join(seed, ORIGINALS_DIR), { recursive: true });
+      writeFileSync(join(seed, ORIGINALS_DIR, 'yorunoshirube-stage1-background-v07.png'), 'png');
+    }
     git(seed, 'add', '.');
     git(seed, 'commit', '--quiet', '-m', 'seed');
     git(seed, 'push', '--quiet', origin, 'main');
@@ -116,6 +120,15 @@ else {
     expect(result.status).toBe('ok');
     expect(result.items.map(item => item.status)).toEqual(['no-image']);
     expect(readFileSync(t.log, 'utf8')).toBe('');
+  });
+
+  it('uses an original committed to the repository before Drive, even during a backoff', async () => {
+    const t = setup([row('v07')], 'record', { gitOriginal: true });
+    mkdirSync(join(t.root, 'review'), { recursive: true });
+    writeFileSync(join(t.root, 'review/intake-state.json'), JSON.stringify({ backoffMs: BACKOFF_MIN_MS, backoffUntil: Date.now() + BACKOFF_MIN_MS }));
+    const result = await t.run();
+    expect(result.items[0]).toMatchObject({ status: 'pr-created', source: 'git' });
+    expect(readFileSync(t.log, 'utf8')).toMatch(/^prepare stage1-background v07 \. --git$/m);
   });
 
   it('waits without changes while the original is not in Drive', async () => {
