@@ -67,7 +67,8 @@ describe('intake pass against an isolated origin', () => {
     writeFileSync(join(seed, QUEUE), JSON.stringify({ assets }, null, 2) + '\n');
     // Stand-in for prepare-background-review.mjs: behaves as FAKE_MODE says.
     writeFileSync(join(seed, 'scripts/aseprite/prepare-background-review.mjs'), `
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 appendFileSync(process.env.FAKE_LOG, 'prepare ' + process.argv.slice(2, 6).join(' ') + '\\n');
 const mode = process.env.FAKE_MODE_FILE ? readFileSync(process.env.FAKE_MODE_FILE, 'utf8').trim() : process.env.FAKE_MODE;
 if (mode === 'missing') console.log(JSON.stringify({ status: 'waiting-for-drive-file' }));
@@ -79,7 +80,9 @@ else {
   table.assets[0].progress.candidateV07 = { version: 'v07', processing: { status: 'review-exported' } };
   writeFileSync(path, JSON.stringify(table, null, 2) + '\\n');
   if (mode === 'stray') writeFileSync('stray.txt', 'x');
-  console.log(JSON.stringify({ status: 'review-exported', workTable: 'updated', output: '/tmp/out', reviewSha256: 'r', recipe: { originalSha256: 'o' } }));
+  const original = 'docs/agent-work/originals/yorunoshirube-stage1-background-v07.png';
+  const originalSha256 = mode === 'other-hash' ? 'x' : existsSync(original) ? createHash('sha256').update(readFileSync(original)).digest('hex') : 'o';
+  console.log(JSON.stringify({ status: 'review-exported', workTable: 'updated', output: '/tmp/out', reviewSha256: 'r', recipe: { originalSha256 } }));
 }
 `);
     if (opts.gitOriginal) {
@@ -98,9 +101,11 @@ else {
     writeFileSync(ghBin, `#!/bin/sh\necho "gh $*" >> "${log}"\ncase "$2" in list) cat "${join(root, 'prs.json')}" ;; create) echo https://example.invalid/pull/1 ;; esac\n`);
     chmodSync(ghBin, 0o755);
     writeFileSync(join(root, 'prs.json'), '[]');
-    const env = { ...process.env, FAKE_MODE: mode, FAKE_LOG: log, INTAKE_GH_BIN: ghBin, INTAKE_REPO_CHECK: 'skip' };
+    const downloads = join(root, 'downloads');
+    mkdirSync(downloads);
+    const env = { ...process.env, FAKE_MODE: mode, FAKE_LOG: log, INTAKE_GH_BIN: ghBin, INTAKE_REPO_CHECK: 'skip', INTAKE_DOWNLOADS_DIR: downloads };
     const run = (publish = true, now = Date.now) => intake({ worktree: work, remote: 'drive:', reviewRoot: join(root, 'review'), publish, env, now });
-    return { root, work, origin, log, env, run, git, prs: list => writeFileSync(join(root, 'prs.json'), JSON.stringify(list)) };
+    return { root, work, origin, log, env, run, git, downloads, prs: list => writeFileSync(join(root, 'prs.json'), JSON.stringify(list)) };
   };
 
   it('does not call Drive for a recorded version and creates no branch', async () => {
@@ -129,6 +134,38 @@ else {
     const result = await t.run();
     expect(result.items[0]).toMatchObject({ status: 'pr-created', source: 'git' });
     expect(readFileSync(t.log, 'utf8')).toMatch(/^prepare stage1-background v07 \. --git$/m);
+  });
+
+  it('adds an original the extension saved to Downloads to the record branch, before Drive and during a backoff', async () => {
+    const t = setup([row('v07')], 'record');
+    const png = Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), Buffer.alloc(100, 3)]);
+    writeFileSync(join(t.downloads, 'yorunoshirube-stage1-background-v07.png'), png);
+    mkdirSync(join(t.root, 'review'), { recursive: true });
+    writeFileSync(join(t.root, 'review/intake-state.json'), JSON.stringify({ backoffMs: BACKOFF_MIN_MS, backoffUntil: Date.now() + BACKOFF_MIN_MS }));
+    const result = await t.run();
+    expect(result.status).toBe('ok');
+    expect(result.items[0]).toMatchObject({ status: 'pr-created', source: 'download' });
+    expect(readFileSync(t.log, 'utf8')).toMatch(/^prepare stage1-background v07 \. --git$/m);
+    const branch = `${BRANCH_PREFIX}stage1-background-v07`;
+    const original = `${ORIGINALS_DIR}/yorunoshirube-stage1-background-v07.png`;
+    expect(t.git(t.origin, 'diff', '--name-only', 'main', branch).trim().split('\n').sort()).toEqual([original, QUEUE].sort());
+    expect(execFileSync('git', ['-C', t.origin, 'show', `${branch}:${original}`]).equals(png)).toBe(true);
+    expect(t.git(t.work, 'status', '--porcelain')).toBe('');
+  });
+
+  it('refuses a downloaded file that is not a PNG, and a record that names another original', async () => {
+    const bad = setup([row('v07')], 'record');
+    writeFileSync(join(bad.downloads, 'yorunoshirube-stage1-background-v07.png'), 'not a png'.repeat(20));
+    const refused = await bad.run();
+    expect(refused.status).toBe('attention');
+    expect(refused.items[0].status).toBe('download-invalid');
+    expect(readFileSync(bad.log, 'utf8')).toBe('');
+    const other = setup([row('v07')], 'other-hash');
+    writeFileSync(join(other.downloads, 'yorunoshirube-stage1-background-v07.png'), Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), Buffer.alloc(100, 3)]));
+    const mismatch = await other.run();
+    expect(mismatch.items[0].status).toBe('hash-mismatch');
+    expect(other.git(other.work, 'status', '--porcelain')).toBe('');
+    expect(other.git(other.origin, 'branch', '--list').trim()).toBe('* main');
   });
 
   it('waits without changes while the original is not in Drive', async () => {

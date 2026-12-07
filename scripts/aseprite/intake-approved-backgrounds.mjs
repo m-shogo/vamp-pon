@@ -11,6 +11,7 @@
 // Without --publish a new record stays as an uncommitted change in that
 // worktree and the pass reports it.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,6 +20,18 @@ export const QUEUE = 'docs/agent-work/dot-asset-pilot-jobs.json';
 export const BRANCH_PREFIX = 'automation/background-intake/';
 // Originals committed here are used before Drive (for when Drive cannot take the upload).
 export const ORIGINALS_DIR = 'docs/agent-work/originals';
+// The Chrome extension saves each generated original here (Downloads/vamp-pon-originals,
+// since 2026-12-07). One found here is added to ORIGINALS_DIR on the record's branch.
+export const downloadsDir = env => env.INTAKE_DOWNLOADS_DIR || join(env.HOME ?? '', 'Downloads/vamp-pon-originals');
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const DOWNLOAD_MAX_BYTES = 20 * 1024 * 1024;
+export function readDownloadedOriginal(dir, file) {
+  const path = join(dir, file);
+  if (!existsSync(path)) return null;
+  const png = readFileSync(path);
+  if (png.length < 64 || png.length > DOWNLOAD_MAX_BYTES || !png.subarray(0, 8).equals(PNG_MAGIC)) return { invalid: true };
+  return { png, sha256: createHash('sha256').update(png).digest('hex') };
+}
 const PROCESSING_FIELDS = ['status', 'patchPx', 'featherPx', 'outsideChangedPixels', 'insideChangedPixels', 'pngSha256', 'patchSha256'];
 const LOCK_STALE_MS = 2 * 60 * 60 * 1000;
 // Drive's shared OAuth client hits its quota now and then (observed 2026-12-04).
@@ -106,7 +119,9 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
       if (target.noImage) { item.status = 'no-image'; continue; }
       let inGit = true;
       try { git('cat-file', '-e', `${main}:${ORIGINALS_DIR}/${target.file}`); } catch { inGit = false; }
-      if (!inGit && state.backoffUntil && now() < state.backoffUntil) { item.status = 'drive-backoff'; item.until = new Date(state.backoffUntil).toISOString(); continue; }
+      const downloaded = inGit ? null : readDownloadedOriginal(downloadsDir(env), target.file);
+      if (downloaded?.invalid) { item.status = 'download-invalid'; continue; }
+      if (!inGit && !downloaded && state.backoffUntil && now() < state.backoffUntil) { item.status = 'drive-backoff'; item.until = new Date(state.backoffUntil).toISOString(); continue; }
       // A branch already pushed for this version holds the record: never redo it.
       if (git('branch', '-r', '--list', `origin/${branch}`).trim()) {
         const prs = JSON.parse(gh('pr', 'list', '--head', branch, '--state', 'all', '--json', 'number,state,url'));
@@ -116,10 +131,16 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
         continue;
       }
       git('checkout', '--quiet', '--detach', main);
+      const originalPath = `${ORIGINALS_DIR}/${target.file}`;
+      if (downloaded) {
+        mkdirSync(join(worktree, ORIGINALS_DIR), { recursive: true });
+        writeFileSync(join(worktree, originalPath), downloaded.png);
+      }
+      const fromRepo = inGit || !!downloaded;
       let run;
       try {
         run = { stdout: execFileSync(node, [join(worktree, 'scripts/aseprite/prepare-background-review.mjs'),
-          target.id, target.version, ...(inGit ? ['.', '--git'] : [remote, '--rclone']), reviewRoot, '--record'],
+          target.id, target.version, ...(fromRepo ? ['.', '--git'] : [remote, '--rclone']), reviewRoot, '--record'],
         { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env, cwd: worktree, timeout: 10 * 60 * 1000 }), code: 0 };
       } catch (error) {
         run = { stdout: String(error.stdout ?? ''), stderr: String(error.stderr ?? error.message), code: error.status ?? 1 };
@@ -127,6 +148,7 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
       const outcome = classify(run);
       item.status = outcome.status;
       if (inGit) item.source = 'git';
+      if (downloaded) item.source = 'download';
       if (outcome.status === 'drive-rate-limited') {
         const backoffMs = nextBackoff(state.backoffMs);
         saveState({ backoffMs, backoffUntil: now() + backoffMs, rateLimitedAt: now() });
@@ -141,28 +163,37 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
         if (changed.length) { discard(); item.detail = `${item.detail ?? ''} (unexpected changes discarded)`.trim(); item.status = 'error'; }
         continue;
       }
-      if (changed.length !== 1 || changed[0] !== QUEUE) {
+      const expected = downloaded ? [QUEUE, originalPath].sort() : [QUEUE];
+      if (changed.length !== expected.length || [...changed].sort().some((path, i) => path !== expected[i])) {
         discard();
         item.status = 'error';
         item.detail = `unexpected changes: ${changed.join(', ')}`;
         continue;
       }
+      // The record must be about the very file this pass put in the repository.
+      if (downloaded && downloaded.sha256 !== item.review.originalSha256) {
+        discard();
+        item.status = 'hash-mismatch';
+        item.detail = 'the record does not name the downloaded original';
+        continue;
+      }
       if (!publish) { item.status = 'recorded-local'; break; }
       git('switch', '--quiet', '-C', branch);
-      git('add', QUEUE);
-      git('commit', '--quiet', '-m', `${target.id} ${target.version} の加工記録を作業表へ追記する\n\nDrive 原本（SHA-256 ${item.review.originalSha256}）を読み取り専用で取得し、\nAseprite で矩形外 0 画素の比較画像を書き出した。採用判断は含まない。`);
+      git('add', ...expected);
+      const origin = downloaded ? '拡張がダウンロードへ保存した原本' : inGit ? 'Git の原本' : 'Drive 原本';
+      git('commit', '--quiet', '-m', `${target.id} ${target.version} の加工記録を作業表へ追記する\n\n${origin}（SHA-256 ${item.review.originalSha256}）を読み取り、\nAseprite で矩形外 0 画素の比較画像を書き出した。採用判断は含まない。`);
       if (env.INTAKE_REPO_CHECK !== 'skip') sh(env.INTAKE_REPO_CHECK || join(env.HOME ?? '', '.local/bin/repo-check'), [worktree], { env });
       git('push', '--quiet', 'origin', `HEAD:refs/heads/${branch}`);
       const url = gh('pr', 'create', '--base', 'main', '--head', branch,
         '--title', `${target.id} ${target.version} の加工記録を作業表へ追記する`,
         '--body', [
-          `承認済み候補 ${target.id} ${target.version} の Drive 原本を取得し、Aseprite で比較画像を書き出した記録です。`,
+          `承認済み候補 ${target.id} ${target.version} の${origin}を読み取り、Aseprite で比較画像を書き出した記録です。`,
           '',
           `- 原本 SHA-256: \`${item.review.originalSha256}\``,
           `- 比較画像 SHA-256: \`${item.review.pngSha256}\``,
           '- 矩形外の変更画素: 0',
           '',
-          '変更は作業表のみ。採用・本番差し替えの判断は含みません。Unity での比較は未実施です。',
+          downloaded ? `変更は作業表と原本（\`${originalPath}\`）のみ。採用・本番差し替えの判断は含みません。Unity での比較は未実施です。` : '変更は作業表のみ。採用・本番差し替えの判断は含みません。Unity での比較は未実施です。',
         ].join('\n')).trim();
       item.status = 'pr-created';
       item.pr = url;
