@@ -232,13 +232,13 @@
       "finish": "現行の画角に合わせ、地面と他の要素を独立比較できる形で保存。タイル、レイヤー数、継ぎ目の要否はUnityの利用形態が決まってから納品仕様に追記。",
       "compare": "現行と候補に同じ位置でユイ・オンブ・弾・拾得物を重ね、視認性と縦画面の切れ方を確認。",
       "activation": "human-approved-single-candidate",
-      "queueStatus": "revise",
+      "queueStatus": "external-qa",
       "checks": [
         "同条件でキャラ・敵・弾・拾得物が読める",
         "縦画面で切れる箇所を確認する"
       ],
       "progress": {
-        "state": "revise",
+        "state": "external-qa",
         "referenceImage": {
           "provider": "google-drive",
           "fileId": "1E-rXKw5mxeiTB4kEPiai219cd9sMX-Di",
@@ -511,7 +511,17 @@
             "insideChangedPixels": 7488,
             "pngSha256": "c588b0272934e01aa85779c682c8342a83a113cffe6342260f3a03e8d1aa571d",
             "patchSha256": "3c6b0d49a8ea2a4feb5b25fc8d8d74b9e561356e8b9055e2734221991952809e"
-          }
+          },
+          "fixedFixtureComparison": {
+            "method": "v07〜v09と同じ。iOS Simulator（iPhone 18 Pro、iOS 27.2、Unity 6000.5.1f1、U48比較専用ビルド）の同一フレームで、背景だけを現行（本番カタログ）とv10に切り替えて390×844で描画。(300,70)、(325,100)、(350,125)に本番の弾・記憶片・回復瓶を固定配置。カメラ単体のためHUDは含まない。",
+            "harnessNote": "同じ撮影内の現行と候補だけを比べる。撮影ごとに画面全体と背景以外の描画数が変わるため、v07〜v09の撮影との画素比較はしない。",
+            "nonBackgroundRendererCount": 8,
+            "differingPixels": 12414,
+            "baselineSha256": "464ce72db3ed7abd77ea4ab20399a0e63c3368a09d119e12f127aeeb25c6e941",
+            "candidateSha256": "1cca68cceb2f72f834659fb36aea5a893397f6f8aeb59dbb57561e05a2f9d95a",
+            "result": "差分は画面右上（x 276〜389、y 42〜153）に限られる。v06〜v09と違い、暗い染みが輪郭のある形で残った。弾のまわり（x 285〜314、y 58〜82）の地面の平均はRGB 36/35/55 → 34/32/50で、v07〜v10の中で現行との差が最も大きい（暗い側）。記憶片と回復瓶のまわりも各色1〜5段階暗い。明るい点や細かい模様はない。ただし差し替え範囲全体の暗さは指示の「参照のおよそ8割」には届いていない（平均RGB 61/46/55 → 60/44/51）。固定した3種はいずれの背景でも識別できた。淡い弾との明暗差は少し広がったが、この配置で明確に見やすくなったとまでは言えない。4種の描画で例外・アサーション失敗なし。動的な視認性と採用は別途判断する。"
+          },
+          "runtimeReadability": "NO_CLEAR_GAIN_IN_FIXED_COMPARISON"
         },
         "approvedRun": {
           "version": "v10",
