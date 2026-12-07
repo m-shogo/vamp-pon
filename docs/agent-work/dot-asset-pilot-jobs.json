@@ -490,6 +490,29 @@
           "runtimeReadability": "NO_CLEAR_GAIN_IN_FIXED_COMPARISON",
           "decision": "2026-12-07 Humanが見送りを決定し、生成指示の変更を指示（「見送って指示を変える」）。現行よりわずかに暗いが幅が小さく、暗い染みも減り、固定配置で改善が無かったため。本番素材への差し替えはしない。"
         },
+        "candidateV10": {
+          "version": "v10",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-stage1-background-v10.png",
+            "path": "docs/agent-work/originals/yorunoshirube-stage1-background-v10.png",
+            "sizeBytes": 1170866,
+            "sha256": "97ce386b739a5bfa7dc669a52a8dbbbfd6e799f142ae5b2edfd4db37b22f22dd"
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [
+              80,
+              100
+            ],
+            "featherPx": 8,
+            "outsideChangedPixels": 0,
+            "insideChangedPixels": 7488,
+            "pngSha256": "c588b0272934e01aa85779c682c8342a83a113cffe6342260f3a03e8d1aa571d",
+            "patchSha256": "3c6b0d49a8ea2a4feb5b25fc8d8d74b9e561356e8b9055e2734221991952809e"
+          }
+        },
         "approvedRun": {
           "version": "v10",
           "count": 1,
