@@ -574,6 +574,29 @@
             "verification": "docs/design-targets/generated/unity-u48/production-verification/live-captures/stage1-background/"
           }
         },
+        "candidateV12": {
+          "version": "v12",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-stage1-background-v12.png",
+            "path": "docs/agent-work/originals/yorunoshirube-stage1-background-v12.png",
+            "sizeBytes": 1264914,
+            "sha256": "7b4fe2ef2bb78562e99670f7501c460dce3dd9494cecfeb800bc5ca4894ddada"
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [
+              390,
+              844
+            ],
+            "featherPx": 0,
+            "outsideChangedPixels": 0,
+            "insideChangedPixels": 328776,
+            "pngSha256": "eb499707fb524e97c908095701f0958e6832b83223d03518465ccd3e3c66199d",
+            "patchSha256": "ed12152fc987b2598759142d920427da6b46cca018561175bca2236a80ee7f32"
+          }
+        },
         "approvedRun": {
           "version": "v12",
           "count": 1,
