@@ -26,7 +26,8 @@ export const BACKOFF_MAX_MS = 4 * 60 * 60 * 1000;
 export const nextBackoff = previous => Math.min(BACKOFF_MAX_MS, Math.max(BACKOFF_MIN_MS, (previous ?? 0) * 2));
 
 // Approved single-candidate backgrounds from a parsed work table. A row whose
-// candidate already holds every processing field needs no Drive call.
+// candidate already holds every processing field, or is recorded as no-image,
+// needs no Drive call.
 export function selectTargets(queue) {
   const targets = [];
   for (const row of queue?.assets ?? []) {
@@ -35,9 +36,12 @@ export function selectTargets(queue) {
     if (row?.type !== 'background' || run?.count !== 1 || !/^[a-z0-9-]+$/.test(row.id ?? '') ||
         !/^v\d+$/.test(run.version ?? '') || !/^[a-zA-Z0-9_-]+\.png$/.test(run.driveFileName ?? '') ||
         ![patch?.x, patch?.y, patch?.width, patch?.height].every(Number.isSafeInteger)) continue;
-    const processing = row.progress[`candidate${run.version.toUpperCase()}`]?.processing;
-    const recorded = PROCESSING_FIELDS.every(name => processing?.[name] !== undefined);
-    targets.push({ id: row.id, version: run.version, file: run.driveFileName, recorded });
+    const candidate = row.progress[`candidate${run.version.toUpperCase()}`];
+    const recorded = PROCESSING_FIELDS.every(name => candidate?.processing?.[name] !== undefined);
+    const target = { id: row.id, version: run.version, file: run.driveFileName, recorded };
+    // A version recorded as producing no image will never reach Drive: do not ask Drive for it.
+    if (candidate?.status === 'no-image') target.noImage = true;
+    targets.push(target);
   }
   return targets;
 }
@@ -60,7 +64,7 @@ export function classify({ stdout = '', stderr = '', code = 0 }) {
   return { status: 'error', detail: text.trim().slice(0, 200) };
 }
 
-const RETRYABLE = new Set(['drive-backoff', 'waiting-for-drive-file', 'drive-rate-limited', 'already-recorded', 'recorded', 'pr-open', 'pr-created', 'pr-closed']);
+const RETRYABLE = new Set(['no-image', 'drive-backoff', 'waiting-for-drive-file', 'drive-rate-limited', 'already-recorded', 'recorded', 'pr-open', 'pr-created', 'pr-closed']);
 
 function sh(cmd, args, opts = {}) {
   return execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024, ...opts });
@@ -97,6 +101,7 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
       const item = { id: target.id, version: target.version, branch };
       items.push(item);
       if (target.recorded) { item.status = 'already-recorded'; continue; }
+      if (target.noImage) { item.status = 'no-image'; continue; }
       if (state.backoffUntil && now() < state.backoffUntil) { item.status = 'drive-backoff'; item.until = new Date(state.backoffUntil).toISOString(); continue; }
       // A branch already pushed for this version holds the record: never redo it.
       if (git('branch', '-r', '--list', `origin/${branch}`).trim()) {

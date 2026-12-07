@@ -28,6 +28,14 @@ describe('intake target selection', () => {
     ]);
   });
 
+  it('skips a version recorded as producing no image', () => {
+    const noImage = row('v07');
+    noImage.progress.candidateV07 = { version: 'v07', status: 'no-image' };
+    expect(selectTargets({ assets: [noImage] })).toEqual([
+      { id: 'stage1-background', version: 'v07', file: 'yorunoshirube-stage1-background-v07.png', recorded: false, noImage: true },
+    ]);
+  });
+
   it('separates retryable Drive states from failures', () => {
     expect(classify({ stdout: '{"status":"waiting-for-drive-file"}' }).status).toBe('waiting-for-drive-file');
     expect(classify({ stdout: '{"status":"drive-rate-limited"}' }).status).toBe('drive-rate-limited');
@@ -98,6 +106,16 @@ else {
     expect(result.items.map(item => item.status)).toEqual(['already-recorded']);
     expect(readFileSync(t.log, 'utf8')).toBe('');
     expect(t.git(t.origin, 'branch', '--list').trim()).toBe('* main');
+  });
+
+  it('does not call Drive for a version recorded as no-image', async () => {
+    const noImage = row('v07');
+    noImage.progress.candidateV07 = { version: 'v07', status: 'no-image' };
+    const t = setup([noImage], 'record');
+    const result = await t.run();
+    expect(result.status).toBe('ok');
+    expect(result.items.map(item => item.status)).toEqual(['no-image']);
+    expect(readFileSync(t.log, 'utf8')).toBe('');
   });
 
   it('waits without changes while the original is not in Drive', async () => {
