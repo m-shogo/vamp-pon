@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "description": "U48 の人間選定（AI推奨46件の採用）を履歴として残したまま、その後の Human 決定で本番素材だけを差し替えた記録。差し替え元は human-overrides/ に置き、変更しない。",
+  "overrides": [
+    {
+      "assetGroup": "stage1-background",
+      "decidedAt": "2026-12-07",
+      "decidedBy": "Human",
+      "decisionText": "stage1-background の本番背景を ヨルノシルベ候補 v11 の比較画像に差し替える。",
+      "scope": "右上の試験範囲（x241–318, y91–188 の画素）だけが v11 の地面。ほかの画素は差し替え前の本番背景と同じ。",
+      "supersededCandidateId": "stage1-background-c-night-street",
+      "supersededProductionSha256": "b07e10ab845f6e342dee06f81cbbf22a50a8ce3ea8f89a79ce810f57d4ac1c17",
+      "sourcePath": "docs/design-targets/generated/unity-u48/human-overrides/stage1-background-v11.png",
+      "sourceSha256": "e98a6e27e06792f23f0e7fbc888292222616faf2fc1f283d09a1434844ea56fe",
+      "originalPath": "docs/agent-work/originals/yorunoshirube-stage1-background-v11.png",
+      "originalSha256": "062d6a7fbde450c03266fef8f8323206a1166d21357ad20e4a45b8ae632ee419",
+      "workTableRef": "docs/agent-work/dot-asset-pilot-jobs.json#adoptedCandidate",
+      "productionGuidPreserved": "09a8aa1dee5f527282b79c3e2c3e7821",
+      "importSettingsPreserved": true
+    }
+  ]
+}

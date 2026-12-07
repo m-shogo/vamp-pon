@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Capture the 46 approved U48 production visual groups on one iOS Simulator build."""
+"""Capture the 46 approved U48 production visual groups on one iOS Simulator build.
+
+`--only GROUP` (repeatable) re-captures just those groups and replaces their entries in the
+existing manifest, e.g. after a Human production override changes one asset.
+"""
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import shutil
@@ -11,7 +16,10 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PIL import Image
+try:
+    from PIL import Image
+except ModuleNotFoundError:  # macOS without Pillow: fall back to sips for PPM -> PNG
+    Image = None
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,21 +50,35 @@ def booted_simulator() -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", action="append", default=[], help="re-capture only this asset group (repeatable)")
+    only = set(parser.parse_args().only)
     if not APP.is_dir():
         raise RuntimeError(f"Production Simulator app is missing: {APP}")
     approved = json.loads(APPROVED.read_text())
     groups = approved["entries"]
     if len(groups) != 46 or len({item["assetGroup"] for item in groups}) != 46:
         raise RuntimeError("Approved production set must contain 46 unique groups.")
+    unknown = only - {item["assetGroup"] for item in groups}
+    if unknown:
+        raise RuntimeError(f"Unknown asset groups: {sorted(unknown)}")
+    previous = json.loads(MANIFEST.read_text()) if only else None
+    if only:
+        groups = [item for item in groups if item["assetGroup"] in only]
 
     device = booted_simulator()
     run("xcrun", "simctl", "install", device, str(APP))
     container = Path(run("xcrun", "simctl", "get_app_container", device, BUNDLE_ID, "data"))
     simulator_root = container / "Documents/u48-production-visual-captures"
     request_path = container / REQUEST
-    if CAPTURES.exists():
-        shutil.rmtree(CAPTURES)
-    CAPTURES.mkdir(parents=True)
+    if only:
+        for group in only:
+            if (CAPTURES / group).exists():
+                shutil.rmtree(CAPTURES / group)
+    else:
+        if CAPTURES.exists():
+            shutil.rmtree(CAPTURES)
+        CAPTURES.mkdir(parents=True)
     entries: list[dict[str, object]] = []
     group_runs: list[dict[str, object]] = []
 
@@ -94,8 +116,11 @@ def main() -> None:
             result = json.loads(result_path.read_text())
             source_ppm = simulator_group / "screenshots" / f"{result_path.stem}.ppm"
             screenshot_path = screenshots / f"{result_path.stem}.png"
-            with Image.open(source_ppm) as image:
-                image.convert("RGB").save(screenshot_path, format="PNG", optimize=True)
+            if Image is None:
+                run("sips", "-s", "format", "png", str(source_ppm), "--out", str(screenshot_path))
+            else:
+                with Image.open(source_ppm) as image:
+                    image.convert("RGB").save(screenshot_path, format="PNG", optimize=True)
             copied_result = results / result_path.name
             shutil.copy2(result_path, copied_result)
             record = {
@@ -149,9 +174,17 @@ def main() -> None:
             "assertionFailureCount": summary["assertionFailureCount"],
             "passed": summary["passed"],
         })
-        print(f"[{index:02d}/46] {group}: 3 production live captures PASS", flush=True)
+        print(f"[{index:02d}/{len(groups)}] {group}: 3 production live captures PASS", flush=True)
 
     run("xcrun", "simctl", "terminate", device, BUNDLE_ID, check=False)
+    if previous is not None:
+        order = [item["assetGroup"] for item in approved["entries"]]
+        fresh_entries = {(item["assetGroup"], item["viewport"]): item for item in entries}
+        fresh_runs = {item["assetGroup"]: item for item in group_runs}
+        entries = [fresh_entries.get((item["assetGroup"], item["viewport"]), item) for item in previous["entries"] if item["assetGroup"] not in only or (item["assetGroup"], item["viewport"]) in fresh_entries]
+        group_runs = [fresh_runs.get(item["assetGroup"], item) for item in previous["groupRuns"]]
+        if len(entries) != len(previous["entries"]) or [item["assetGroup"] for item in group_runs] != order:
+            raise RuntimeError("Partial re-capture did not replace the previous entries one for one.")
     now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     counts = {name: sum(item["viewport"] == name for item in entries) for name in ("compact", "standard", "large")}
     manifest = {
