@@ -977,6 +977,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV02": {
+          "version": "v02",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-yui-design-sheet-01-identity-turnaround-v02.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-yui-design-sheet-01-identity-turnaround-v02.png",
+            "sizeBytes": 2791759,
+            "sha256": "771807302071069970364b70f5ff9a1b8da953ce159ea42f5ff900e80ac82794"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "771807302071069970364b70f5ff9a1b8da953ce159ea42f5ff900e80ac82794"
+          }
+        },
         "approvedRun": {
           "version": "v02",
           "count": 1,
