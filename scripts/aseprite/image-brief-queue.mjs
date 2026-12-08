@@ -106,9 +106,22 @@ export function applyBrief(text, brief, row, { referenceSha256, date }) {
   if (!row) return addMasterRow(text, brief, { referenceSha256, date });
   const previous = row.progress.approvedRun;
   let patch = rangeToPatch(brief.range, row.deliverables?.[0]?.sizePx) ?? previous.patch;
-  // A transparent sheet cell is replaced outright, with hard alpha like the rest of the sheet.
+  // A transparent sheet cell is replaced outright.
   if (row.deliverables?.[0]?.alpha === 'required' && brief.range !== undefined) {
-    patch = { ...patch, featherPx: 0, cropToAspect: true, alphaThreshold: 128 };
+    patch = { ...patch, featherPx: 0, cropToAspect: true };
+  }
+  // The row's measured dot standard (grid and alpha edges of the current production image)
+  // decides how the candidate is finished, so a replaced part matches the rest.
+  const dot = row.dotStandard;
+  if (dot) {
+    const { alphaThreshold, alphaFloor, pixelScale, fitSubject, ...rest } = patch;
+    patch = { ...rest,
+      ...(dot.fitSubject && { fitSubject: dot.fitSubject }),
+      ...(dot.pixelScale > 1 && { pixelScale: dot.pixelScale }),
+      ...(dot.alphaFloor !== undefined && { alphaFloor: dot.alphaFloor }),
+      ...(dot.alphaThreshold !== undefined && { alphaThreshold: dot.alphaThreshold }) };
+  } else if (row.deliverables?.[0]?.alpha === 'required' && patch.alphaThreshold === undefined && patch.alphaFloor === undefined) {
+    patch = { ...patch, alphaThreshold: 128 };
   }
   const approvedRun = {
     version: brief.version,

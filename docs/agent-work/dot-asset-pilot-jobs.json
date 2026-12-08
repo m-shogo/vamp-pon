@@ -5,6 +5,7 @@
   "assets": [
     {
       "id": "pickup-exp",
+      "dotStandard": {"pixelScale": 2, "alphaThreshold": 128, "maxColors": 3, "measured": "2026-12-08 本番 pickup-exp.png（180×180）を実測。2×2の粒の一致100%、3色、不透明度は0と255だけ。v02の加工結果は粒0%、884色、半透明67段で本番と作りが違う。本番差し替え前に90×90の粒と3色前後へ整える加工が必要（未実装）。"},
       "type": "item",
       "baseline": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/pickup-exp.png",
       "referenceIds": [
@@ -152,6 +153,7 @@
     },
     {
       "id": "enemy-onbu",
+      "dotStandard": {"alphaFloor": 16, "fitSubject": "neighbors", "measured": "2026-12-08 本番 enemy-onbu.png（1440×1080）を実測。不透明部分の約15%（25,479画素）が半透明で、48コマすべての縁がなめらか。2×2の粒の一致は45%で格子なし。色は6,894色。差し替えるコマも縁を二値化せず、不透明度16未満を透明、239超を不透明にし、間はなめらかなまま残す。移動8コマの体の幅は64〜78px、下端はy121〜134。差し替えるコマは、左右の隣のコマの体の幅・下端・中心に合わせて縮小する（v01の原本は体が1割小さく6px上に描かれた）。"},
       "type": "enemy",
       "baseline": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/enemy-onbu.png",
       "referenceIds": [
@@ -290,6 +292,7 @@
     },
     {
       "id": "stage1-background",
+      "dotStandard": {"pixelScale": 2, "measured": "2026-12-08 本番 stage1-background.png（390×844）を実測。2×2の粒の一致が97%で、195×422のドットを2倍にした絵。色は3,553色。v12（全面差し替え）は5%で粒が崩れていた。候補は195×422へ縮小してから2倍の粒に戻して合成する。"},
       "type": "background",
       "baseline": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/stage1-background.png",
       "referenceIds": [
