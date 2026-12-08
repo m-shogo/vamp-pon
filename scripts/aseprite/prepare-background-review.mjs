@@ -122,6 +122,7 @@ function recordProcessing(record, storage) {
       insideChangedPixels: record.insideChangedPixels,
       pngSha256: record.reviewSha256,
       patchSha256: record.patchSha256,
+      ...(record.chromaKey && { chromaKey: record.chromaKey }),
     };
     for (const [name, value] of Object.entries(fields)) {
       if (candidate?.processing?.[name] !== undefined &&
@@ -252,11 +253,13 @@ async function run() {
 
   const baseline = resolve(repo, row.baseline);
   const lua = join(repo, 'scripts/aseprite/compose-background-review.lua');
+  // A transparent sheet whose original came back opaque gets its flat background keyed out first.
+  const keyer = join(repo, 'scripts/aseprite/key-opaque-background.lua');
   const recipe = {
     id, version, originalSha256: expectedSha256, baselineSha256: hash(baseline),
     compositorSha256: hash(lua), patch: { x: patch.x, y: patch.y, width: patch.width, height: patch.height },
     featherPx, ...(crop && { cropPx: [crop.width, crop.height] }),
-    ...(patch.alphaThreshold !== undefined && { alphaThreshold: patch.alphaThreshold }),
+    ...(patch.alphaThreshold !== undefined && { alphaThreshold: patch.alphaThreshold, keyerSha256: hash(keyer) }),
   };
   const parent = resolve(reviewRoot, id);
   const output = join(parent, version);
@@ -281,9 +284,22 @@ async function run() {
     const original = drive ? join(scratch, 'original.png') : input;
     if (drive) writeFileSync(original, png);
     let scaled = original;
+    let chromaKey;
+    if (recipe.alphaThreshold !== undefined) {
+      const keyed = join(scratch, 'keyed.png');
+      const out = execFileSync(aseprite, ['-b', '--script-param', `input=${original}`, '--script-param', `output=${keyed}`, '--script', keyer], { encoding: 'utf8' });
+      const match = out.match(/^Keyed background: colors=(\S+) pixels=(\d+) of=(\d+)$/m);
+      if (match && existsSync(keyed)) {
+        scaled = keyed;
+        chromaKey = { colors: match[1].split(','), keyedPixels: Number(match[2]), totalPixels: Number(match[3]) };
+      } else if (!/^Already transparent: \d+$/m.test(out)) {
+        throw new Error('The background keyer gave no result.');
+      }
+    }
     if (crop) {
-      scaled = join(scratch, 'cropped.png');
-      execFileSync('/usr/bin/sips', ['-c', String(crop.height), String(crop.width), original, '--out', scaled]);
+      const cropped = join(scratch, 'cropped.png');
+      execFileSync('/usr/bin/sips', ['-c', String(crop.height), String(crop.width), scaled, '--out', cropped]);
+      scaled = cropped;
     }
     execFileSync('/usr/bin/sips', ['-z', String(patch.height), String(patch.width), scaled, '--out', patchPng]);
     const params = { baseline, candidate: patchPng, output: review, ...recipe.patch, feather: recipe.featherPx,
@@ -293,7 +309,7 @@ async function run() {
     const verified = result.match(/^Verified review: inside=(\d+) outside=0$/m);
     if (!verified || !existsSync(review)) throw new Error('Aseprite did not confirm unchanged pixels outside the patch.');
     const record = { recipe, status: 'review-exported', outsideChangedPixels: 0,
-      insideChangedPixels: Number(verified[1]), reviewSha256: hash(review), patchSha256: hash(patchPng) };
+      insideChangedPixels: Number(verified[1]), reviewSha256: hash(review), patchSha256: hash(patchPng), ...(chromaKey && { chromaKey }) };
     writeFileSync(join(scratch, recordName), JSON.stringify(record, null, 2) + '\n');
     renameSync(scratch, output);
     return { ...record, output, reused: false, ...(recordFlag && { workTable: recordProcessing(record, drive?.storage) }) };

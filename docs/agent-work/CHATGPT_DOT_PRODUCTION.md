@@ -185,6 +185,8 @@ Chrome 拡張（figma-ai-project の 0.20.0 以降）は Drive に保存を頼�
 `docs/agent-work/image-briefs.md` に Human が生成指示を書くと、生成・保存・取り込みが人の操作なしで1版ずつ進む。書き方と止まる条件はその md に書いてある。
 
 - 定期起動の `run-background-intake.sh` は `--auto` で実行する（`INTAKE_AUTO=0` で従来の `--publish` だけに戻る）。
+- 設定シート（`種類: master`）は原本をそのまま保存し、作業表の `candidateVxx.processing.status` を `stored-original` にする。Drive は使わず、拡張のダウンロードだけから取り込む。
+- 透過が必要な敵シートで原本が不透明だったときは、縁から続く無地か市松模様の背景だけを抜いてから合成する。縁が無地でなければ止まる。
 - `--auto` は `--publish` に加えて次を行う。結果は `intake-last.json` の `merges` と `queue` に出る。
   - 自動化ブランチ（`automation/background-intake/*`、`automation/image-queue/*`）の開いている PR を確かめ、すべてのチェックが成功していれば squash マージしてブランチを消す。取り込み PR は作業表と原本1枚だけ、承認 PR は作業表だけを変えるものに限る。ほかのファイルが混ざったもの（`not-auto-mergeable`）、チェックが落ちたもの（`checks-failed`）、衝突したもの（`conflicting`）はマージせず `attention` にする。
   - 自動化 PR が1つも開いておらず、今の版の加工記録が main にあれば、md の次の版（今の版より大きい番号の最初の見出し）を作業表へ移す PR を `automation/image-queue/<素材ID>-<版>` に作る。変えるのはその行の `generate`、`queueStatus`、`progress.state`、`approvedRun` だけ。参照画像は main の PNG（1MB 以下）の SHA-256 を記録する。

@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BRIEFS, PATCH_TYPES, QUEUE_BRANCH_PREFIX, REFERENCE_MAX_BYTES, applyBrief, nextBrief, parseBriefs } from './image-brief-queue.mjs';
+import { BRIEFS, MASTER_TYPE, PATCH_TYPES, QUEUE_BRANCH_PREFIX, recordStoredOriginal, REFERENCE_MAX_BYTES, applyBrief, nextBrief, parseBriefs } from './image-brief-queue.mjs';
 
 export const QUEUE = 'docs/agent-work/dot-asset-pilot-jobs.json';
 export const BRANCH_PREFIX = 'automation/background-intake/';
@@ -56,6 +56,14 @@ export function selectTargets(queue) {
   for (const row of queue?.assets ?? []) {
     const run = row?.progress?.approvedRun;
     const patch = run?.patch;
+    if (row?.type === MASTER_TYPE && run?.count === 1 && /^[a-z0-9-]+$/.test(row.id ?? '') && /^v\d+$/.test(run.version ?? '') &&
+        run.driveFileName === `yorunoshirube-${row.id}-${run.version}.png`) {
+      const candidate = row.progress[`candidate${run.version.toUpperCase()}`];
+      const target = { id: row.id, version: run.version, file: run.driveFileName, recorded: candidate?.processing?.pngSha256 !== undefined, master: true };
+      if (candidate?.status === 'no-image') target.noImage = true;
+      targets.push(target);
+      continue;
+    }
     if (!PATCH_TYPES.includes(row?.type) || run?.count !== 1 || !/^[a-z0-9-]+$/.test(row.id ?? '') ||
         !/^v\d+$/.test(run.version ?? '') || !/^[a-zA-Z0-9_-]+\.png$/.test(run.driveFileName ?? '') ||
         ![patch?.x, patch?.y, patch?.width, patch?.height].every(Number.isSafeInteger)) continue;
@@ -87,19 +95,21 @@ export function classify({ stdout = '', stderr = '', code = 0 }) {
   return { status: 'error', detail: text.trim().slice(0, 200) };
 }
 
-const RETRYABLE = new Set(['no-image', 'drive-backoff', 'waiting-for-drive-file', 'drive-rate-limited', 'already-recorded', 'recorded', 'pr-open', 'pr-created', 'pr-closed']);
+const RETRYABLE = new Set(['waiting-for-download', 'no-image', 'drive-backoff', 'waiting-for-drive-file', 'drive-rate-limited', 'already-recorded', 'recorded', 'pr-open', 'pr-created', 'pr-closed']);
 
 function sh(cmd, args, opts = {}) {
   return execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024, ...opts });
 }
 
+// Reference copies made smaller than the extension's 1 MB limit, added by the approval PR.
+export const DERIVED_REFS_DIR = 'docs/agent-work/refs/derived';
 const CHECK_OK = new Set(['SUCCESS', 'SKIPPED', 'NEUTRAL']);
 const CHECK_FAILED = new Set(['FAILURE', 'CANCELLED', 'TIMED_OUT', 'ACTION_REQUIRED', 'ERROR', 'STARTUP_FAILURE']);
 // One status for an open automation PR from `gh pr view --json files,statusCheckRollup,mergeable`.
 export function mergeDecision(headRefName, view) {
   const files = (view.files ?? []).map(file => file.path);
   const allowed = headRefName.startsWith(QUEUE_BRANCH_PREFIX)
-    ? files.length === 1 && files[0] === QUEUE
+    ? files.includes(QUEUE) && files.length <= 2 && files.every(path => path === QUEUE || new RegExp(`^${DERIVED_REFS_DIR}/[a-zA-Z0-9_.-]+\\.png$`).test(path))
     : headRefName.startsWith(BRANCH_PREFIX) && files.includes(QUEUE) && files.length <= 2 &&
       files.every(path => path === QUEUE || new RegExp(`^${ORIGINALS_DIR}/[a-zA-Z0-9_-]+\\.png$`).test(path));
   if (!allowed) return 'not-auto-mergeable';
@@ -168,6 +178,8 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, au
       try { git('cat-file', '-e', `${main}:${ORIGINALS_DIR}/${target.file}`); } catch { inGit = false; }
       const downloaded = inGit ? null : readDownloadedOriginal(downloadsDir(env), target.file);
       if (downloaded?.invalid) { item.status = 'download-invalid'; continue; }
+      // Masters come only from the extension's download (or Git): never from Drive.
+      if (target.master && !inGit && !downloaded) { item.status = 'waiting-for-download'; continue; }
       if (!inGit && !downloaded && state.backoffUntil && now() < state.backoffUntil) { item.status = 'drive-backoff'; item.until = new Date(state.backoffUntil).toISOString(); continue; }
       // A branch already pushed for this version holds the record: never redo it.
       if (git('branch', '-r', '--list', `origin/${branch}`).trim()) {
@@ -185,7 +197,19 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, au
       }
       const fromRepo = inGit || !!downloaded;
       let run;
-      try {
+      if (target.master) {
+        try {
+          const png = readFileSync(join(worktree, originalPath));
+          const sha256 = createHash('sha256').update(png).digest('hex');
+          if (!png.subarray(0, 8).equals(PNG_MAGIC)) throw new Error('The master original is not a PNG.');
+          const table = readFileSync(join(worktree, QUEUE), 'utf8');
+          writeFileSync(join(worktree, QUEUE), recordStoredOriginal(table, target.id, target.version,
+            { path: originalPath, sha256, sizeBytes: png.length, width: png.readUInt32BE(16), height: png.readUInt32BE(20) }));
+          run = { stdout: JSON.stringify({ status: 'review-exported', workTable: 'updated', output: originalPath, reviewSha256: sha256, recipe: { originalSha256: sha256 } }), code: 0 };
+        } catch (error) {
+          run = { stdout: '', stderr: String(error.message), code: 1 };
+        }
+      } else try {
         run = { stdout: execFileSync(node, [join(worktree, 'scripts/aseprite/prepare-background-review.mjs'),
           target.id, target.version, ...(fromRepo ? ['.', '--git'] : [remote, '--rclone']), reviewRoot, '--record'],
         { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env, cwd: worktree, timeout: 10 * 60 * 1000 }), code: 0 };
@@ -228,17 +252,20 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, au
       git('switch', '--quiet', '-C', branch);
       git('add', ...expected);
       const origin = downloaded ? '拡張がダウンロードへ保存した原本' : inGit ? 'Git の原本' : 'Drive 原本';
-      git('commit', '--quiet', '-m', `${target.id} ${target.version} の加工記録を作業表へ追記する\n\n${origin}（SHA-256 ${item.review.originalSha256}）を読み取り、\nAseprite で矩形外 0 画素の比較画像を書き出した。採用判断は含まない。`);
+      git('commit', '--quiet', '-m', target.master
+        ? `${target.id} ${target.version} の原本を保存し作業表へ記録する\n\n${origin}（SHA-256 ${item.review.originalSha256}）を加工せずに保存した。`
+        : `${target.id} ${target.version} の加工記録を作業表へ追記する\n\n${origin}（SHA-256 ${item.review.originalSha256}）を読み取り、\nAseprite で矩形外 0 画素の比較画像を書き出した。採用判断は含まない。`);
       if (env.INTAKE_REPO_CHECK !== 'skip') sh(env.INTAKE_REPO_CHECK || join(env.HOME ?? '', '.local/bin/repo-check'), [worktree], { env });
       git('push', '--quiet', 'origin', `HEAD:refs/heads/${branch}`);
       const url = gh('pr', 'create', '--base', 'main', '--head', branch,
-        '--title', `${target.id} ${target.version} の加工記録を作業表へ追記する`,
+        '--title', target.master ? `${target.id} ${target.version} の原本を保存する` : `${target.id} ${target.version} の加工記録を作業表へ追記する`,
         '--body', [
-          `承認済み候補 ${target.id} ${target.version} の${origin}を読み取り、Aseprite で比較画像を書き出した記録です。`,
+          target.master
+            ? `承認済み候補 ${target.id} ${target.version} の${origin}を、加工せずに保存した記録です。`
+            : `承認済み候補 ${target.id} ${target.version} の${origin}を読み取り、Aseprite で比較画像を書き出した記録です。`,
           '',
           `- 原本 SHA-256: \`${item.review.originalSha256}\``,
-          `- 比較画像 SHA-256: \`${item.review.pngSha256}\``,
-          '- 矩形外の変更画素: 0',
+          ...(target.master ? [] : [`- 比較画像 SHA-256: \`${item.review.pngSha256}\``, '- 矩形外の変更画素: 0']),
           '',
           downloaded ? `変更は作業表と原本（\`${originalPath}\`）のみ。採用・本番差し替えの判断は含みません。Unity での比較は未実施です。` : '変更は作業表のみ。採用・本番差し替えの判断は含みません。Unity での比較は未実施です。',
         ].join('\n')).trim();
@@ -269,25 +296,45 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, au
         // A branch already pushed for this version means it was offered once: never redo it.
         if (git('branch', '-r', '--list', `origin/${branch}`).trim()) return { status: 'branch-exists', id, version, branch };
         let referenceSha256;
+        let derived = null;
         if (found.brief.reference) {
-          if (!/^(?!.*\.\.)docs\/agent-work\/refs\/[A-Za-z0-9._-]+\.png$/.test(found.brief.reference)) throw new Error(`参照 must be a PNG under docs/agent-work/refs/: ${found.brief.reference}`);
-          const png = execFileSync('git', ['-C', worktree, 'show', `${head}:${found.brief.reference}`], { env, maxBuffer: 32 * 1024 * 1024 });
-          if (png.length > REFERENCE_MAX_BYTES || !png.subarray(0, 8).equals(PNG_MAGIC)) throw new Error(`参照 must be a PNG of at most ${REFERENCE_MAX_BYTES} bytes.`);
-          referenceSha256 = createHash('sha256').update(png).digest('hex');
+          if (!/^(?!.*\.\.)docs\/agent-work\/(refs|originals)\/[A-Za-z0-9._-]+\.png$/.test(found.brief.reference)) throw new Error(`参照 must be a PNG under docs/agent-work/refs/ or originals/: ${found.brief.reference}`);
+          // An earlier sheet used as the reference may not have been generated yet.
+          try { git('cat-file', '-e', `${head}:${found.brief.reference}`); } catch { return { status: 'waiting-for-reference', id, version, reference: found.brief.reference }; }
+          const png = execFileSync('git', ['-C', worktree, 'show', `${head}:${found.brief.reference}`], { env, maxBuffer: 64 * 1024 * 1024 });
+          if (!png.subarray(0, 8).equals(PNG_MAGIC)) throw new Error('参照 must be a PNG.');
+          if (png.length > REFERENCE_MAX_BYTES) {
+            // Attach a smaller copy: the extension reads at most 1 MB from GitHub.
+            const name = found.brief.reference.split('/').pop().replace(/\.png$/, '');
+            derived = { path: `${DERIVED_REFS_DIR}/${name}-1024.png`, source: found.brief.reference };
+            mkdirSync(join(worktree, DERIVED_REFS_DIR), { recursive: true });
+            const scratch = join(reviewRoot, `.reference-${process.pid}.png`);
+            writeFileSync(scratch, png);
+            for (const edge of [1024, 768, 512]) {
+              sh(env.INTAKE_SIPS_BIN || '/usr/bin/sips', ['-Z', String(edge), scratch, '--out', join(worktree, derived.path)], { env });
+              if (statSync(join(worktree, derived.path)).size <= REFERENCE_MAX_BYTES) break;
+            }
+            rmSync(scratch, { force: true });
+            const small = readFileSync(join(worktree, derived.path));
+            if (small.length > REFERENCE_MAX_BYTES) throw new Error('Could not make the reference smaller than 1 MB.');
+            referenceSha256 = createHash('sha256').update(small).digest('hex');
+          } else {
+            referenceSha256 = createHash('sha256').update(png).digest('hex');
+          }
         }
         const date = new Date(now()).toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
-        const next = applyBrief(tableText, found.brief, found.row, { referenceSha256, date });
+        const next = applyBrief(tableText, derived ? { ...found.brief, reference: derived.path } : found.brief, found.row, { referenceSha256, date });
         git('checkout', '--quiet', '--detach', head);
         writeFileSync(join(worktree, QUEUE), next);
         git('switch', '--quiet', '-C', branch);
-        git('add', QUEUE);
-        git('commit', '--quiet', '-m', `${id} ${version} を ${BRIEFS} の指示から承認する\n\nHuman が記入した生成指示を作業表の承認済みの版へ移した。生成は一度だけ。`);
+        git('add', QUEUE, ...(derived ? [derived.path] : []));
+        git('commit', '--quiet', '-m', `${id} ${version} を ${BRIEFS} の指示から承認する\n\nimage-briefs.md の生成指示を作業表の承認済みの版へ移した。生成は一度だけ。`);
         if (env.INTAKE_REPO_CHECK !== 'skip') sh(env.INTAKE_REPO_CHECK || join(env.HOME ?? '', '.local/bin/repo-check'), [worktree], { env });
         git('push', '--quiet', 'origin', `HEAD:refs/heads/${branch}`);
         const url = gh('pr', 'create', '--base', 'main', '--head', branch,
           '--title', `${id} ${version} を生成指示から承認する`,
           '--body', [
-            `\`${BRIEFS}\` に Human が記入した ${id} ${version} の生成指示を、作業表の承認済みの版へ移します。`,
+            `\`${BRIEFS}\` の ${id} ${version} の生成指示を、作業表の承認済みの版へ移します。`,
             '',
             '- 変更は作業表のみ（生成指示、queueStatus、approvedRun）',
             `- 参照画像: ${found.brief.reference ? `\`${found.brief.reference}\`（SHA-256 \`${referenceSha256}\`）` : 'なし'}`,
@@ -297,7 +344,7 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, au
         git('checkout', '--quiet', '--detach', head);
         return { status: 'pr-created', id, version, branch, pr: url };
       } catch (error) {
-        try { git('checkout', '--quiet', '--', '.'); git('checkout', '--quiet', '--detach', 'origin/main'); } catch {}
+        try { git('checkout', '--quiet', '--', '.'); git('clean', '--quiet', '-fd', '--', DERIVED_REFS_DIR); git('checkout', '--quiet', '--detach', 'origin/main'); } catch {}
         return { status: 'error', detail: String(error.stderr ?? error.message).trim().slice(0, 300) };
       }
     }
