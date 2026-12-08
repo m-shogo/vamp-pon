@@ -4,6 +4,8 @@ Date: 2026-07-27
 Status: **HOLD / documentation-only / mandatory reference before image generation**
 Repository: `m-shogo/vamp-pon`
 
+> **2026-12-08 の追記**：キャラクターと敵の設定画は、Human の決定（2026-12-08）により `docs/agent-work/image-briefs.md` に Claude がレビューして書いた指示だけを生成している。絵柄の正本、変えない約束、全体の順番は [GAME_DESIGN_INVENTORY.md](agent-work/GAME_DESIGN_INVENTORY.md) を見る。この文書の「画像を生成しない」は、それ以外の画像（UI、画面全体、未承認の素材）について今も有効。
+
 ## 1. 目的
 
 この文書は、Heavy Designを本物の販売品質へ到達させるために、既存ロードマップだけでは不足していた完成条件を補う必読ゲートである。

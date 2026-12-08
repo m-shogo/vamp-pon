@@ -2,6 +2,8 @@
 
 Status: **CURRENT INVENTORY ENTRYPOINT ON WORKING BRANCH / NO IMAGE GENERATION AUTHORIZATION**
 
+> **2026-12-08 の追記**：キャラクターと敵の設定画は、Human の決定（2026-12-08）により `docs/agent-work/image-briefs.md` に Claude がレビューして書いた指示だけを生成している。絵柄の正本、変えない約束、全体の順番は [GAME_DESIGN_INVENTORY.md](../agent-work/GAME_DESIGN_INVENTORY.md) を見る。この文書の「画像を生成しない」は、それ以外の画像（UI、画面全体、未承認の素材）について今も有効。
+
 この文書は、画像制作の「何が必要か」「何が既にあるか」「何を再利用するか」「何がまだOPENか」「どのCIが守るか」を一箇所から確認するための入口。
 
 画像そのもののStory / Canon / final / runtime Authorityではない。

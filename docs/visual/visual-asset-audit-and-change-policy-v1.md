@@ -2,6 +2,8 @@
 
 Status: **CURRENT WORKING GOVERNANCE / NO AUTOMATIC IMAGE GENERATION**
 
+> **2026-12-08 の追記**：キャラクターと敵の設定画は、Human の決定（2026-12-08）により `docs/agent-work/image-briefs.md` に Claude がレビューして書いた指示だけを生成している。絵柄の正本、変えない約束、全体の順番は [GAME_DESIGN_INVENTORY.md](../agent-work/GAME_DESIGN_INVENTORY.md) を見る。この文書の「画像を生成しない」は、それ以外の画像（UI、画面全体、未承認の素材）について今も有効。
+
 この文書は、画像・設定画・派生素材を増やしても「同じ画像を何度も作る」「何が入っているか分からなくなる」「差し替えで古い正本が復活する」を防ぐための運用ルールです。
 
 ## 1. 何を見れば現在地が分かるか

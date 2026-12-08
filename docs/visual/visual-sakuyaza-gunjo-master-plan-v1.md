@@ -2,6 +2,8 @@
 
 Status: **CURRENT NAMING CORRECTION / LIST ONLY / NO IMAGE GENERATION**
 
+> **2026-12-08 の追記**：キャラクターと敵の設定画は、Human の決定（2026-12-08）により `docs/agent-work/image-briefs.md` に Claude がレビューして書いた指示だけを生成している。絵柄の正本、変えない約束、全体の順番は [GAME_DESIGN_INVENTORY.md](../agent-work/GAME_DESIGN_INVENTORY.md) を見る。この文書の「画像を生成しない」は、それ以外の画像（UI、画面全体、未承認の素材）について今も有効。
+
 この文書は画像生成を開始するための許可ではない。Visual Production台帳に残っていた旧称と、未登録だった群青残響録のVisual Master familyをCurrent Story authorityへ合わせるための制作整理である。
 
 ## 1. 朔夜座

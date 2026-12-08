@@ -5,6 +5,8 @@ Status: **ACTIVE / HD0 DOCUMENTATION FOUNDATION PREPARED / NO IMAGE GENERATION /
 Repository: `m-shogo/vamp-pon`
 Branch: `integration/u49-pr75-integrity-20260727`
 
+> **2026-12-08 の追記**：キャラクターと敵の設定画は、Human の決定（2026-12-08）により `docs/agent-work/image-briefs.md` に Claude がレビューして書いた指示だけを生成している。絵柄の正本、変えない約束、全体の順番は [GAME_DESIGN_INVENTORY.md](agent-work/GAME_DESIGN_INVENTORY.md) を見る。この文書の「画像を生成しない」は、それ以外の画像（UI、画面全体、未承認の素材）について今も有効。
+
 ## 1. 目的
 
 Heavy Designを感覚で「十分」「完璧」と判定せず、documentation、画像生成、人間選択、component制作、Unity実装、実機review、whole-app visual freezeを別のgateとして管理する。

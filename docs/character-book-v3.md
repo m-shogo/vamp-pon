@@ -3,6 +3,8 @@
 Date: 2026-07-28  
 Status: **CURRENT CHARACTER UNDERSTANDING MASTER**
 
+> **古い版（2026-12-08 に印を付けた）**：`character-book-v4.md` が新しい版（v4 の中に「v3 は v4 に置き換えた」とある）。この v3 は経緯として残す。
+
 > この1冊は、ユーザーとAIが「この人どんな人だっけ？」をすぐ戻せるための人物本。  
 > 細かい数値やruntime dataを再定義する本ではない。
 
