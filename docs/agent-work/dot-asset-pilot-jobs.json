@@ -36,6 +36,34 @@
         "暗い地面で弾・回復と区別できる"
       ],
       "progress": {
+        "candidateV03": {
+          "version": "v03",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-pickup-exp-v03.png",
+            "path": "docs/agent-work/originals/yorunoshirube-pickup-exp-v03.png",
+            "sizeBytes": 230866,
+            "sha256": "f53706f092aec101e050b9f0614d6d7d1d04ca253297c9d9a4be8ec9c5d3e2da"
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [
+              180,
+              180
+            ],
+            "featherPx": 0,
+            "outsideChangedPixels": 0,
+            "insideChangedPixels": 3744,
+            "pngSha256": "aebe59cda75c026bb5627b4ef133e34cf068adb3cac912d2f2a56cddc5802882",
+            "patchSha256": "87aaa2173e2d71f7139d35b90bf7b36bb72bab5870594f855eb37e58122ac9cc",
+            "pixelScale": 2,
+            "alphaThreshold": 128,
+            "maxColors": 3,
+            "fitSubject": "neighbors",
+            "fit": "scale=0.1447 width=66.0 bottom=123.0 centre=93.0 frame=1244x1244"
+          }
+        },
         "approvedRun": {
           "version": "v03",
           "count": 1,
