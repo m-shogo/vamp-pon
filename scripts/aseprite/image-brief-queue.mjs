@@ -108,6 +108,20 @@ export function applyBrief(text, brief, row, { referenceSha256, date }) {
   if (brief.brief.length > BRIEF_MAX) throw new Error(`${brief.id} ${brief.version}: the brief is longer than ${BRIEF_MAX} characters.`);
   if (!row) return addMasterRow(text, brief, { referenceSha256, date });
   const previous = row.progress.approvedRun;
+  const approvedRun = row.type === MASTER_TYPE
+    ? masterNextRun(brief, previous, { referenceSha256, date })
+    : patchRun(brief, row, previous, { referenceSha256, date });
+  return replaceApprovedRun(text, brief, row, previous, approvedRun);
+}
+
+// The next version of a master original: kept as is, so no patch.
+function masterNextRun(brief, previous, { referenceSha256, date }) {
+  if (!previous) throw new Error(`${brief.id} ${brief.version}: a master row without an approved run cannot take a new version.`);
+  return masterRun(brief, { referenceSha256, date });
+}
+
+// A part row's run: the brief's range (or the previous run's), finished by the row's dot standard.
+function patchRun(brief, row, previous, { referenceSha256, date }) {
   let patch = rangeToPatch(brief.range, row.deliverables?.[0]?.sizePx) ?? previous?.patch;
   if (!patch) throw new Error(`${brief.id} ${brief.version}: the first brief of a row needs 範囲.`);
   // A transparent sheet cell is replaced outright.
@@ -128,7 +142,7 @@ export function applyBrief(text, brief, row, { referenceSha256, date }) {
   } else if (row.deliverables?.[0]?.alpha === 'required' && patch.alphaThreshold === undefined && patch.alphaFloor === undefined) {
     patch = { ...patch, alphaThreshold: 128 };
   }
-  const approvedRun = {
+  return {
     version: brief.version,
     count: 1,
     driveFileName: `yorunoshirube-${brief.id}-${brief.version}.png`,
@@ -137,6 +151,10 @@ export function applyBrief(text, brief, row, { referenceSha256, date }) {
     patch,
     retry: '画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。',
   };
+}
+
+// Rewrite the row's generate, queue state and approvedRun as text.
+function replaceApprovedRun(text, brief, row, previous, approvedRun) {
   const rowStart = text.indexOf(`      "id": ${JSON.stringify(brief.id)},`);
   const rowEnd = text.indexOf('\n    }', rowStart);
   if (rowStart === -1 || rowEnd === -1 || text.indexOf(`      "id": ${JSON.stringify(brief.id)},`, rowStart + 1) !== -1) {
@@ -190,6 +208,16 @@ export function applyBrief(text, brief, row, { referenceSha256, date }) {
 
 const referenceImage = (brief, referenceSha256) => brief.reference && { referenceImage: { path: brief.reference, sha256: referenceSha256, delivery: 'Chrome拡張がGitHubから取得しSHA-256一致を確認して投稿に添付する。ChatGPTにGitHubの画像を開かせない。' } };
 
+// The approved run of a master original, kept as is (no patch).
+const masterRun = (brief, { referenceSha256, date }) => ({
+  version: brief.version,
+  count: 1,
+  driveFileName: `yorunoshirube-${brief.id}-${brief.version}.png`,
+  scope: `${date} ${BRIEFS} の指示（Claude がレビューして記入、Human が一括採用を決定）から自動で承認。一度だけ生成する。`,
+  ...referenceImage(brief, referenceSha256),
+  retry: '画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。',
+});
+
 // Append a new master row (first version) at the end of the work table's assets.
 function addMasterRow(text, brief, { referenceSha256, date }) {
   if (brief.kind !== MASTER_TYPE || !/^[a-z0-9-]+$/.test(brief.id)) throw new Error(`${brief.id}: a new row needs 種類: master and a lowercase id.`);
@@ -203,14 +231,7 @@ function addMasterRow(text, brief, { referenceSha256, date }) {
     activation: 'human-approved-single-candidate',
     progress: {
       state: 'revise',
-      approvedRun: {
-        version: brief.version,
-        count: 1,
-        driveFileName: `yorunoshirube-${brief.id}-${brief.version}.png`,
-        scope: `${date} ${BRIEFS} の指示（Claude がレビューして記入、Human が一括採用を決定）から自動で承認。一度だけ生成する。`,
-        ...referenceImage(brief, referenceSha256),
-        retry: '画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。',
-      },
+      approvedRun: masterRun(brief, { referenceSha256, date }),
     },
   };
   const end = text.indexOf('\n  ],\n  "commonChecks"');
