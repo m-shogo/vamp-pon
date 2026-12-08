@@ -1,5 +1,7 @@
 # Vamp Pon Stage 1〜5 Causality and Foreshadowing Map
 
+> **古い案（2026-12-08 に印を付けた）**：意味片を「朝まで保持する」という前提で書かれている。今の世界観では夢の世界に物理的な朝は来ない（`docs/00-current-story-world-master.md` 0章・8章）。ステージの手がかりと禁止は `docs/stage-world-lore-integration-v1.md`、伏線は `docs/world-mystery-foreshadow-payoff-ledger-v1.md` を使う。全体は [docs/agent-work/GAME_DESIGN_INVENTORY.md](agent-work/GAME_DESIGN_INVENTORY.md)。この文書は経緯として残す。
+
 ## 0. 目的
 
 Stage 1〜5を、きれいな背景5枚やキャラクター紹介5本にしない。
