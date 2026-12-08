@@ -1082,6 +1082,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-nagi-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-nagi-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2606855,
+            "sha256": "5ccc9c69354539160ff95c8fabf23bf69fc4dbbf0753c2cbd2bc1a609708e3ca"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "5ccc9c69354539160ff95c8fabf23bf69fc4dbbf0753c2cbd2bc1a609708e3ca"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
