@@ -339,6 +339,11 @@ describe('master sheets', () => {
     expect(selectTargets(after).at(-1).recorded).toBe(true);
     expect(nextBrief([{ ...brief, version: 'v02' }], after).brief.version).toBe('v02');
   });
+  it('skips briefs inside an HTML comment, headings included', () => {
+    const briefs = parseBriefs('## a-sheet-01 v01\nA\n<!-- 一時停止\n## a-sheet-02 v01\nB\n一時停止ここまで -->\n## a-sheet-01 v02\nC\n');
+    expect(briefs.map(b => `${b.id} ${b.version} ${b.brief}`)).toEqual(['a-sheet-01 v01 A', 'a-sheet-01 v02 C']);
+  });
+
   it('approves a second new master only after the first one is stored', () => {
     const briefs = parseBriefs('## char-asa-sheet-01 v01\n- 種類: master\nA\n## char-nagi-sheet-01 v01\n- 種類: master\nN\n');
     const text = applyBrief(base, briefs[0], null, { date: 'd' });
