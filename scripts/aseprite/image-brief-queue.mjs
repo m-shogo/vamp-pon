@@ -92,6 +92,8 @@ export function nextBrief(briefs, queue) {
     const { row, run } = current(brief.id);
     // A master row is created by its first brief.
     if (!row && brief.kind === MASTER_TYPE) return { brief, row: null };
+    // A part row from before the brief queue (no approved run yet) starts with a brief that names its range.
+    if (!run && PATCH_TYPES.includes(row?.type) && brief.range !== undefined) return { brief, row };
     if (!run || versionNumber(brief.version) <= versionNumber(run.version)) continue;
     return { brief, row };
   }
@@ -105,7 +107,8 @@ export function applyBrief(text, brief, row, { referenceSha256, date }) {
   if (brief.brief.length > BRIEF_MAX) throw new Error(`${brief.id} ${brief.version}: the brief is longer than ${BRIEF_MAX} characters.`);
   if (!row) return addMasterRow(text, brief, { referenceSha256, date });
   const previous = row.progress.approvedRun;
-  let patch = rangeToPatch(brief.range, row.deliverables?.[0]?.sizePx) ?? previous.patch;
+  let patch = rangeToPatch(brief.range, row.deliverables?.[0]?.sizePx) ?? previous?.patch;
+  if (!patch) throw new Error(`${brief.id} ${brief.version}: the first brief of a row needs 範囲.`);
   // A transparent sheet cell is replaced outright.
   if (row.deliverables?.[0]?.alpha === 'required' && brief.range !== undefined) {
     patch = { ...patch, featherPx: 0, cropToAspect: true };
@@ -147,27 +150,38 @@ export function applyBrief(text, brief, row, { referenceSha256, date }) {
   replaceOnce(/^      "generate": ".*",$/m, `      "generate": ${JSON.stringify(brief.brief)},`, 'generate');
   replaceOnce(/^      "queueStatus": "[a-z-]+",$/m, '      "queueStatus": "revise",', 'queueStatus');
   replaceOnce(/^        "state": "[a-z-]+",$/m, '        "state": "revise",', 'progress.state');
-  const runStart = rowText.indexOf('        "approvedRun": {');
-  const runEnd = rowText.indexOf('\n        }', runStart);
-  if (runStart === -1 || runEnd === -1 || rowText.indexOf('        "approvedRun": {', runStart + 1) !== -1) {
-    throw new Error(`Cannot locate approvedRun of ${brief.id}.`);
-  }
   const block = '        "approvedRun": ' + JSON.stringify(approvedRun, null, 2).replaceAll('\n', '\n        ');
-  rowText = rowText.slice(0, runStart) + block + rowText.slice(runEnd + '\n        }'.length);
+  if (previous) {
+    const runStart = rowText.indexOf('        "approvedRun": {');
+    const runEnd = rowText.indexOf('\n        }', runStart);
+    if (runStart === -1 || runEnd === -1 || rowText.indexOf('        "approvedRun": {', runStart + 1) !== -1) {
+      throw new Error(`Cannot locate approvedRun of ${brief.id}.`);
+    }
+    rowText = rowText.slice(0, runStart) + block + rowText.slice(runEnd + '\n        }'.length);
+  } else {
+    // First brief of an older row: open the approved run at the top of progress, and mark the
+    // row as approved for one candidate per version, as the extension requires.
+    replaceOnce(/^      "progress": \{\n/m, `      "progress": {\n${block},\n`, 'progress');
+    if (row.activation === undefined) {
+      replaceOnce(/^      "queueStatus": "revise",$/m, '      "queueStatus": "revise",\n      "activation": "human-approved-single-candidate",', 'queueStatus');
+    }
+  }
   const next = text.slice(0, rowStart) + rowText + text.slice(rowEnd);
 
-  // Nothing but this row's generate, queueStatus, progress.state and approvedRun may change.
+  // Nothing but this row's generate, queueStatus, progress.state and approvedRun (and, on a
+  // first brief, its activation) may change.
   const before = JSON.parse(text);
   const after = JSON.parse(next);
   const strip = table => JSON.stringify({ ...table, assets: table.assets.map(asset => {
     if (asset.id !== brief.id) return asset;
-    const { generate, queueStatus, progress, ...rest } = asset;
+    const { generate, queueStatus, progress, activation, ...rest } = asset;
     const { state, approvedRun: run, ...otherProgress } = progress ?? {};
-    return { ...rest, progress: otherProgress };
+    return { ...rest, ...(previous && { activation }), progress: otherProgress };
   }) });
   if (strip(before) !== strip(after)) throw new Error('The work-table rewrite changed more than the approved run.');
   const written = after.assets.find(asset => asset.id === brief.id);
-  if (JSON.stringify(written.progress.approvedRun) !== JSON.stringify(approvedRun) || written.generate !== brief.brief) {
+  if (JSON.stringify(written.progress.approvedRun) !== JSON.stringify(approvedRun) || written.generate !== brief.brief ||
+      (!previous && written.activation !== (row.activation ?? 'human-approved-single-candidate'))) {
     throw new Error('The work-table rewrite did not produce the approved run.');
   }
   return next;

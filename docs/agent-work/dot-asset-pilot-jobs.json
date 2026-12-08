@@ -5,7 +5,7 @@
   "assets": [
     {
       "id": "pickup-exp",
-      "dotStandard": {"pixelScale": 2, "alphaThreshold": 128, "maxColors": 3, "measured": "2026-12-08 本番 pickup-exp.png（180×180）を実測。2×2の粒の一致100%、3色、不透明度は0と255だけ。v02の加工結果は粒0%、884色、半透明67段で本番と作りが違う。本番差し替え前に90×90の粒と3色前後へ整える加工が必要（未実装）。"},
+      "dotStandard": {"pixelScale": 2, "alphaThreshold": 128, "maxColors": 3, "fitSubject": "neighbors", "measured": "2026-12-08 本番 pickup-exp.png（180×180）を実測。2×2の粒の一致100%、3色、不透明度は0と255だけ。v02の加工結果は粒0%、884色、半透明67段で本番と作りが違う。90×90の粒・二値の縁・3色へ整える加工で本番と同じ作りにする（maxColors は 2026-12-08 実装）。1セルなので、紙片の幅・下端・中心は本番の同じセルに合わせる。"},
       "type": "item",
       "baseline": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/pickup-exp.png",
       "referenceIds": [
