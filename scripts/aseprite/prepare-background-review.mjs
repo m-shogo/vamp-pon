@@ -96,7 +96,7 @@ function readGitOriginal(name) {
 }
 
 function recordProcessing(record, storage) {
-  const { id, version, originalSha256, patch, featherPx, cropPx, pixelScale, alphaFloor, alphaThreshold, maxColors } = record.recipe;
+  const { id, version, originalSha256, patch, featherPx, cropPx, pixelScale, alphaFloor, alphaThreshold, maxColors, fitSubject } = record.recipe;
   const key = `candidate${version.toUpperCase()}`;
   const scratch = mkdtempSync(join(dirname(queuePath), '.processing-record-'));
   try {
@@ -128,6 +128,7 @@ function recordProcessing(record, storage) {
       ...(alphaThreshold !== undefined && { alphaThreshold }),
       ...(maxColors !== undefined && { maxColors }),
       ...(record.chromaKey && { chromaKey: record.chromaKey }),
+      ...(fitSubject && { fitSubject, fit: record.fit }),
     };
     for (const [name, value] of Object.entries(fields)) {
       if (candidate?.processing?.[name] !== undefined &&
