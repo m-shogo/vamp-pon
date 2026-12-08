@@ -292,6 +292,32 @@
             "fit": "scale=0.1372 width=70.5 bottom=129.5 centre=90.8 frame=1312x1312"
           }
         },
+        "candidateV03": {
+          "version": "v03",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-enemy-onbu-v03.png",
+            "path": "docs/agent-work/originals/yorunoshirube-enemy-onbu-v03.png",
+            "sizeBytes": 189550,
+            "sha256": "ceae873fd5cfcd3b776e475c84ad9aab833915c2d0fa17ef213d92baea8f7168"
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [
+              180,
+              180
+            ],
+            "featherPx": 0,
+            "outsideChangedPixels": 0,
+            "insideChangedPixels": 4470,
+            "pngSha256": "ae35873c6485a8cad7d074083bf326a1bf121fbf6b30546504a5ae775d084f8b",
+            "patchSha256": "2205cfe92651de19ab82d7aa5bc60f52ee487889276b52e478d992de034a4239",
+            "alphaFloor": 16,
+            "fitSubject": "neighbors",
+            "fit": "scale=0.1683 width=70.5 bottom=132.5 centre=86.2 frame=1070x1070"
+          }
+        },
         "approvedRun": {
           "version": "v03",
           "count": 1,
