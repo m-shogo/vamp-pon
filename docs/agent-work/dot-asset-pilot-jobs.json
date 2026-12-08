@@ -1330,6 +1330,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-nagi-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-nagi-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2803105,
+            "sha256": "0439eaaf4fc762202decf89337f1cc5079cb0ae97a9056d9837066ae06f1e758"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "0439eaaf4fc762202decf89337f1cc5079cb0ae97a9056d9837066ae06f1e758"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
