@@ -939,6 +939,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-tomori-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-tomori-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2825850,
+            "sha256": "1c1bd28dbb027a2accc469e7be2eb3026b4a5ebc1b22459bffb6b863eaae1895"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "1c1bd28dbb027a2accc469e7be2eb3026b4a5ebc1b22459bffb6b863eaae1895"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
