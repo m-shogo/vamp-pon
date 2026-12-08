@@ -3,7 +3,8 @@ import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { BACKOFF_MAX_MS, BACKOFF_MIN_MS, BRANCH_PREFIX, ORIGINALS_DIR, QUEUE, classify, intake, nextBackoff, selectTargets } from './intake-approved-backgrounds.mjs';
+import { BACKOFF_MAX_MS, BACKOFF_MIN_MS, BRANCH_PREFIX, ORIGINALS_DIR, QUEUE, classify, intake, mergeDecision, nextBackoff, selectTargets } from './intake-approved-backgrounds.mjs';
+import { BRIEFS, QUEUE_BRANCH_PREFIX, applyBrief, nextBrief, parseBriefs } from './image-brief-queue.mjs';
 
 const row = (version, processing) => ({
   id: 'stage1-background', type: 'background',
@@ -85,6 +86,11 @@ else {
   console.log(JSON.stringify({ status: 'review-exported', workTable: 'updated', output: '/tmp/out', reviewSha256: 'r', recipe: { originalSha256 } }));
 }
 `);
+    if (opts.briefs !== undefined) writeFileSync(join(seed, BRIEFS), opts.briefs);
+    if (opts.reference) {
+      mkdirSync(join(seed, 'docs/agent-work/refs'), { recursive: true });
+      writeFileSync(join(seed, 'docs/agent-work/refs/ref.png'), opts.reference);
+    }
     if (opts.gitOriginal) {
       mkdirSync(join(seed, ORIGINALS_DIR), { recursive: true });
       writeFileSync(join(seed, ORIGINALS_DIR, 'yorunoshirube-stage1-background-v07.png'), 'png');
@@ -98,14 +104,15 @@ else {
     const log = join(root, 'log.txt');
     writeFileSync(log, '');
     const ghBin = join(root, 'gh');
-    writeFileSync(ghBin, `#!/bin/sh\necho "gh $*" >> "${log}"\ncase "$2" in list) cat "${join(root, 'prs.json')}" ;; create) echo https://example.invalid/pull/1 ;; esac\n`);
+    writeFileSync(ghBin, `#!/bin/sh\necho "gh $*" >> "${log}"\ncase "$2" in list) cat "${join(root, 'prs.json')}" ;; view) cat "${join(root, 'view.json')}" ;; create) echo https://example.invalid/pull/1 ;; esac\n`);
     chmodSync(ghBin, 0o755);
     writeFileSync(join(root, 'prs.json'), '[]');
     const downloads = join(root, 'downloads');
     mkdirSync(downloads);
     const env = { ...process.env, FAKE_MODE: mode, FAKE_LOG: log, INTAKE_GH_BIN: ghBin, INTAKE_REPO_CHECK: 'skip', INTAKE_DOWNLOADS_DIR: downloads };
-    const run = (publish = true, now = Date.now) => intake({ worktree: work, remote: 'drive:', reviewRoot: join(root, 'review'), publish, env, now });
-    return { root, work, origin, log, env, run, git, downloads, prs: list => writeFileSync(join(root, 'prs.json'), JSON.stringify(list)) };
+    const run = (publish = true, now = Date.now, auto = false) => intake({ worktree: work, remote: 'drive:', reviewRoot: join(root, 'review'), publish, auto, env, now });
+    return { root, work, origin, log, env, run, git, downloads, prs: list => writeFileSync(join(root, 'prs.json'), JSON.stringify(list)),
+      view: value => writeFileSync(join(root, 'view.json'), JSON.stringify(value)) };
   };
 
   it('does not call Drive for a recorded version and creates no branch', async () => {
@@ -230,5 +237,98 @@ else {
     expect((await t.run(true, now)).items[0].status).toBe('waiting-for-drive-file');
     expect(JSON.parse(readFileSync(join(t.root, 'review/intake-state.json'), 'utf8'))).toEqual({});
     expect(nextBackoff(BACKOFF_MAX_MS)).toBe(BACKOFF_MAX_MS);
+  });
+
+  const fullRow = version => ({
+    id: 'stage1-background', type: 'background',
+    deliverables: [{ name: 'ground-candidate', sizePx: [390, 844], count: 1 }],
+    generate: '前の指示',
+    queueStatus: 'external-qa',
+    checks: ['x'],
+    progress: {
+      state: 'external-qa',
+      [`candidate${version.toUpperCase()}`]: { version, processing: full },
+      approvedRun: { ...row(version).progress.approvedRun, scope: 'old' },
+      baselineReview: { keep: true },
+    },
+  });
+  const briefs = '## stage1-background v08\n- 参照: docs/agent-work/refs/ref.png\n- 範囲: 全体\n地面全体を\n暗くする。\n';
+  const pngRef = Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), Buffer.alloc(50, 1)]);
+  const passing = { files: [{ path: QUEUE }], mergeable: 'MERGEABLE', statusCheckRollup: [{ __typename: 'CheckRun', status: 'COMPLETED', conclusion: 'SUCCESS' }] };
+
+  it('auto: merges a passing automation PR that changes only the work table', async () => {
+    const t = setup([fullRow('v07')], 'record', { briefs: '' });
+    t.prs([{ number: 5, headRefName: `${QUEUE_BRANCH_PREFIX}stage1-background-v08`, url: 'https://example.invalid/pull/5' }]);
+    t.view(passing);
+    const result = await t.run(true, Date.now, true);
+    expect(result.merges).toEqual([{ pr: 'https://example.invalid/pull/5', branch: `${QUEUE_BRANCH_PREFIX}stage1-background-v08`, status: 'merged' }]);
+    expect(readFileSync(t.log, 'utf8')).toMatch(/^gh pr merge 5 --squash$/m);
+    expect(result.queue).toEqual({ status: 'pr-in-flight' });
+  });
+
+  it('auto: does not merge a PR with other files or failed checks', async () => {
+    const t = setup([fullRow('v07')], 'record', { briefs: '' });
+    t.prs([{ number: 6, headRefName: `${BRANCH_PREFIX}stage1-background-v07`, url: 'u' }]);
+    t.view({ ...passing, files: [{ path: QUEUE }, { path: 'scripts/x.mjs' }] });
+    const result = await t.run(true, Date.now, true);
+    expect(result.merges[0].status).toBe('not-auto-mergeable');
+    expect(result.status).toBe('attention');
+    expect(readFileSync(t.log, 'utf8')).not.toMatch(/pr merge/);
+  });
+
+  it('auto: turns the next brief into one approval PR and never repeats it', async () => {
+    const t = setup([fullRow('v07')], 'record', { briefs, reference: pngRef });
+    const result = await t.run(true, () => Date.parse('2026-12-08T01:00:00Z'), true);
+    expect(result.queue).toMatchObject({ status: 'pr-created', id: 'stage1-background', version: 'v08' });
+    const branch = `${QUEUE_BRANCH_PREFIX}stage1-background-v08`;
+    expect(t.git(t.origin, 'diff', '--name-only', 'main', branch).trim()).toBe(QUEUE);
+    const written = JSON.parse(t.git(t.origin, 'show', `${branch}:${QUEUE}`)).assets[0];
+    expect(written.generate).toBe('地面全体を暗くする。');
+    expect(written.queueStatus).toBe('revise');
+    expect(written.progress.state).toBe('revise');
+    expect(written.progress.baselineReview).toEqual({ keep: true });
+    expect(written.progress.approvedRun).toMatchObject({ version: 'v08', count: 1, driveFileName: 'yorunoshirube-stage1-background-v08.png',
+      referenceImage: { path: 'docs/agent-work/refs/ref.png' }, patch: { x: 0, y: 0, width: 390, height: 844, featherPx: 0, cropToAspect: true } });
+    expect(written.progress.approvedRun.scope).toMatch(/^2026-12-08 /);
+    expect(t.git(t.work, 'status', '--porcelain')).toBe('');
+    const again = await t.run(true, Date.now, true);
+    expect(again.queue).toMatchObject({ status: 'branch-exists', version: 'v08' });
+    expect(readFileSync(t.log, 'utf8').match(/pr create/g)).toHaveLength(1);
+  });
+
+  it('auto: waits while the current version is not yet processed', async () => {
+    const pending = fullRow('v07');
+    delete pending.progress.candidateV07;
+    const t = setup([pending], 'missing', { briefs, reference: pngRef });
+    const result = await t.run(true, Date.now, true);
+    expect(result.queue).toEqual({ status: 'waiting-for-current-version', id: 'stage1-background', version: 'v08' });
+  });
+});
+
+describe('image brief queue', () => {
+  it('reads entries outside code blocks and comments', () => {
+    const md = '# t\n```\n## stage1-background v99\nx\n```\n## 書き方\n- 参照: no\n## stage1-background v13\n- 範囲: 240,90,80,100\n<!-- memo -->\n一行目\n二行目\n';
+    expect(parseBriefs(md)).toEqual([{ id: 'stage1-background', version: 'v13', range: '240,90,80,100', brief: '一行目二行目' }]);
+  });
+
+  it('skips older versions and keeps the previous range when none is given', () => {
+    const table = { assets: [{ ...row('v12', full), deliverables: [{ sizePx: [390, 844] }] }] };
+    table.assets[0].progress.candidateV12 = { version: 'v12', processing: { ...full } };
+    const found = nextBrief([{ id: 'stage1-background', version: 'v11', brief: 'a' }, { id: 'stage1-background', version: 'v13', brief: 'b' }], table);
+    expect(found.brief.version).toBe('v13');
+    const text = JSON.stringify({ assets: [{ id: 'stage1-background', type: 'background', generate: 'x', queueStatus: 'external-qa', progress: { state: 'external-qa', approvedRun: table.assets[0].progress.approvedRun } }] }, null, 2);
+    const next = JSON.parse(applyBrief(text, found.brief, JSON.parse(text).assets[0], { date: '2026-12-08' }));
+    expect(next.assets[0].progress.approvedRun.patch).toEqual({ x: 240, y: 90, width: 80, height: 100 });
+    expect(() => applyBrief(text, { ...found.brief, brief: 'あ'.repeat(801) }, JSON.parse(text).assets[0], { date: 'd' })).toThrow(/800/);
+  });
+
+  it('classifies automation PRs for merging', () => {
+    const ok = { files: [{ path: QUEUE }, { path: `${ORIGINALS_DIR}/a.png` }], mergeable: 'MERGEABLE', statusCheckRollup: [{ __typename: 'CheckRun', status: 'COMPLETED', conclusion: 'SUCCESS' }, { __typename: 'StatusContext', state: 'SUCCESS' }] };
+    expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, ok)).toBe('mergeable');
+    expect(mergeDecision(`${QUEUE_BRANCH_PREFIX}a-v1`, ok)).toBe('not-auto-mergeable');
+    expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, { ...ok, statusCheckRollup: [{ __typename: 'CheckRun', status: 'IN_PROGRESS', conclusion: '' }] })).toBe('waiting-for-checks');
+    expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, { ...ok, statusCheckRollup: [] })).toBe('waiting-for-checks');
+    expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, { ...ok, statusCheckRollup: [{ __typename: 'CheckRun', status: 'COMPLETED', conclusion: 'FAILURE' }] })).toBe('checks-failed');
+    expect(mergeDecision('feature/x', ok)).toBe('not-auto-mergeable');
   });
 });

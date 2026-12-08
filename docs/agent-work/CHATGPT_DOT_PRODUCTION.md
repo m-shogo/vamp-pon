@@ -180,6 +180,16 @@ Chrome 拡張（figma-ai-project の 0.20.0 以降）は Drive に保存を頼�
 - PNG でないファイルは使わない（`download-invalid` で通知）。加工記録の原本 SHA-256 がそのファイルと違えば、PR は作らない（`hash-mismatch`）。
 - 保存先は `INTAKE_DOWNLOADS_DIR` で変えられる。
 
+### md の生成指示から無人で回す（2026-12-08 から）
+
+`docs/agent-work/image-briefs.md` に Human が生成指示を書くと、生成・保存・取り込みが人の操作なしで1版ずつ進む。書き方と止まる条件はその md に書いてある。
+
+- 定期起動の `run-background-intake.sh` は `--auto` で実行する（`INTAKE_AUTO=0` で従来の `--publish` だけに戻る）。
+- `--auto` は `--publish` に加えて次を行う。結果は `intake-last.json` の `merges` と `queue` に出る。
+  - 自動化ブランチ（`automation/background-intake/*`、`automation/image-queue/*`）の開いている PR を確かめ、すべてのチェックが成功していれば squash マージしてブランチを消す。取り込み PR は作業表と原本1枚だけ、承認 PR は作業表だけを変えるものに限る。ほかのファイルが混ざったもの（`not-auto-mergeable`）、チェックが落ちたもの（`checks-failed`）、衝突したもの（`conflicting`）はマージせず `attention` にする。
+  - 自動化 PR が1つも開いておらず、今の版の加工記録が main にあれば、md の次の版（今の版より大きい番号の最初の見出し）を作業表へ移す PR を `automation/image-queue/<素材ID>-<版>` に作る。変えるのはその行の `generate`、`queueStatus`、`progress.state`、`approvedRun` だけ。参照画像は main の PNG（1MB 以下）の SHA-256 を記録する。
+  - 同じ版のブランチが残っていれば作らない（`branch-exists`）。md を使い切ると `empty` になり、1回だけ通知する。
+
 ### 承認済み背景候補を1回でまとめて取り込む
 
 加工専用の worktree（未コミット変更のないもの）で実行する。
@@ -214,7 +224,7 @@ node scripts/aseprite/intake-approved-backgrounds.mjs "$DRIVE_REMOTE" "$REVIEW_R
 
 定期起動（2026-12-05 準備、同日 Human の承認で有効化）:
 
-- 実行スクリプト：`scripts/aseprite/run-background-intake.sh`。`INTAKE_WORKTREE` と `INTAKE_REVIEW_ROOT` を環境変数で受け取り、1回分を `--publish` 付きで実行する。
+- 実行スクリプト：`scripts/aseprite/run-background-intake.sh`。`INTAKE_WORKTREE` と `INTAKE_REVIEW_ROOT` を環境変数で受け取り、1回分を実行する（2026-12-08 から `--auto`、それまでは `--publish`）。
   - `env -i` の最小環境でも git・gh・rclone の認証が通ることを確認した。
   - その状態で未コミット差分のある worktree から実行すると、`worktree-dirty` で止まった。
 - launchd の雛形：`scripts/aseprite/launchd/vamp-pon-background-intake.plist.example`。10分間隔で、ログは `$REVIEW_ROOT/intake.log`。

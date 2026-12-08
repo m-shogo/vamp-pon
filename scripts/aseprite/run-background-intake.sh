@@ -33,13 +33,24 @@ main() {
   if [ -f "$LAST" ]; then mv "$LAST" "$LAST.prev"; fi
   cd "$INTAKE_WORKTREE"
   CODE=0
-  "$NODE" scripts/aseprite/intake-approved-backgrounds.mjs "$REMOTE" "$INTAKE_REVIEW_ROOT" --publish || CODE=$?
+  # --auto also merges its own PRs once CI passes and approves the next brief of
+  # docs/agent-work/image-briefs.md; INTAKE_AUTO=0 keeps the older publish-only pass.
+  MODE=--auto
+  [ "${INTAKE_AUTO:-1}" = 0 ] && MODE=--publish
+  "$NODE" scripts/aseprite/intake-approved-backgrounds.mjs "$REMOTE" "$INTAKE_REVIEW_ROOT" "$MODE" || CODE=$?
   # The CLI writes intake-last.json unless it failed before finishing a pass.
   if [ -f "$LAST" ]; then NOW="$(status_of "$LAST")"; else NOW=failed; fi
   printf '%s\n' "$NOW" > "$SEEN"
   if [ -f "$LAST" ] && grep -q '"status":"pr-created"' "$LAST"; then
-    notify "加工記録の PR を作成しました。作業表の確認をお願いします。"
+    notify "加工記録の PR を作成しました。CI が通れば次の回で自動マージします。"
   fi
+  # Announce once when the brief queue runs out.
+  QSEEN="$INTAKE_REVIEW_ROOT/intake-seen-queue"
+  QNOW="$(sed -n 's/.*"queue":{"status":"\([a-z-]*\)".*/\1/p' "$LAST" 2>/dev/null | head -n 1)"
+  if [ "$QNOW" = empty ] && [ "$(cat "$QSEEN" 2>/dev/null || true)" != empty ]; then
+    notify "image-briefs.md の生成指示をすべて実行しました。"
+  fi
+  printf '%s\n' "$QNOW" > "$QSEEN"
   case "$NOW" in
     ok|locked|'') ;;
     *) [ "$NOW" != "$PREV" ] && notify "取り込みが止まっています（$NOW）。intake.log を確認してください。" ;;

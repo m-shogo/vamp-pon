@@ -10,11 +10,19 @@
 // moved to a detached origin/main; it never touches another branch's files).
 // Without --publish a new record stays as an uncommitted change in that
 // worktree and the pass reports it.
+//
+// With --auto (implies --publish) the pass also keeps the image loop moving
+// without a person: it squash-merges its own automation PRs once every check
+// has passed (only when they change nothing but the work table and one
+// original), and when no version is in flight it turns the next Human-written
+// entry of docs/agent-work/image-briefs.md into the next approved run (a PR
+// that a later pass merges the same way).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BRIEFS, QUEUE_BRANCH_PREFIX, REFERENCE_MAX_BYTES, applyBrief, nextBrief, parseBriefs } from './image-brief-queue.mjs';
 
 export const QUEUE = 'docs/agent-work/dot-asset-pilot-jobs.json';
 export const BRANCH_PREFIX = 'automation/background-intake/';
@@ -85,7 +93,26 @@ function sh(cmd, args, opts = {}) {
   return execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024, ...opts });
 }
 
-export async function intake({ worktree, remote, reviewRoot, publish = false, env = process.env, now = Date.now }) {
+const CHECK_OK = new Set(['SUCCESS', 'SKIPPED', 'NEUTRAL']);
+const CHECK_FAILED = new Set(['FAILURE', 'CANCELLED', 'TIMED_OUT', 'ACTION_REQUIRED', 'ERROR', 'STARTUP_FAILURE']);
+// One status for an open automation PR from `gh pr view --json files,statusCheckRollup,mergeable`.
+export function mergeDecision(headRefName, view) {
+  const files = (view.files ?? []).map(file => file.path);
+  const allowed = headRefName.startsWith(QUEUE_BRANCH_PREFIX)
+    ? files.length === 1 && files[0] === QUEUE
+    : headRefName.startsWith(BRANCH_PREFIX) && files.includes(QUEUE) && files.length <= 2 &&
+      files.every(path => path === QUEUE || new RegExp(`^${ORIGINALS_DIR}/[a-zA-Z0-9_-]+\\.png$`).test(path));
+  if (!allowed) return 'not-auto-mergeable';
+  const checks = view.statusCheckRollup ?? [];
+  const result = check => check.__typename === 'StatusContext' ? check.state : check.status === 'COMPLETED' ? check.conclusion : 'PENDING';
+  if (checks.some(check => CHECK_FAILED.has(result(check)))) return 'checks-failed';
+  if (!checks.length || !checks.every(check => CHECK_OK.has(result(check)))) return 'waiting-for-checks';
+  if (view.mergeable !== 'MERGEABLE') return view.mergeable === 'CONFLICTING' ? 'conflicting' : 'waiting-for-checks';
+  return 'mergeable';
+}
+
+export async function intake({ worktree, remote, reviewRoot, publish = false, auto = false, env = process.env, now = Date.now }) {
+  if (auto) publish = true;
   const git = (...args) => sh('git', ['-C', worktree, ...args], { env });
   const gh = (...args) => sh(env.INTAKE_GH_BIN || 'gh', args, { cwd: worktree, env });
   const node = env.INTAKE_NODE_BIN || process.execPath;
@@ -108,6 +135,26 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
   const discard = () => { git('checkout', '--quiet', '--', '.'); git('clean', '--quiet', '-fd'); };
   try {
     if (git('status', '--porcelain').trim()) return { status: 'worktree-dirty', items };
+    const automationPrs = () => JSON.parse(gh('pr', 'list', '--state', 'open', '--json', 'number,headRefName,url'))
+      .filter(pr => pr.headRefName.startsWith(BRANCH_PREFIX) || pr.headRefName.startsWith(QUEUE_BRANCH_PREFIX));
+    const merges = [];
+    if (auto) {
+      for (const pr of automationPrs()) {
+        const view = JSON.parse(gh('pr', 'view', String(pr.number), '--json', 'files,statusCheckRollup,mergeable'));
+        const entry = { pr: pr.url, branch: pr.headRefName, status: mergeDecision(pr.headRefName, view) };
+        if (entry.status === 'mergeable') {
+          try {
+            gh('pr', 'merge', String(pr.number), '--squash');
+            entry.status = 'merged';
+            try { git('push', '--quiet', 'origin', '--delete', pr.headRefName); } catch {}
+          } catch (error) {
+            entry.status = 'merge-failed';
+            entry.detail = String(error.stderr ?? error.message).trim().slice(0, 200);
+          }
+        }
+        merges.push(entry);
+      }
+    }
     git('fetch', '--quiet', '--prune', 'origin', 'main', `+refs/heads/${BRANCH_PREFIX}*:refs/remotes/origin/${BRANCH_PREFIX}*`);
     const main = git('rev-parse', 'origin/main').trim();
     const targets = selectTargets(JSON.parse(git('show', `${main}:${QUEUE}`)));
@@ -200,8 +247,60 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
       git('checkout', '--quiet', '--detach', main);
       break;
     }
-    const failed = items.some(item => !RETRYABLE.has(item.status) && item.status !== 'recorded-local');
-    return { status: failed ? 'attention' : 'ok', main, items };
+    const queue = auto ? advanceQueue() : undefined;
+    const failed = items.some(item => !RETRYABLE.has(item.status) && item.status !== 'recorded-local') ||
+      merges.some(entry => !['merged', 'waiting-for-checks'].includes(entry.status)) || queue?.status === 'error';
+    return { status: failed ? 'attention' : 'ok', main, items, ...(auto && { merges, queue }) };
+
+    // Turn the next Human-written brief into the next approved run, once nothing is in flight.
+    function advanceQueue() {
+      try {
+        if (automationPrs().length) return { status: 'pr-in-flight' };
+        git('fetch', '--quiet', '--prune', 'origin', 'main', `+refs/heads/${QUEUE_BRANCH_PREFIX}*:refs/remotes/origin/${QUEUE_BRANCH_PREFIX}*`);
+        const head = git('rev-parse', 'origin/main').trim();
+        let markdown;
+        try { markdown = git('show', `${head}:${BRIEFS}`); } catch { return { status: 'no-briefs' }; }
+        const tableText = git('show', `${head}:${QUEUE}`);
+        const found = nextBrief(parseBriefs(markdown), JSON.parse(tableText));
+        if (!found) return { status: 'empty' };
+        const { id, version } = found.brief ?? found.waiting;
+        if (found.waiting) return { status: 'waiting-for-current-version', id, version };
+        const branch = `${QUEUE_BRANCH_PREFIX}${id}-${version}`;
+        // A branch already pushed for this version means it was offered once: never redo it.
+        if (git('branch', '-r', '--list', `origin/${branch}`).trim()) return { status: 'branch-exists', id, version, branch };
+        let referenceSha256;
+        if (found.brief.reference) {
+          if (!/^(?!.*\.\.)docs\/agent-work\/refs\/[A-Za-z0-9._-]+\.png$/.test(found.brief.reference)) throw new Error(`参照 must be a PNG under docs/agent-work/refs/: ${found.brief.reference}`);
+          const png = execFileSync('git', ['-C', worktree, 'show', `${head}:${found.brief.reference}`], { env, maxBuffer: 32 * 1024 * 1024 });
+          if (png.length > REFERENCE_MAX_BYTES || !png.subarray(0, 8).equals(PNG_MAGIC)) throw new Error(`参照 must be a PNG of at most ${REFERENCE_MAX_BYTES} bytes.`);
+          referenceSha256 = createHash('sha256').update(png).digest('hex');
+        }
+        const date = new Date(now()).toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+        const next = applyBrief(tableText, found.brief, found.row, { referenceSha256, date });
+        git('checkout', '--quiet', '--detach', head);
+        writeFileSync(join(worktree, QUEUE), next);
+        git('switch', '--quiet', '-C', branch);
+        git('add', QUEUE);
+        git('commit', '--quiet', '-m', `${id} ${version} を ${BRIEFS} の指示から承認する\n\nHuman が記入した生成指示を作業表の承認済みの版へ移した。生成は一度だけ。`);
+        if (env.INTAKE_REPO_CHECK !== 'skip') sh(env.INTAKE_REPO_CHECK || join(env.HOME ?? '', '.local/bin/repo-check'), [worktree], { env });
+        git('push', '--quiet', 'origin', `HEAD:refs/heads/${branch}`);
+        const url = gh('pr', 'create', '--base', 'main', '--head', branch,
+          '--title', `${id} ${version} を生成指示から承認する`,
+          '--body', [
+            `\`${BRIEFS}\` に Human が記入した ${id} ${version} の生成指示を、作業表の承認済みの版へ移します。`,
+            '',
+            '- 変更は作業表のみ（生成指示、queueStatus、approvedRun）',
+            `- 参照画像: ${found.brief.reference ? `\`${found.brief.reference}\`（SHA-256 \`${referenceSha256}\`）` : 'なし'}`,
+            '',
+            'CI が通ると取り込み処理が自動でマージし、Chrome 拡張が一度だけ生成します。採用の判断は含みません。',
+          ].join('\n')).trim();
+        git('checkout', '--quiet', '--detach', head);
+        return { status: 'pr-created', id, version, branch, pr: url };
+      } catch (error) {
+        try { git('checkout', '--quiet', '--', '.'); git('checkout', '--quiet', '--detach', 'origin/main'); } catch {}
+        return { status: 'error', detail: String(error.stderr ?? error.message).trim().slice(0, 300) };
+      }
+    }
   } finally {
     try { if (!git('status', '--porcelain').trim()) git('checkout', '--quiet', '--detach', 'origin/main'); } catch {}
     rmSync(lock, { recursive: true, force: true });
@@ -211,11 +310,11 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, en
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [remote, reviewRoot, flag, extra] = process.argv.slice(2);
   try {
-    if (!remote || !reviewRoot || extra !== undefined || (flag !== undefined && flag !== '--publish')) {
-      throw new Error('Usage: node intake-approved-backgrounds.mjs <rclone-remote:> <review-root> [--publish]');
+    if (!remote || !reviewRoot || extra !== undefined || (flag !== undefined && !['--publish', '--auto'].includes(flag))) {
+      throw new Error('Usage: node intake-approved-backgrounds.mjs <rclone-remote:> <review-root> [--publish | --auto]');
     }
     const worktree = fileURLToPath(new URL('../../', import.meta.url)).replace(/\/$/, '');
-    const result = await intake({ worktree, remote, reviewRoot: resolve(reviewRoot), publish: flag === '--publish' });
+    const result = await intake({ worktree, remote, reviewRoot: resolve(reviewRoot), publish: flag === '--publish', auto: flag === '--auto' });
     const line = JSON.stringify({ at: new Date().toISOString(), ...result });
     writeFileSync(join(resolve(reviewRoot), 'intake-last.json'), line + '\n');
     console.log(line);
