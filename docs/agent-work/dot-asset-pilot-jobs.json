@@ -1459,6 +1459,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-yui-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-yui-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2806005,
+            "sha256": "101cc59d93667073df285890a28025794f473a42516c8d86fc37180a12d403c1"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "101cc59d93667073df285890a28025794f473a42516c8d86fc37180a12d403c1"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
