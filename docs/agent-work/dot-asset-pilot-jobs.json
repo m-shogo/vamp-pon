@@ -789,6 +789,30 @@
             "patchSha256": "ed12152fc987b2598759142d920427da6b46cca018561175bca2236a80ee7f32"
           }
         },
+        "candidateV13": {
+          "version": "v13",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-stage1-background-v13.png",
+            "path": "docs/agent-work/originals/yorunoshirube-stage1-background-v13.png",
+            "sizeBytes": 1463725,
+            "sha256": "673fdfbbfa7b7d350468832680d0d8d3a03dd082d6fa39e0d2078261abcb654f"
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [
+              390,
+              844
+            ],
+            "featherPx": 0,
+            "outsideChangedPixels": 0,
+            "insideChangedPixels": 328844,
+            "pngSha256": "2edbe54c71047b9553acb3752734b01ffb5104ebd8c383bf11e0cd449c5fa898",
+            "patchSha256": "e4fdb65189f3da4fea1afdb52de32052f52544e136e4081652574eb1aa1fe5bf",
+            "pixelScale": 2
+          }
+        },
         "approvedRun": {
           "version": "v13",
           "count": 1,
