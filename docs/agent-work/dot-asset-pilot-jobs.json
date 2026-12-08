@@ -1039,6 +1039,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-asa-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2811743,
+            "sha256": "448df2787b376530a60232624a229425c4ef6326aabeff23d6a711f2c03d72ad"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "448df2787b376530a60232624a229425c4ef6326aabeff23d6a711f2c03d72ad"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
