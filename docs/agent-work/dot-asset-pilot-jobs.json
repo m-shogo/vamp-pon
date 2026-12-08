@@ -863,6 +863,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-nagi-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-nagi-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2707711,
+            "sha256": "ec12e1fad735a09b75c7483656bd2a74fa31c6673546b802f28abf1af06c510e"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "ec12e1fad735a09b75c7483656bd2a74fa31c6673546b802f28abf1af06c510e"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
