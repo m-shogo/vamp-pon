@@ -14,9 +14,14 @@ assert(x and y and width and height and x % 1 == 0 and y % 1 == 0 and
   x + width <= baseline.width and y + height <= baseline.height,
   "review rectangle must be inside the baseline")
 
-local fullFrame = candidate.width == baseline.width and candidate.height == baseline.height
-assert(fullFrame or (candidate.width == width and candidate.height == height),
-  "candidate must match the baseline or the review rectangle")
+-- Optional dot grid: the candidate comes at 1/pixelScale of the rectangle and each of its
+-- pixels becomes a pixelScale x pixelScale block, like a baseline drawn on a coarser grid.
+local pixelScale = tonumber(app.params.pixelScale or "1")
+assert(pixelScale and pixelScale % 1 == 0 and pixelScale >= 1 and width % pixelScale == 0 and height % pixelScale == 0 and
+  x % pixelScale == 0 and y % pixelScale == 0, "pixelScale must be a positive integer dividing the rectangle and its position")
+local fullFrame = pixelScale == 1 and candidate.width == baseline.width and candidate.height == baseline.height
+assert(fullFrame or (candidate.width * pixelScale == width and candidate.height * pixelScale == height),
+  "candidate must match the baseline or the review rectangle (divided by pixelScale)")
 local feather = tonumber(app.params.feather or "0")
 assert(feather and feather % 1 == 0 and feather >= 0 and feather * 2 < math.min(width, height),
   "feather must be a non-negative integer smaller than half the review rectangle")
@@ -26,6 +31,11 @@ local color = app.pixelColor
 local alphaThreshold = app.params.alphaThreshold and tonumber(app.params.alphaThreshold)
 assert(app.params.alphaThreshold == nil or (alphaThreshold and alphaThreshold % 1 == 0 and alphaThreshold >= 1 and alphaThreshold <= 255),
   "alphaThreshold must be an integer from 1 to 255")
+-- Optional soft alpha for sheets whose edges are anti-aliased: alpha below the floor becomes
+-- fully transparent, alpha within the floor of 255 fully opaque; edges between keep their alpha.
+local alphaFloor = app.params.alphaFloor and tonumber(app.params.alphaFloor)
+assert(app.params.alphaFloor == nil or (alphaFloor and alphaFloor % 1 == 0 and alphaFloor >= 1 and alphaFloor <= 255 and not alphaThreshold),
+  "alphaFloor must be an integer from 1 to 255, without alphaThreshold")
 local function blend(originalPixel, candidatePixel, weight)
   local function channel(read)
     return math.floor(read(originalPixel) * (1 - weight) + read(candidatePixel) * weight + 0.5)
@@ -45,9 +55,13 @@ image:drawImage(original)
 local changed = 0
 for row = y, y + height - 1 do
   for column = x, x + width - 1 do
-    local pixel = edits:getPixel(candidateX + column - x, candidateY + row - y)
+    local pixel = edits:getPixel(candidateX + (column - x) // pixelScale, candidateY + (row - y) // pixelScale)
     local old = original:getPixel(column, row)
-    if alphaThreshold then
+    if alphaFloor and color.rgbaA(pixel) < alphaFloor then
+      pixel = color.rgba(0, 0, 0, 0)
+    elseif alphaFloor and color.rgbaA(pixel) > 255 - alphaFloor then
+      pixel = color.rgba(color.rgbaR(pixel), color.rgbaG(pixel), color.rgbaB(pixel), 255)
+    elseif alphaThreshold then
       if color.rgbaA(pixel) < alphaThreshold then
         pixel = color.rgba(0, 0, 0, 0)
       else

@@ -379,6 +379,22 @@ describe('image brief queue', () => {
     expect(next.assets[0].progress.approvedRun.driveFileName).toBe('yorunoshirube-enemy-onbu-v02.png');
   });
 
+  it('finishes the candidate like the measured production image', () => {
+    const cell = { id: 'enemy-onbu', type: 'enemy', dotStandard: { alphaFloor: 16, fitSubject: 'neighbors' }, deliverables: [{ sizePx: [1440, 1080], alpha: 'required' }], generate: 'x', queueStatus: 'revise',
+      progress: { state: 'revise', candidateV01: { version: 'v01', processing: { pngSha256: 'p' } }, approvedRun: { version: 'v01', count: 1, patch: { x: 180, y: 180, width: 180, height: 180, alphaThreshold: 128 } } } };
+    const text = JSON.stringify({ assets: [cell] }, null, 2);
+    const [brief] = parseBriefs('## enemy-onbu v02\n- 範囲: 540,180,180,180\n4コマ目\n');
+    const patch = JSON.parse(applyBrief(text, brief, JSON.parse(text).assets[0], { date: 'd' })).assets[0].progress.approvedRun.patch;
+    expect(patch).toMatchObject({ x: 540, alphaFloor: 16, fitSubject: 'neighbors', featherPx: 0, cropToAspect: true });
+    expect(patch.alphaThreshold).toBeUndefined();
+    const bg = { ...row('v12', full), dotStandard: { pixelScale: 2 }, deliverables: [{ sizePx: [390, 844] }] };
+    bg.progress.candidateV12 = { version: 'v12', processing: { pngSha256: 'p' } };
+    const bgText = JSON.stringify({ assets: [{ id: 'stage1-background', type: 'background', generate: 'x', queueStatus: 'revise', progress: { state: 'revise', approvedRun: bg.progress.approvedRun } }] }, null, 2);
+    const [whole] = parseBriefs('## stage1-background v13\n- 範囲: 全体\n全体\n');
+    const bgRow = { ...JSON.parse(bgText).assets[0], dotStandard: { pixelScale: 2 }, deliverables: [{ sizePx: [390, 844] }] };
+    expect(JSON.parse(applyBrief(bgText, whole, bgRow, { date: 'd' })).assets[0].progress.approvedRun.patch).toMatchObject({ width: 390, height: 844, pixelScale: 2 });
+  });
+
   it('classifies automation PRs for merging', () => {
     const ok = { files: [{ path: QUEUE }, { path: `${ORIGINALS_DIR}/a.png` }], mergeable: 'MERGEABLE', statusCheckRollup: [{ __typename: 'CheckRun', status: 'COMPLETED', conclusion: 'SUCCESS' }, { __typename: 'StatusContext', state: 'SUCCESS' }] };
     expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, ok)).toBe('mergeable');

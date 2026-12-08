@@ -95,7 +95,7 @@ function readGitOriginal(name) {
 }
 
 function recordProcessing(record, storage) {
-  const { id, version, originalSha256, patch, featherPx, cropPx } = record.recipe;
+  const { id, version, originalSha256, patch, featherPx, cropPx, pixelScale, alphaFloor, alphaThreshold } = record.recipe;
   const key = `candidate${version.toUpperCase()}`;
   const scratch = mkdtempSync(join(dirname(queuePath), '.processing-record-'));
   try {
@@ -122,6 +122,9 @@ function recordProcessing(record, storage) {
       insideChangedPixels: record.insideChangedPixels,
       pngSha256: record.reviewSha256,
       patchSha256: record.patchSha256,
+      ...(pixelScale && { pixelScale }),
+      ...(alphaFloor !== undefined && { alphaFloor }),
+      ...(alphaThreshold !== undefined && { alphaThreshold }),
       ...(record.chromaKey && { chromaKey: record.chromaKey }),
     };
     for (const [name, value] of Object.entries(fields)) {
@@ -242,6 +245,17 @@ async function run() {
   if (patch.alphaThreshold !== undefined && !(Number.isSafeInteger(patch.alphaThreshold) && patch.alphaThreshold >= 1 && patch.alphaThreshold <= 255)) {
     throw new Error('patch.alphaThreshold must be an integer from 1 to 255.');
   }
+  if (patch.alphaFloor !== undefined && !(Number.isSafeInteger(patch.alphaFloor) && patch.alphaFloor >= 1 && patch.alphaFloor <= 255 && patch.alphaThreshold === undefined)) {
+    throw new Error('patch.alphaFloor must be an integer from 1 to 255, without alphaThreshold.');
+  }
+  // The baseline's dot grid: each candidate pixel becomes a pixelScale square block.
+  const pixelScale = patch.pixelScale ?? 1;
+  if (!Number.isSafeInteger(pixelScale) || pixelScale < 1 || patch.width % pixelScale || patch.height % pixelScale || patch.x % pixelScale || patch.y % pixelScale) {
+    throw new Error('patch.pixelScale must be a positive integer dividing the patch size and position.');
+  }
+  const needsAlpha = patch.alphaThreshold !== undefined || patch.alphaFloor !== undefined;
+  // A sheet cell can take its size and ground line from the neighbouring cells of the row.
+  if (patch.fitSubject !== undefined && patch.fitSubject !== 'neighbors') throw new Error('patch.fitSubject must be "neighbors".');
   let crop = null;
   if (!width || !height) throw new Error('Original PNG has no size.');
   if (Math.abs(width * patch.height / height - patch.width) > 1) {
@@ -255,11 +269,16 @@ async function run() {
   const lua = join(repo, 'scripts/aseprite/compose-background-review.lua');
   // A transparent sheet whose original came back opaque gets its flat background keyed out first.
   const keyer = join(repo, 'scripts/aseprite/key-opaque-background.lua');
+  const fitter = join(repo, 'scripts/aseprite/fit-subject-to-cell.lua');
   const recipe = {
     id, version, originalSha256: expectedSha256, baselineSha256: hash(baseline),
     compositorSha256: hash(lua), patch: { x: patch.x, y: patch.y, width: patch.width, height: patch.height },
-    featherPx, ...(crop && { cropPx: [crop.width, crop.height] }),
-    ...(patch.alphaThreshold !== undefined && { alphaThreshold: patch.alphaThreshold, keyerSha256: hash(keyer) }),
+    featherPx, ...(crop && !patch.fitSubject && { cropPx: [crop.width, crop.height] }),
+    ...(patch.alphaThreshold !== undefined && { alphaThreshold: patch.alphaThreshold }),
+    ...(patch.alphaFloor !== undefined && { alphaFloor: patch.alphaFloor }),
+    ...(needsAlpha && { keyerSha256: hash(keyer) }),
+    ...(pixelScale > 1 && { pixelScale }),
+    ...(patch.fitSubject && { fitSubject: patch.fitSubject, fitterSha256: hash(fitter) }),
   };
   const parent = resolve(reviewRoot, id);
   const output = join(parent, version);
@@ -285,7 +304,7 @@ async function run() {
     if (drive) writeFileSync(original, png);
     let scaled = original;
     let chromaKey;
-    if (recipe.alphaThreshold !== undefined) {
+    if (needsAlpha) {
       const keyed = join(scratch, 'keyed.png');
       const out = execFileSync(aseprite, ['-b', '--script-param', `input=${original}`, '--script-param', `output=${keyed}`, '--script', keyer], { encoding: 'utf8' });
       const match = out.match(/^Keyed background: colors=(\S+) pixels=(\d+) of=(\d+)$/m);
@@ -296,20 +315,31 @@ async function run() {
         throw new Error('The background keyer gave no result.');
       }
     }
-    if (crop) {
+    let fit;
+    if (recipe.fitSubject) {
+      const framed = join(scratch, 'framed.png');
+      const out = execFileSync(aseprite, ['-b', ...Object.entries({ input: scaled, baseline, output: framed, ...recipe.patch })
+        .flatMap(([key, value]) => ['--script-param', `${key}=${value}`]), '--script', fitter], { encoding: 'utf8' });
+      const match = out.match(/^Fitted subject: (.+)$/m);
+      if (!match || !existsSync(framed)) throw new Error('The subject could not be fitted to the cell.');
+      scaled = framed;
+      fit = match[1];
+    } else if (crop) {
       const cropped = join(scratch, 'cropped.png');
       execFileSync('/usr/bin/sips', ['-c', String(crop.height), String(crop.width), scaled, '--out', cropped]);
       scaled = cropped;
     }
-    execFileSync('/usr/bin/sips', ['-z', String(patch.height), String(patch.width), scaled, '--out', patchPng]);
+    execFileSync('/usr/bin/sips', ['-z', String(patch.height / pixelScale), String(patch.width / pixelScale), scaled, '--out', patchPng]);
     const params = { baseline, candidate: patchPng, output: review, ...recipe.patch, feather: recipe.featherPx,
-      ...(recipe.alphaThreshold !== undefined && { alphaThreshold: recipe.alphaThreshold }) };
+      ...(recipe.alphaThreshold !== undefined && { alphaThreshold: recipe.alphaThreshold }),
+      ...(recipe.alphaFloor !== undefined && { alphaFloor: recipe.alphaFloor }),
+      ...(pixelScale > 1 && { pixelScale }) };
     const args = Object.entries(params).flatMap(([key, value]) => ['--script-param', `${key}=${value}`]);
     const result = execFileSync(aseprite, ['-b', ...args, '--script', lua], { encoding: 'utf8' });
     const verified = result.match(/^Verified review: inside=(\d+) outside=0$/m);
     if (!verified || !existsSync(review)) throw new Error('Aseprite did not confirm unchanged pixels outside the patch.');
     const record = { recipe, status: 'review-exported', outsideChangedPixels: 0,
-      insideChangedPixels: Number(verified[1]), reviewSha256: hash(review), patchSha256: hash(patchPng), ...(chromaKey && { chromaKey }) };
+      insideChangedPixels: Number(verified[1]), reviewSha256: hash(review), patchSha256: hash(patchPng), ...(chromaKey && { chromaKey }), ...(fit && { fit }) };
     writeFileSync(join(scratch, recordName), JSON.stringify(record, null, 2) + '\n');
     renameSync(scratch, output);
     return { ...record, output, reused: false, ...(recordFlag && { workTable: recordProcessing(record, drive?.storage) }) };
