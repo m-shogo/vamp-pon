@@ -26,16 +26,42 @@
           "alpha": "required"
         }
       ],
-      "generate": "単独の折れた記憶の紙片。紙地と折り目で形を読ませる。文字・レア枠・背景は含めない。",
+      "generate": "経験値の拾得物「折れた記憶の紙片」を1枚だけ描き直す。添付は現行の拾得物を灰色の背景に4倍で置いたもの。少し右に傾いた四角い淡い紙色の紙片で、左辺と下辺に茶色の厚みが見える形と、紙色・茶色・青緑の3色だけで描く点を引き継ぐ。紙の上の青緑の線は、紙が折られた跡の折り目1本にする。現行の折り目は数字の7に見えるので、紙の一つの角から向かいの辺へまっすぐ走る斜めの折り目に変え、数字や文字に見えない形にする。折り目は紙の幅の1割ほどの太さで濃く描き、縮小しても消えないようにする。大きな四角い粒のドット絵で、ぼかし、グラデーション、細い線、1粒だけの点を使わない。正方形で、背景は透明（透明にできなければ模様・影・グラデーションのない単色の灰色）、1枚だけ。左右中央に置き、紙片の幅は画像幅のおよそ3割。光暈、影、文字、数字、枠は描かない。",
       "finish": "Asepriteで紙の輪郭、折り目、発光を別々に調整。セル端は透明。",
       "compare": "現行と同じゲーム表示サイズで、夜の地面に弾と回復瓶も配置して識別を確認。",
-      "queueStatus": "external-qa",
+      "queueStatus": "revise",
+      "activation": "human-approved-single-candidate",
       "checks": [
         "紙片の輪郭と折り目が縮小表示で読める",
         "暗い地面で弾・回復と区別できる"
       ],
       "progress": {
-        "state": "external-qa",
+        "approvedRun": {
+          "version": "v03",
+          "count": 1,
+          "driveFileName": "yorunoshirube-pickup-exp-v03.png",
+          "scope": "2026-12-08 docs/agent-work/image-briefs.md の指示（Human が記入）から自動で承認。一度だけ生成し、採用は外部QA後に Human が判断する。",
+          "referenceImage": {
+            "path": "docs/agent-work/refs/yorunoshirube-pickup-exp-reference.png",
+            "sha256": "dcd4ca3018a57baff2948fef3762f75138c18f2d2ad72a50db1b94bac5a5c901",
+            "delivery": "Chrome拡張がGitHubから取得しSHA-256一致を確認して投稿に添付する。ChatGPTにGitHubの画像を開かせない。"
+          },
+          "patch": {
+            "x": 0,
+            "y": 0,
+            "width": 180,
+            "height": 180,
+            "featherPx": 0,
+            "cropToAspect": true,
+            "basis": "180×180の画面全体を置き換える。原本の縦横比が違う場合は中央を切り出してから縮小する。",
+            "fitSubject": "neighbors",
+            "pixelScale": 2,
+            "alphaThreshold": 128,
+            "maxColors": 3
+          },
+          "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
+        },
+        "state": "revise",
         "candidate": {
           "version": "v01",
           "parentCandidate": null,
