@@ -1,0 +1,128 @@
+// Human-written image briefs (docs/agent-work/image-briefs.md) turned into the
+// next approved single-candidate run of the work table, one version at a time.
+//
+// Entry format (fenced code blocks are ignored, so examples can live in the file):
+//
+//   ## stage1-background v13
+//   - 参照: docs/agent-work/refs/example.png     (optional; keeps none when omitted)
+//   - 範囲: 全体 | x,y,width,height              (optional; keeps the previous range)
+//   <brief text, up to 800 characters>
+//
+// Writing an entry is the Human approval to generate that version once.
+
+export const BRIEFS = 'docs/agent-work/image-briefs.md';
+export const QUEUE_BRANCH_PREFIX = 'automation/image-queue/';
+export const BRIEF_MAX = 800;
+export const REFERENCE_MAX_BYTES = 1_000_000; // the extension fetches at most 1 MB
+
+const versionNumber = version => Number(/^v(\d+)$/.exec(version ?? '')?.[1] ?? NaN);
+
+export function parseBriefs(markdown) {
+  const entries = [];
+  let current = null;
+  let fenced = false;
+  for (const line of String(markdown).split('\n')) {
+    if (/^\s*```/.test(line)) { fenced = !fenced; continue; }
+    if (fenced) continue;
+    const heading = /^##\s+([a-z0-9-]+)\s+(v\d+)\s*$/.exec(line);
+    if (heading) {
+      current = { id: heading[1], version: heading[2], lines: [] };
+      entries.push(current);
+      continue;
+    }
+    if (/^#{1,2}\s/.test(line)) { current = null; continue; }
+    if (!current) continue;
+    const reference = /^-\s*参照\s*[:：]\s*(\S+)\s*$/.exec(line);
+    const range = /^-\s*範囲\s*[:：]\s*(.+?)\s*$/.exec(line);
+    if (reference) current.reference = reference[1];
+    else if (range) current.range = range[1];
+    else current.lines.push(line);
+  }
+  return entries.map(({ lines, ...entry }) => ({ ...entry, brief: lines.join('\n').replace(/<!--[\s\S]*?-->/g, '').trim().replace(/\s*\n\s*/g, '') }));
+}
+
+export function rangeToPatch(range, sizePx) {
+  if (range === undefined) return null;
+  if (range === '全体') {
+    const [width, height] = sizePx ?? [];
+    if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height)) throw new Error('全体 needs the deliverable size.');
+    return { x: 0, y: 0, width, height, featherPx: 0, cropToAspect: true, basis: `${width}×${height}の画面全体を置き換える。原本の縦横比が違う場合は中央を切り出してから縮小する。` };
+  }
+  const numbers = range.split(/\s*[,，]\s*/).map(Number);
+  if (numbers.length !== 4 || !numbers.every(n => Number.isSafeInteger(n) && n >= 0) || !numbers[2] || !numbers[3]) {
+    throw new Error(`範囲 must be 全体 or x,y,width,height: ${range}`);
+  }
+  const [x, y, width, height] = numbers;
+  return { x, y, width, height, basis: `${x},${y}から幅${width}×高さ${height}の範囲に合成する。` };
+}
+
+// The first brief newer than the asset's current approved version, if that
+// current version is finished (processed or recorded as no image).
+export function nextBrief(briefs, queue) {
+  for (const brief of briefs) {
+    const row = queue?.assets?.find(asset => asset.id === brief.id);
+    const run = row?.progress?.approvedRun;
+    if (row?.type !== 'background' || !run) continue;
+    if (versionNumber(brief.version) <= versionNumber(run.version)) continue;
+    const candidate = row.progress[`candidate${run.version.toUpperCase()}`];
+    const finished = candidate?.status === 'no-image' || candidate?.processing?.pngSha256 !== undefined;
+    return finished ? { brief, row } : { waiting: brief, row };
+  }
+  return null;
+}
+
+// Rewrite only the asset's generate text, queue state and approvedRun block, as text,
+// so the rest of the work table keeps its formatting.
+export function applyBrief(text, brief, row, { referenceSha256, date }) {
+  if (!brief.brief) throw new Error(`${brief.id} ${brief.version}: the brief is empty.`);
+  if (brief.brief.length > BRIEF_MAX) throw new Error(`${brief.id} ${brief.version}: the brief is longer than ${BRIEF_MAX} characters.`);
+  const previous = row.progress.approvedRun;
+  const patch = rangeToPatch(brief.range, row.deliverables?.[0]?.sizePx) ?? previous.patch;
+  const approvedRun = {
+    version: brief.version,
+    count: 1,
+    driveFileName: `yorunoshirube-${brief.id}-${brief.version}.png`,
+    scope: `${date} ${BRIEFS} の指示（Human が記入）から自動で承認。一度だけ生成し、採用は外部QA後に Human が判断する。`,
+    ...(brief.reference && { referenceImage: { path: brief.reference, sha256: referenceSha256, delivery: 'Chrome拡張がGitHubから取得しSHA-256一致を確認して投稿に添付する。ChatGPTにGitHubの画像を開かせない。' } }),
+    patch,
+    retry: '画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。',
+  };
+  const rowStart = text.indexOf(`      "id": ${JSON.stringify(brief.id)},`);
+  const rowEnd = text.indexOf('\n    }', rowStart);
+  if (rowStart === -1 || rowEnd === -1 || text.indexOf(`      "id": ${JSON.stringify(brief.id)},`, rowStart + 1) !== -1) {
+    throw new Error(`Cannot locate the unique work-table row ${brief.id}.`);
+  }
+  let rowText = text.slice(rowStart, rowEnd);
+  const replaceOnce = (pattern, replacement, label) => {
+    const matches = rowText.match(new RegExp(pattern.source, 'gm'));
+    if (matches?.length !== 1) throw new Error(`Cannot locate ${label} of ${brief.id}.`);
+    rowText = rowText.replace(pattern, replacement);
+  };
+  replaceOnce(/^      "generate": ".*",$/m, `      "generate": ${JSON.stringify(brief.brief)},`, 'generate');
+  replaceOnce(/^      "queueStatus": "[a-z-]+",$/m, '      "queueStatus": "revise",', 'queueStatus');
+  replaceOnce(/^        "state": "[a-z-]+",$/m, '        "state": "revise",', 'progress.state');
+  const runStart = rowText.indexOf('        "approvedRun": {');
+  const runEnd = rowText.indexOf('\n        }', runStart);
+  if (runStart === -1 || runEnd === -1 || rowText.indexOf('        "approvedRun": {', runStart + 1) !== -1) {
+    throw new Error(`Cannot locate approvedRun of ${brief.id}.`);
+  }
+  const block = '        "approvedRun": ' + JSON.stringify(approvedRun, null, 2).replaceAll('\n', '\n        ');
+  rowText = rowText.slice(0, runStart) + block + rowText.slice(runEnd + '\n        }'.length);
+  const next = text.slice(0, rowStart) + rowText + text.slice(rowEnd);
+
+  // Nothing but this row's generate, queueStatus, progress.state and approvedRun may change.
+  const before = JSON.parse(text);
+  const after = JSON.parse(next);
+  const strip = table => JSON.stringify({ ...table, assets: table.assets.map(asset => {
+    if (asset.id !== brief.id) return asset;
+    const { generate, queueStatus, progress, ...rest } = asset;
+    const { state, approvedRun: run, ...otherProgress } = progress ?? {};
+    return { ...rest, progress: otherProgress };
+  }) });
+  if (strip(before) !== strip(after)) throw new Error('The work-table rewrite changed more than the approved run.');
+  const written = after.assets.find(asset => asset.id === brief.id);
+  if (JSON.stringify(written.progress.approvedRun) !== JSON.stringify(approvedRun) || written.generate !== brief.brief) {
+    throw new Error('The work-table rewrite did not produce the approved run.');
+  }
+  return next;
+}
