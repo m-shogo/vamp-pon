@@ -844,6 +844,25 @@
             "pngSha256": "e87daf26bb2b3f3d8a2c60a118a5bd076e6c4da48fc7ca5e32d6b1f9164bdc89"
           }
         },
+        "candidateV02": {
+          "version": "v02",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v02.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v02.png",
+            "sizeBytes": 2617700,
+            "sha256": "0ee35d07880bd7da179c3b5917351417a96652a4f8d9158e7bdc9c4cbb5c8a68"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "0ee35d07880bd7da179c3b5917351417a96652a4f8d9158e7bdc9c4cbb5c8a68"
+          }
+        },
         "approvedRun": {
           "version": "v02",
           "count": 1,
