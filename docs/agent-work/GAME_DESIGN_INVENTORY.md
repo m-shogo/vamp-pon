@@ -1,0 +1,153 @@
+# ゲームに必要なデザインの全体一覧と、ぶれないための約束
+
+2026-12-08 作成。ヨルノシルベ1 を最後まで作るために必要な絵を種類ごとに並べ、それぞれの正本・今の状態・作る順番を1か所にまとめる。
+
+画像の生成指示を書くとき、レビューするとき、Unity へ入れるときは、まずこの文書を読む。細かい内容はここに書き写さず、正本の場所を示す。正本どうしが食い違ったら、勝手に片方へ寄せず、この文書の「食い違い」の欄に書いて Human に聞く。
+
+## 1. 絵柄の決定（Human 2026-12-08）
+
+**絵柄の正本は、Core5 の設定シート1（デフォルメ前）。**
+
+| 人物 | 正本の原本 | 台紙 |
+| --- | --- | --- |
+| ユイ | `originals/yorunoshirube-char-yui-design-sheet-01-identity-turnaround-v02.png` | `character-sheets/char-yui-design-sheet-01-identity-turnaround-v02.jpg` |
+| アサ | `originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png` | `character-sheets/char-asa-design-sheet-01-identity-turnaround-v01.jpg` |
+| ナギ | `originals/yorunoshirube-char-nagi-design-sheet-01-identity-turnaround-v01.png` | `character-sheets/char-nagi-design-sheet-01-identity-turnaround-v01.jpg` |
+| ミチル | `originals/yorunoshirube-char-michiru-design-sheet-01-identity-turnaround-v01.png` | `character-sheets/char-michiru-design-sheet-01-identity-turnaround-v01.jpg` |
+| トモリ | `originals/yorunoshirube-char-tomori-design-sheet-01-identity-turnaround-v01.png` | `character-sheets/char-tomori-design-sheet-01-identity-turnaround-v01.jpg` |
+
+（パスは `docs/agent-work/` から。）
+
+経緯：デフォルメ（約4.5頭身）のアサ v02 を作って並べたところ、Human が v01 を選んだ（「１枚目でいいや」）。アサ v02 は記録として残し、参照には使わない。
+
+これで、`design-production-completeness-gates-v1.md` の `artDirection=PROPOSED_NOT_LOCKED`（2026-07-27）は、キャラクターの絵柄については決まった。ほかの項目（UI の作り、アクセシビリティ、権利など）のゲートは、その文書のまま残る。
+
+### 絵柄の言葉（すべての生成指示に入れる）
+
+- 紙の絵本のような彩色イラスト。細い線、落ち着いた淡彩、夜の静かな空気。
+- 若い大人は若い大人の頭身で描く（設定シート1の比率）。デフォルメ、ちびキャラにはしない。
+- 厚塗り、リッチなアニメ調、3D、光の粒は使わない。
+- 文字、数字、ロゴ、見出し、色見本は絵に描かせない（台紙や UI へ後から載せる）。
+
+ゲームの画面で動くドット（シート、拾得物、効果、背景）は、ドットの作り（粒の大きさ、色数、縁）を [UNITY_IMAGE_INVENTORY.md](UNITY_IMAGE_INVENTORY.md) と [DOT_GENERATION_GUIDE.md](DOT_GENERATION_GUIDE.md) で決める。形・色・顔は、設定シート1の本人に合わせる。
+
+## 2. ぶれない約束（世界観と思想）
+
+ここに並べるのは、どの絵を作るときにも守る、変えない決まり。根拠は右の正本にある。
+
+| 約束 | 正本 |
+| --- | --- |
+| 現実（Reality）は今の実在の日本。Core5 は5人とも別の年代の人（トモリは戦後復興期、ミチルは高度成長末期、ナギはバブル崩壊後、ユイは2026年の荒川区、アサは遠未来）。年代の違いを服だけにしない。 | `docs/00-current-story-world-master.md` 1〜5章 |
+| ヨルノシルベは朝の来ない夢の世界。普通の日の出（太陽の円盤）は描かない。夜が本当に終わるときだけ空がゆっくり明るくなる。ボス戦と最深部は暗いままにし、星・ランタン・キャラの灯りを強く見せる。 | 同 8章 |
+| 敵は悪ではない。黒インクに固まった記憶の防衛反応で、倒すことは殺すことではなく、固まった誤解（誤読）をほどいて記憶の欠片へ戻すこと。 | `docs/148-enemy-design-bible.md` 0章、`docs/175-seven-misreadings-enemy-canon.md` |
+| 敵は怖すぎない。黒くて不穏、でもどこか小物っぽく、寂しく、かわいい。敵を可愛くしすぎて倒しづらくしない。 | `docs/148-enemy-design-bible.md`、`docs/88-adopted-visual-direction.md` 7章 |
+| 敵の力は7つの誤読（決めつけ、すり替え、焼き潰し、閉じ込め、集めすぎ、飲み込み、執着）。七つの大罪を直接は使わない。 | `docs/175-seven-misreadings-enemy-canon.md` |
+| S1 の主な敵の一団は朔夜座の8人（ナシロ、アサトジ、ミチグレ、オリネ、ハクマ、ツグリ、ユラネ、ペタ）。S2 以降は別の一団にする。群青残響録は軍団ではない。 | `docs/00-current-story-world-master.md` 15〜16章 |
+| 本編は幸せな結末。ゲームオーバーは現実の死ではなく、やり直しは生き返りではない。 | 同 8章 |
+| 全員を細身・若者・同じ美形の顔に均さない。体型、年齢、肌、傷、ほくろ、刺青、ピアスなどの違いを、生成の都合で消さない。髪色だけで人を見分けさせない。 | 同 23章 |
+| 用語は固定（黒耀化、灯技、継灯、暁灯、灯具、持ち物、忘れ物、記憶片など）。「黒曜化」とは書かない。 | `docs/181-current-production-canon.md` |
+| 画面は美しさより見分けやすさを先にする。プレイヤー、敵の種類、危険な場所、弾と攻撃範囲の順。背景は静かに、描き込みすぎない。 | `docs/10-design-inventory.md`、`docs/88-adopted-visual-direction.md` 5章 |
+
+注意：`docs/01-concept.md` と `docs/10-design-inventory.md` の世界観の候補（ちびキャラ防衛、おもちゃ箱、お菓子など）は初期のメモで、今の世界観ではない。視認性の優先順位だけを使う。
+
+## 3. 全体一覧
+
+数はデータの正本から数えた（2026-12-08）。「済」は生成して Git に入ったもの、「本番」は Unity が今使っているもの。
+
+### 3.1 人物
+
+| 種類 | 数 | 1人分に要る絵 | 正本 | 今の状態 |
+| --- | --- | --- | --- | --- |
+| Core5（ユイ、アサ、ナギ、ミチル、トモリ） | 5 | 設定シート4枚、全体図、ゲームのアイコン・立ち絵、操作キャラのシート、カットイン3、灯紋4 | 外見：`src/game/data/characterAppearanceGenerationContracts.ts`。人物：`docs/180-unified-character-canon.md`、`src/game/data/characterCanon.ts`。持ち物：`src/game/data/namedObjectRegistry.ts` | 設定シート1 済（絵柄の正本）。シート2〜4は生成指示あり。ユイの操作キャラのシートだけ本番（U48、絵柄は今の正本より前のもの） |
+| Current21 の残り16人（セン、リツ、コヨリ、ゲン、ハナ、ユウビ、マドカ、シロ、トバリ、ネム、クロオリ、カナメ、カスミ、トキ、ツムギ、レン） | 16 | Core5 と同じ | 同上 | 未着手 |
+| Future15 | 15 | 設定シートなど | 同上（`rosterScope: FUTURE15`） | ヨルノシルベ1 には混ぜない。後回し |
+| 朔夜座 | 8 | 人物の設定（Master） | `docs/sakuyaza-current-identity-v1.md` | 未着手 |
+| 星獣 | 21 | Master | `data/character-assets/manifests/visual-image-production-list.v1.json` | 未着手 |
+| 名のある持ち物 | 21 | Master | `src/game/data/namedObjectRegistry.ts` | 未着手（Core5 は設定シート1に小さく描いた） |
+
+設定画の一覧（486件）の正本は `visual-image-production-list.v1.json`。キービジュアルは、人物と朔夜座の Master が決まるまで作らない（同ファイルの `omittedUntilAuthorityExists`）。
+
+### 3.2 敵
+
+| 種類 | 数 | 1体分に要る絵 | 正本 | 今の状態 |
+| --- | --- | --- | --- | --- |
+| オンブ（小型） | 35 | 設定画（`reference`）、動きのシート、攻撃のシート、図鑑アイコン | `src/game/data/enemyProductionDatabase.ts`、`src/game/data/enemyAttributeIdentitySource.ts` | 「オンブ 墨」のシートだけ本番（U48）。移動8コマの2コマを描き直した（v02・v03）。ほかは未着手 |
+| オンブロ（中型8・強敵2） | 10 | 同上 | 同上 | 未着手 |
+| 大ボス（持ち主のない名前、閉じた朝箱、帰路のない夜） | 3 | 同上 | 同上 | 未着手 |
+| 看板の敵（敵48体の中の8体） | 8 | 上に加え、過去の断片3段階 | `src/game/data/spotlightEnemyCharacterSource.ts` | 未着手。49体目として足さない |
+
+### 3.3 ステージ
+
+| 種類 | 数 | 要る絵 | 正本 | 今の状態 |
+| --- | --- | --- | --- | --- |
+| 戦闘背景（390×844） | 20 | 背景、多重スクロールの層、サムネイル、床の模様 | `src/game/data/stageProductionDatabase.ts`、`docs/149-stage-visual-bible.md` | Stage1「忘れられた夜道」だけ本番（U48）。v12 の候補あり。ほかは未着手 |
+
+### 3.4 戦いの道具と効果
+
+| 種類 | 数 | 正本 | 今の状態 |
+| --- | --- | --- | --- |
+| アイテム（アイコン、カード、拾得物、進化、枠） | 105×5 | `src/game/data/itemAssetProductionDatabase.ts` | 経験値の拾得物（pickup-exp）は本番。v03 の候補あり。回復は本番の仮素材 |
+| 基本の武器 | 24（採用16・現行8、保留4） | `docs/title1-content-master-integrity-v1.md` | 弾は仮素材1種が本番。武器ごとの生成契約は未確認 |
+| 戦闘アイテム | 18 | 同上 | 未確認 |
+| 変化（進化） | 38（採用29、保留9） | 同上 | 演出の生成契約は未確認 |
+| 状態異常・属性のアイコン | 16・14 | 同上 | 生成契約は未確認 |
+| 効果（当たり、撃破、移動の跡、範囲3種、黒耀4段階） | 10 | U48 | 本番の仮素材（図形に近い） |
+| 灯紋（A〜Z、通常・暁・黒耀・空） | 20人×4 | `src/game/data/assetFactoryCatalog.ts` | 未着手 |
+
+### 3.5 画面（UI）とお店まわり
+
+| 種類 | 数 | 正本 | 今の状態 |
+| --- | --- | --- | --- |
+| 戦闘中の HUD、レベルアップ、入れ替え、結果、ステージ選択の部品 | 30 | U48 `approved-production-set.json`、`docs/unity-ui-design-system-v1.md` | 本番（九分割の枠） |
+| 最初の画面・ステージ選択・案内・設定の部品 | 12 | `Resources/U45Candidates/UI`（`AppQualityAssetProvider.cs`） | 本番 |
+| 結果・灯録・共通の部品 | 22 | `Resources/U46Candidates/UI`（`U46UiAssetCatalog.cs`） | 本番 |
+| 画面の一覧と要件 | — | `docs/53-screen-functional-requirements.md` | — |
+| タイトルロゴ、アプリのアイコン、ストアの画像 | — | `docs/store-creative-capture-plan.md`、完成ゲート G7 | 未着手 |
+| 実績のしるし | 14 | `docs/title1-content-master-integrity-v1.md` | 未確認 |
+
+## 4. キャラクターと敵をしっかり作る手順
+
+### キャラクター（1人ずつ、この順）
+
+1. 外見の契約を読む（顔の形、目、眉、まつげ、鼻、口、頬の印、髪、体つき、装身具、服の作り、表情、避けること）。契約に無い特徴を発明しない。
+2. **設定シート1**（4面図）を作る。これがその人の絵の正本になる。左右は本人基準と画面の向きの両方で書く。
+3. 設定シート2〜4（顔と表情、服と持ち物、シルエットと動き）は、必ず設定シート1の原本を参照に付けて作る。
+4. ゲーム用の絵（操作キャラのシート、アイコン、立ち絵、カットイン、灯紋）は、設定シート1〜4を参照に付ける。ドットの作りは U48 のユイに合わせる。
+5. 台紙を作り、レビューで「本人を見分ける要点」「左右の一致」「避けること」を確かめて記録する。
+
+Core5 で起きた失敗（2つの横向きが同じ向き、背面が正面の裏返し、片耳の飾りが入れ替わる、細い線が縮小で消える）は [DOT_GENERATION_GUIDE.md](DOT_GENERATION_GUIDE.md) にある。次の人の指示を書く前に読む。
+
+### 敵（系統ごとに、この順）
+
+敵にはまだ設定画が1枚も無い。48体を一度に作らず、系統の基準を先に決める。
+
+1. **系統の基準シート**を作る：オンブ、オンブロ、大ボス。今の本番の「オンブ 墨」（丸い黒インクの影、短い芽、腕なし、黄色い丸い目）をオンブの基準にする。
+2. 1体ずつの設定画（`reference`）を作る。参照には系統の基準シートを付け、`enemyProductionDatabase.ts` の役割、誤読、ほどけた後の手がかり、動き、攻撃の予兆、シルエット、色を指示に入れる。
+3. 動きのシートと攻撃のシート（1440×1080、180px のセル）を、設定画を参照に作る。
+4. 図鑑アイコンを作る。
+5. 看板の敵8体は、`spotlightEnemyCharacterSource.ts` の気持ち（欲しいもの、怖いもの、矛盾）が姿に出ているかを確かめる。
+
+敵のレビューで見ること：プレイヤーと見間違えない、ほかの敵と形で見分けられる、攻撃の予兆が読める、怖すぎないが小物っぽい寂しさがある。
+
+## 5. 作る順番
+
+前のものが後のものの参照になる順に並べた。
+
+1. Core5 の設定シート2〜4（15枚）。
+2. 敵の系統の基準シート（オンブ、オンブロ、大ボス）。
+3. 残る Current21 の16人の設定シート1。
+4. 敵48体の設定画。
+5. 朔夜座8人、星獣21、名のある持ち物21。
+6. ステージ背景20（Stage1 から）。
+7. ゲーム用の絵：キャラのシート、敵のシート、アイテム、効果。
+8. UI、灯紋、タイトルロゴ、アプリのアイコン、ストアの画像。
+
+Unity への差し替えは、生成がすべて終わってからまとめて行う（Human 決定 2026-12-08）。
+
+## 6. 食い違いと未確認
+
+| 項目 | 内容 | 扱い |
+| --- | --- | --- |
+| 操作キャラのユイ（U48） | 本番のシートは、今の絵柄の正本（設定シート1 v02）より前に作ったもの。紺のフードや顔の作りが合っているかは未確認。 | Core5 のゲーム用シートを作るときに比べる |
+| 武器・状態異常・属性・変化・実績の絵 | 専用の生成契約があるかを確かめていない。 | 5章の7に進む前に調べる |
+| `design-production-completeness-gates-v1.md` の HOLD | 2026-07-27 の「画像生成を始めない」という状態は、2026-12-08 の Human 決定（Claude が指示を書き、全部採用）で、この一覧の生成指示については解かれている。ほかのゲート（G1〜G8）は残る。 | Unity へ入れる前に G1〜G8 を確かめる |
