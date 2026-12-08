@@ -1244,6 +1244,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-yui-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-yui-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2564369,
+            "sha256": "b30320b6d598ee039995fa2b966748c8bf3f278f07eec5f941deca4cf00a4f8c"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "b30320b6d598ee039995fa2b966748c8bf3f278f07eec5f941deca4cf00a4f8c"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
