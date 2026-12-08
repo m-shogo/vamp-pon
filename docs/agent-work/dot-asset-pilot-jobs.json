@@ -287,7 +287,9 @@
             "insideChangedPixels": 4153,
             "pngSha256": "f22318ad2aba6ea28ef0c9612177f84247bfc0ddbbf450ee8e02de63e9b7842e",
             "patchSha256": "7a2f84541c554f09e3b85c99dbd4231ea87e21da298323fcad434e44df36101c",
-            "alphaFloor": 16
+            "alphaFloor": 16,
+            "fitSubject": "neighbors",
+            "fit": "scale=0.1372 width=70.5 bottom=129.5 centre=90.8 frame=1312x1312"
           }
         },
         "approvedRun": {
