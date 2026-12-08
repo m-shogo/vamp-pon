@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { BACKOFF_MAX_MS, BACKOFF_MIN_MS, BRANCH_PREFIX, ORIGINALS_DIR, QUEUE, classify, intake, mergeDecision, nextBackoff, selectTargets } from './intake-approved-backgrounds.mjs';
-import { BRIEFS, QUEUE_BRANCH_PREFIX, applyBrief, nextBrief, parseBriefs } from './image-brief-queue.mjs';
+import { BRIEFS, QUEUE_BRANCH_PREFIX, applyBrief, nextBrief, parseBriefs, recordStoredOriginal } from './image-brief-queue.mjs';
 
 const row = (version, processing) => ({
   id: 'stage1-background', type: 'background',
@@ -296,12 +296,59 @@ else {
     expect(readFileSync(t.log, 'utf8').match(/pr create/g)).toHaveLength(1);
   });
 
+  it('stores a downloaded master original unchanged and records it without calling the processor', async () => {
+    const master = { id: 'char-asa-sheet-01', type: 'master', generate: 'g', queueStatus: 'revise', activation: 'human-approved-single-candidate',
+      progress: { state: 'revise', approvedRun: { version: 'v01', count: 1, driveFileName: 'yorunoshirube-char-asa-sheet-01-v01.png' } } };
+    const t = setup([master], 'record');
+    expect((await t.run()).items[0].status).toBe('waiting-for-download');
+    const png = Buffer.concat([Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex'), Buffer.from([0, 0, 6, 0, 0, 0, 4, 0]), Buffer.alloc(60, 2)]);
+    writeFileSync(join(t.downloads, 'yorunoshirube-char-asa-sheet-01-v01.png'), png);
+    const result = await t.run();
+    expect(result.items[0]).toMatchObject({ status: 'pr-created', source: 'download' });
+    expect(readFileSync(t.log, 'utf8')).not.toMatch(/^prepare /m);
+    const branch = `${BRANCH_PREFIX}char-asa-sheet-01-v01`;
+    const written = JSON.parse(t.git(t.origin, 'show', `${branch}:${QUEUE}`)).assets[0].progress.candidateV01;
+    expect(written.processing).toMatchObject({ status: 'stored-original', sizePx: [1536, 1024] });
+    expect(execFileSync('git', ['-C', t.origin, 'show', `${branch}:${ORIGINALS_DIR}/yorunoshirube-char-asa-sheet-01-v01.png`]).equals(png)).toBe(true);
+  });
+
   it('auto: waits while the current version is not yet processed', async () => {
     const pending = fullRow('v07');
     delete pending.progress.candidateV07;
     const t = setup([pending], 'missing', { briefs, reference: pngRef });
     const result = await t.run(true, Date.now, true);
     expect(result.queue).toEqual({ status: 'waiting-for-current-version', id: 'stage1-background', version: 'v08' });
+  });
+});
+
+describe('master sheets', () => {
+  const base = JSON.stringify({ schemaVersion: 1, assets: [{ id: 'pickup-exp', type: 'item', progress: null }], commonChecks: ['c'] }, null, 2);
+  it('appends a new master row from its first brief and records the stored original', () => {
+    const [brief] = parseBriefs('## char-asa-sheet-01 v01\n- 種類: master\n- 題名: アサ Sheet 01\n- 参照: docs/agent-work/refs/a.png\n正面・左右・背面。\n');
+    const found = nextBrief([brief], JSON.parse(base));
+    expect(found).toEqual({ brief, row: null });
+    const text = applyBrief(base, brief, null, { referenceSha256: 'r', date: '2026-12-08' });
+    const row = JSON.parse(text).assets[1];
+    expect(row).toMatchObject({ id: 'char-asa-sheet-01', type: 'master', title: 'アサ Sheet 01', generate: '正面・左右・背面。', queueStatus: 'revise', activation: 'human-approved-single-candidate' });
+    expect(row.progress.approvedRun).toMatchObject({ version: 'v01', count: 1, driveFileName: 'yorunoshirube-char-asa-sheet-01-v01.png', referenceImage: { path: 'docs/agent-work/refs/a.png', sha256: 'r' } });
+    expect(selectTargets(JSON.parse(text)).at(-1)).toEqual({ id: 'char-asa-sheet-01', version: 'v01', file: 'yorunoshirube-char-asa-sheet-01-v01.png', recorded: false, master: true });
+    const stored = recordStoredOriginal(text, 'char-asa-sheet-01', 'v01', { path: `${ORIGINALS_DIR}/x.png`, sha256: 's', sizeBytes: 9, width: 1536, height: 1024 });
+    const after = JSON.parse(stored);
+    expect(after.assets[1].progress.candidateV01.processing).toEqual({ status: 'stored-original', sizePx: [1536, 1024], pngSha256: 's' });
+    expect(selectTargets(after).at(-1).recorded).toBe(true);
+    expect(nextBrief([{ ...brief, version: 'v02' }], after).brief.version).toBe('v02');
+  });
+  it('approves a second new master only after the first one is stored', () => {
+    const briefs = parseBriefs('## char-asa-sheet-01 v01\n- 種類: master\nA\n## char-nagi-sheet-01 v01\n- 種類: master\nN\n');
+    const text = applyBrief(base, briefs[0], null, { date: 'd' });
+    expect(nextBrief(briefs, JSON.parse(text))).toMatchObject({ waiting: { id: 'char-asa-sheet-01', version: 'v01' } });
+    const stored = recordStoredOriginal(text, 'char-asa-sheet-01', 'v01', { path: `${ORIGINALS_DIR}/x.png`, sha256: 's', sizeBytes: 9, width: 2, height: 2 });
+    expect(nextBrief(briefs, JSON.parse(stored))).toEqual({ brief: briefs[1], row: null });
+  });
+  it('allows a smaller reference copy in an approval PR', () => {
+    const ok = { files: [{ path: QUEUE }, { path: 'docs/agent-work/refs/derived/a-1024.png' }], mergeable: 'MERGEABLE', statusCheckRollup: [{ __typename: 'CheckRun', status: 'COMPLETED', conclusion: 'SUCCESS' }] };
+    expect(mergeDecision(`${QUEUE_BRANCH_PREFIX}a-v1`, ok)).toBe('mergeable');
+    expect(mergeDecision(`${QUEUE_BRANCH_PREFIX}a-v1`, { ...ok, files: [{ path: QUEUE }, { path: 'docs/x.png' }] })).toBe('not-auto-mergeable');
   });
 });
 

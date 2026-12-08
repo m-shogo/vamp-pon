@@ -6,7 +6,12 @@
 //   ## stage1-background v13
 //   - 参照: docs/agent-work/refs/example.png     (optional; keeps none when omitted)
 //   - 範囲: 全体 | x,y,width,height              (optional; keeps the previous range)
+//   - 種類: master                               (optional; a new row whose original is kept as is)
+//   - 題名: <title>                              (with 種類: master)
 //   <brief text, up to 800 characters>
+//
+// A 参照 that does not exist on main yet (for example the original of an earlier sheet)
+// makes the queue wait until it does.
 //
 // Writing an entry is the Human approval to generate that version once.
 
@@ -14,6 +19,8 @@ export const BRIEFS = 'docs/agent-work/image-briefs.md';
 // Rows processed by compositing one generated image into a rectangle of the baseline:
 // a background area, or one cell of an enemy sheet.
 export const PATCH_TYPES = ['background', 'enemy'];
+// Rows whose generated original is stored unchanged (design sheets and other masters).
+export const MASTER_TYPE = 'master';
 export const QUEUE_BRANCH_PREFIX = 'automation/image-queue/';
 export const BRIEF_MAX = 800;
 export const REFERENCE_MAX_BYTES = 1_000_000; // the extension fetches at most 1 MB
@@ -37,8 +44,12 @@ export function parseBriefs(markdown) {
     if (!current) continue;
     const reference = /^-\s*参照\s*[:：]\s*(\S+)\s*$/.exec(line);
     const range = /^-\s*範囲\s*[:：]\s*(.+?)\s*$/.exec(line);
+    const kind = /^-\s*種類\s*[:：]\s*(\S+)\s*$/.exec(line);
+    const title = /^-\s*題名\s*[:：]\s*(.+?)\s*$/.exec(line);
     if (reference) current.reference = reference[1];
     else if (range) current.range = range[1];
+    else if (kind) current.kind = kind[1];
+    else if (title) current.title = title[1];
     else current.lines.push(line);
   }
   return entries.map(({ lines, ...entry }) => ({ ...entry, brief: lines.join('\n').replace(/<!--[\s\S]*?-->/g, '').trim().replace(/\s*\n\s*/g, '') }));
@@ -59,17 +70,30 @@ export function rangeToPatch(range, sizePx) {
   return { x, y, width, height, basis: `${x},${y}から幅${width}×高さ${height}の範囲に合成する。` };
 }
 
-// The first brief newer than the asset's current approved version, if that
-// current version is finished (processed or recorded as no image).
+// The first brief newer than its asset's current approved version. One version at a
+// time: while any listed asset's current version is unfinished (neither processed nor
+// recorded as no image), nothing else is approved, a new master row included.
 export function nextBrief(briefs, queue) {
-  for (const brief of briefs) {
-    const row = queue?.assets?.find(asset => asset.id === brief.id);
+  const current = id => {
+    const row = queue?.assets?.find(asset => asset.id === id);
     const run = row?.progress?.approvedRun;
-    if (!PATCH_TYPES.includes(row?.type) || !run) continue;
-    if (versionNumber(brief.version) <= versionNumber(run.version)) continue;
+    if (![...PATCH_TYPES, MASTER_TYPE].includes(row?.type) || !run) return { row };
     const candidate = row.progress[`candidate${run.version.toUpperCase()}`];
-    const finished = candidate?.status === 'no-image' || candidate?.processing?.pngSha256 !== undefined;
-    return finished ? { brief, row } : { waiting: brief, row };
+    return { row, run, finished: candidate?.status === 'no-image' || candidate?.processing?.pngSha256 !== undefined };
+  };
+  for (const brief of briefs) {
+    const { row, run, finished } = current(brief.id);
+    if (run && !finished) {
+      const newer = briefs.find(other => other.id === brief.id && versionNumber(other.version) > versionNumber(run.version));
+      return { waiting: newer ?? { id: brief.id, version: run.version }, row };
+    }
+  }
+  for (const brief of briefs) {
+    const { row, run } = current(brief.id);
+    // A master row is created by its first brief.
+    if (!row && brief.kind === MASTER_TYPE) return { brief, row: null };
+    if (!run || versionNumber(brief.version) <= versionNumber(run.version)) continue;
+    return { brief, row };
   }
   return null;
 }
@@ -79,6 +103,7 @@ export function nextBrief(briefs, queue) {
 export function applyBrief(text, brief, row, { referenceSha256, date }) {
   if (!brief.brief) throw new Error(`${brief.id} ${brief.version}: the brief is empty.`);
   if (brief.brief.length > BRIEF_MAX) throw new Error(`${brief.id} ${brief.version}: the brief is longer than ${BRIEF_MAX} characters.`);
+  if (!row) return addMasterRow(text, brief, { referenceSha256, date });
   const previous = row.progress.approvedRun;
   let patch = rangeToPatch(brief.range, row.deliverables?.[0]?.sizePx) ?? previous.patch;
   // A transparent sheet cell is replaced outright, with hard alpha like the rest of the sheet.
@@ -130,6 +155,68 @@ export function applyBrief(text, brief, row, { referenceSha256, date }) {
   const written = after.assets.find(asset => asset.id === brief.id);
   if (JSON.stringify(written.progress.approvedRun) !== JSON.stringify(approvedRun) || written.generate !== brief.brief) {
     throw new Error('The work-table rewrite did not produce the approved run.');
+  }
+  return next;
+}
+
+const referenceImage = (brief, referenceSha256) => brief.reference && { referenceImage: { path: brief.reference, sha256: referenceSha256, delivery: 'Chrome拡張がGitHubから取得しSHA-256一致を確認して投稿に添付する。ChatGPTにGitHubの画像を開かせない。' } };
+
+// Append a new master row (first version) at the end of the work table's assets.
+function addMasterRow(text, brief, { referenceSha256, date }) {
+  if (brief.kind !== MASTER_TYPE || !/^[a-z0-9-]+$/.test(brief.id)) throw new Error(`${brief.id}: a new row needs 種類: master and a lowercase id.`);
+  const row = {
+    id: brief.id,
+    type: MASTER_TYPE,
+    title: brief.title ?? brief.id,
+    generate: brief.brief,
+    finish: '生成した原本をそのまま保存する。縮小・合成・透過の加工はしない。',
+    queueStatus: 'revise',
+    activation: 'human-approved-single-candidate',
+    progress: {
+      state: 'revise',
+      approvedRun: {
+        version: brief.version,
+        count: 1,
+        driveFileName: `yorunoshirube-${brief.id}-${brief.version}.png`,
+        scope: `${date} ${BRIEFS} の指示（Claude がレビューして記入、Human が一括採用を決定）から自動で承認。一度だけ生成する。`,
+        ...referenceImage(brief, referenceSha256),
+        retry: '画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。',
+      },
+    },
+  };
+  const end = text.indexOf('\n  ],\n  "commonChecks"');
+  if (end === -1 || text.indexOf(`"id": ${JSON.stringify(brief.id)},`) !== -1) throw new Error(`Cannot append the row ${brief.id}.`);
+  const block = ',\n    ' + JSON.stringify(row, null, 2).replaceAll('\n', '\n    ');
+  const next = text.slice(0, end) + block + text.slice(end);
+  const before = JSON.parse(text);
+  const after = JSON.parse(next);
+  if (JSON.stringify({ ...after, assets: after.assets.slice(0, -1) }) !== JSON.stringify(before) ||
+      JSON.stringify(after.assets.at(-1)) !== JSON.stringify(row)) {
+    throw new Error('Appending the row changed more than the new row.');
+  }
+  return next;
+}
+
+// Record a master original kept as is: candidate<V> with storage and a minimal processing
+// record, inserted just before the row's approvedRun.
+export function recordStoredOriginal(text, id, version, { path, sha256, sizeBytes, width, height }) {
+  const key = `candidate${version.toUpperCase()}`;
+  const candidate = {
+    version,
+    storage: { status: 'verified', provider: 'git', candidateKey: path.split('/').pop(), path, sizeBytes, sha256 },
+    processing: { status: 'stored-original', sizePx: [width, height], pngSha256: sha256 },
+  };
+  const rowStart = text.indexOf(`      "id": ${JSON.stringify(id)},`);
+  const rowEnd = text.indexOf('\n    }', rowStart);
+  const runStart = text.indexOf('        "approvedRun": {', rowStart);
+  if (rowStart === -1 || runStart === -1 || runStart > rowEnd || text.slice(rowStart, rowEnd).includes(`"${key}":`)) {
+    throw new Error(`Cannot place ${key} in the row ${id}.`);
+  }
+  const block = `        "${key}": ` + JSON.stringify(candidate, null, 2).replaceAll('\n', '\n        ') + ',\n';
+  const next = text.slice(0, runStart) + block + text.slice(runStart);
+  const row = JSON.parse(next).assets.find(asset => asset.id === id);
+  if (JSON.stringify(row.progress[key]) !== JSON.stringify(candidate) || row.progress.approvedRun.version !== version) {
+    throw new Error('The stored-original record did not land in the expected row.');
   }
   return next;
 }
