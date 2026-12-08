@@ -3,7 +3,7 @@ import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { BACKOFF_MAX_MS, BACKOFF_MIN_MS, BRANCH_PREFIX, ORIGINALS_DIR, QUEUE, classify, intake, mergeDecision, nextBackoff, selectTargets } from './intake-approved-backgrounds.mjs';
+import { BACKOFF_MAX_MS, BACKOFF_MIN_MS, BRANCH_PREFIX, ORIGINALS_DIR, QUEUE, SHEETS_DIR, classify, intake, mergeDecision, nextBackoff, selectTargets } from './intake-approved-backgrounds.mjs';
 import { BRIEFS, QUEUE_BRANCH_PREFIX, applyBrief, nextBrief, parseBriefs, recordStoredOriginal } from './image-brief-queue.mjs';
 
 const row = (version, processing) => ({
@@ -427,5 +427,10 @@ describe('image brief queue', () => {
     expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, { ...ok, statusCheckRollup: [] })).toBe('waiting-for-checks');
     expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, { ...ok, statusCheckRollup: [{ __typename: 'CheckRun', status: 'COMPLETED', conclusion: 'FAILURE' }] })).toBe('checks-failed');
     expect(mergeDecision('feature/x', ok)).toBe('not-auto-mergeable');
+    // A stored character sheet may carry its one labelled board, and still only one original.
+    const board = { path: `${SHEETS_DIR}/char-asa-design-sheet-01-identity-turnaround-v01.jpg` };
+    expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, { ...ok, files: [...ok.files, board] })).toBe('mergeable');
+    expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, { ...ok, files: [...ok.files, board, { path: `${SHEETS_DIR}/b.jpg` }] })).toBe('not-auto-mergeable');
+    expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, { ...ok, files: [...ok.files, { path: `${ORIGINALS_DIR}/b.png` }] })).toBe('not-auto-mergeable');
   });
 });
