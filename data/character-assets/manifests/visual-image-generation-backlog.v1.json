@@ -83,7 +83,14 @@
     ],
     "generationAllowed": false,
     "mayParentDerivatives": false,
-    "rejectedHistoryMustRemain": true
+    "rejectedHistoryMustRemain": true,
+    "humanOverride": {
+      "decidedAt": "2026-12-08",
+      "decision": "Human「解除して書き直す」。8月の却下理由に合わせて書き直した指示で、docs/agent-work/image-briefs.md に載せたユイの設定シートの版だけを生成してよい。",
+      "route": "docs/agent-work/image-briefs.md",
+      "review": "docs/agent-work/image-brief-reviews.md",
+      "rejectedAttemptKept": "data/character-assets/reviews/yui-character-design-sheet-01-v1.rejects.json"
+    }
   },
   "phases": [
     {
