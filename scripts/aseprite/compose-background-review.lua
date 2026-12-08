@@ -21,6 +21,11 @@ local feather = tonumber(app.params.feather or "0")
 assert(feather and feather % 1 == 0 and feather >= 0 and feather * 2 < math.min(width, height),
   "feather must be a non-negative integer smaller than half the review rectangle")
 local color = app.pixelColor
+-- Optional hard alpha for transparent sheets: below the threshold a pixel becomes fully
+-- transparent, otherwise fully opaque.
+local alphaThreshold = app.params.alphaThreshold and tonumber(app.params.alphaThreshold)
+assert(app.params.alphaThreshold == nil or (alphaThreshold and alphaThreshold % 1 == 0 and alphaThreshold >= 1 and alphaThreshold <= 255),
+  "alphaThreshold must be an integer from 1 to 255")
 local function blend(originalPixel, candidatePixel, weight)
   local function channel(read)
     return math.floor(read(originalPixel) * (1 - weight) + read(candidatePixel) * weight + 0.5)
@@ -42,6 +47,13 @@ for row = y, y + height - 1 do
   for column = x, x + width - 1 do
     local pixel = edits:getPixel(candidateX + column - x, candidateY + row - y)
     local old = original:getPixel(column, row)
+    if alphaThreshold then
+      if color.rgbaA(pixel) < alphaThreshold then
+        pixel = color.rgba(0, 0, 0, 0)
+      else
+        pixel = color.rgba(color.rgbaR(pixel), color.rgbaG(pixel), color.rgbaB(pixel), 255)
+      end
+    end
     if feather > 0 then
       local edge = math.min(column - x, x + width - 1 - column, row - y, y + height - 1 - row)
       pixel = blend(old, pixel, math.min(1, edge / feather))

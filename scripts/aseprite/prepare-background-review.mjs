@@ -185,7 +185,7 @@ async function run() {
   const row = queue.assets.find(asset => asset.id === id);
   const approved = row?.progress?.approvedRun;
   const patch = approved?.patch;
-  if (row?.type !== 'background' || approved?.version !== version || approved.count !== 1 || !patch ||
+  if (!['background', 'enemy'].includes(row?.type) || approved?.version !== version || approved.count !== 1 || !patch ||
       ![patch.x, patch.y, patch.width, patch.height].every(Number.isSafeInteger)) {
     throw new Error('No matching single-candidate background recipe in the work table.');
   }
@@ -238,6 +238,9 @@ async function run() {
   // centre-crops an original whose aspect ratio differs from the patch before scaling.
   const featherPx = patch.featherPx ?? 8;
   if (!Number.isSafeInteger(featherPx) || featherPx < 0) throw new Error('patch.featherPx must be a non-negative integer.');
+  if (patch.alphaThreshold !== undefined && !(Number.isSafeInteger(patch.alphaThreshold) && patch.alphaThreshold >= 1 && patch.alphaThreshold <= 255)) {
+    throw new Error('patch.alphaThreshold must be an integer from 1 to 255.');
+  }
   let crop = null;
   if (!width || !height) throw new Error('Original PNG has no size.');
   if (Math.abs(width * patch.height / height - patch.width) > 1) {
@@ -253,6 +256,7 @@ async function run() {
     id, version, originalSha256: expectedSha256, baselineSha256: hash(baseline),
     compositorSha256: hash(lua), patch: { x: patch.x, y: patch.y, width: patch.width, height: patch.height },
     featherPx, ...(crop && { cropPx: [crop.width, crop.height] }),
+    ...(patch.alphaThreshold !== undefined && { alphaThreshold: patch.alphaThreshold }),
   };
   const parent = resolve(reviewRoot, id);
   const output = join(parent, version);
@@ -282,7 +286,8 @@ async function run() {
       execFileSync('/usr/bin/sips', ['-c', String(crop.height), String(crop.width), original, '--out', scaled]);
     }
     execFileSync('/usr/bin/sips', ['-z', String(patch.height), String(patch.width), scaled, '--out', patchPng]);
-    const params = { baseline, candidate: patchPng, output: review, ...recipe.patch, feather: recipe.featherPx };
+    const params = { baseline, candidate: patchPng, output: review, ...recipe.patch, feather: recipe.featherPx,
+      ...(recipe.alphaThreshold !== undefined && { alphaThreshold: recipe.alphaThreshold }) };
     const args = Object.entries(params).flatMap(([key, value]) => ['--script-param', `${key}=${value}`]);
     const result = execFileSync(aseprite, ['-b', ...args, '--script', lua], { encoding: 'utf8' });
     const verified = result.match(/^Verified review: inside=(\d+) outside=0$/m);

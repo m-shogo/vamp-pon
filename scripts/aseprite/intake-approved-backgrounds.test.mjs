@@ -322,6 +322,16 @@ describe('image brief queue', () => {
     expect(() => applyBrief(text, { ...found.brief, brief: 'あ'.repeat(801) }, JSON.parse(text).assets[0], { date: 'd' })).toThrow(/800/);
   });
 
+  it('replaces one transparent enemy cell outright', () => {
+    const text = JSON.stringify({ assets: [{ id: 'enemy-onbu', type: 'enemy', deliverables: [{ sizePx: [1440, 1080], alpha: 'required' }], generate: 'x', queueStatus: 'revise',
+      progress: { state: 'revise', candidateV01: { version: 'v01', processing: { pngSha256: 'p' } }, approvedRun: { version: 'v01', count: 1, patch: { x: 180, y: 180, width: 180, height: 180 } } } }] }, null, 2);
+    const table = JSON.parse(text);
+    const found = nextBrief(parseBriefs('## enemy-onbu v02\n- 範囲: 540,180,180,180\n4コマ目\n'), table);
+    const next = JSON.parse(applyBrief(text, found.brief, table.assets[0], { date: 'd' }));
+    expect(next.assets[0].progress.approvedRun.patch).toMatchObject({ x: 540, y: 180, width: 180, height: 180, featherPx: 0, cropToAspect: true, alphaThreshold: 128 });
+    expect(next.assets[0].progress.approvedRun.driveFileName).toBe('yorunoshirube-enemy-onbu-v02.png');
+  });
+
   it('classifies automation PRs for merging', () => {
     const ok = { files: [{ path: QUEUE }, { path: `${ORIGINALS_DIR}/a.png` }], mergeable: 'MERGEABLE', statusCheckRollup: [{ __typename: 'CheckRun', status: 'COMPLETED', conclusion: 'SUCCESS' }, { __typename: 'StatusContext', state: 'SUCCESS' }] };
     expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, ok)).toBe('mergeable');
