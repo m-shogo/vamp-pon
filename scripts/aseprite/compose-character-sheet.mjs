@@ -130,7 +130,8 @@ function drawGuides() {
     const drift = (front.top - f.top) / height * 100;
     out += `<rect x="${cx - 92}" y="${box.height + 8}" width="184" height="30" rx="4" fill="#2b2622"/>` +
       `<text x="${cx}" y="${box.height + 29}" font-size="15" fill="#f4ecdd" text-anchor="middle">${views[index]}</text>`;
-    if (index) out += `<text x="${cx}" y="${Math.max(18, f.top * s - 10)}" font-size="13" fill="#2f6fb5" text-anchor="middle">頭頂 ${drift >= 0 ? '+' : ''}${drift.toFixed(1)}%</text>`;
+    // One row just above the front head line, so no label sits on a line.
+    if (index) out += `<text x="${cx}" y="${Math.max(14, Math.min(front.top, ...figures.map(g => g.top)) * s - 8)}" font-size="13" fill="#2f6fb5" text-anchor="middle">頭頂 ${drift >= 0 ? '+' : ''}${drift.toFixed(1)}%</text>`;
   });
   if (object && window.OBJECT) {
     const cx = Math.min((object.a + object.b) / 2 * s, box.width - 100);
