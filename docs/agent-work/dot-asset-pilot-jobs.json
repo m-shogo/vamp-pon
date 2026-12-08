@@ -1416,6 +1416,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-tomori-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-tomori-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2971146,
+            "sha256": "2338e767898726c5e6618b190f323b31f841fe64207ef90c8010ad95d09f9cee"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "2338e767898726c5e6618b190f323b31f841fe64207ef90c8010ad95d09f9cee"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
