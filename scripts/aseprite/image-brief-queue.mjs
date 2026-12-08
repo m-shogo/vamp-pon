@@ -31,7 +31,8 @@ export function parseBriefs(markdown) {
   const entries = [];
   let current = null;
   let fenced = false;
-  for (const line of String(markdown).split('\n')) {
+  // A commented-out brief (<!-- ... -->), headings included, is not a brief.
+  for (const line of String(markdown).replace(/<!--[\s\S]*?-->/g, '').split('\n')) {
     if (/^\s*```/.test(line)) { fenced = !fenced; continue; }
     if (fenced) continue;
     const heading = /^##\s+([a-z0-9-]+)\s+(v\d+)\s*$/.exec(line);
