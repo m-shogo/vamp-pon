@@ -1287,6 +1287,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-asa-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2917543,
+            "sha256": "eb7013599a04772bc35000afe1342fdeee1eda2d37f4dc23ddd536ba869b6a1b"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "eb7013599a04772bc35000afe1342fdeee1eda2d37f4dc23ddd536ba869b6a1b"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
