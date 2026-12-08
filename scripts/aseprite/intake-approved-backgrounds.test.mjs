@@ -48,7 +48,8 @@ describe('intake target selection', () => {
   });
 });
 
-describe('intake pass against an isolated origin', () => {
+// Each test runs real git and node processes; CI runners can take longer than vitest's 5 s default.
+describe('intake pass against an isolated origin', { timeout: 60_000 }, () => {
   const dirs = [];
   afterEach(() => { for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true }); });
 
