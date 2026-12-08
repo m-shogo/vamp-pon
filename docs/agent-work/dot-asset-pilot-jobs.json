@@ -195,16 +195,75 @@
           "alpha": "required"
         }
       ],
-      "generate": "承認済みのオンブを参照。丸い墨の胴体、短い一本の芽、腕のない輪郭。初回は移動の問題セルに限る。",
+      "generate": "オンブの移動アニメ8コマのうち、添付画像の左から2コマ目の1コマだけを描き直す。添付は現行の移動8コマを灰色の背景に2倍で並べたもの。丸い墨色の胴体、黄色い丸い目2つ、頭の上の短い一本の芽、腕のない輪郭を、ほかのコマと同じ色・大きさ・明るさで描く。芽は胴体につながった一本の形にし、離れた点や欠片を作らない。目は丸い2つの点にし、細くつぶさない。1コマ目と3コマ目の間をつなぐ、ゆっくり跳ねて進む途中の姿勢にする。ほかのコマと同じ視点と向きのドット絵。正方形の透明背景に1体だけ。左右中央に置き、胴体の幅は画像幅のおよそ4割、芽の先は上から2割、胴体の下端は上から7割（下に3割の透明余白）。影、地面、文字、枠、光暈は描かない。",
       "finish": "Asepriteでタグ・フレーム・基準位置を維持し、指定外セルを固定。シート出力時はUnityの既存スライス順を維持。",
       "compare": "接地付近での形の読みやすさと移動の一周を確認。固定セルはピクセル比較。",
-      "queueStatus": "review-required",
+      "queueStatus": "revise",
+      "activation": "human-approved-single-candidate",
       "checks": [
         "丸い胴体・芽・腕なしの輪郭を保つ",
         "固定セルとフレーム時間を維持する"
       ],
-      "progress": null,
-      "holdReason": "現行移動の比較から修正対象セルを指定する。"
+      "progress": {
+        "state": "revise",
+        "firstReview": {
+          "reviewedAt": "2026-12-08",
+          "by": "Claude",
+          "method": "本番シート（1440×1080、180pxセル、2行目が移動8コマ）を灰色背景で2倍に拡大して目視。各コマの不透明部分（alpha≥128）の範囲は胴体の幅およそ70px、上端y36〜48、下端y128〜134。",
+          "weakCells": [
+            {
+              "row": "move",
+              "frame": 2,
+              "cellPx": [
+                180,
+                180
+              ],
+              "reason": "芽が胴体から離れた点と欠片に分かれている。"
+            },
+            {
+              "row": "move",
+              "frame": 4,
+              "cellPx": [
+                540,
+                180
+              ],
+              "reason": "芽が丸まり、離れた欠片がある。"
+            },
+            {
+              "row": "move",
+              "frame": 6,
+              "cellPx": [
+                900,
+                180
+              ],
+              "reason": "目が横線につぶれ、芽が胴体から離れた形になっている。"
+            }
+          ],
+          "fixed": "ほかの45セル、タグ、フレーム時間（100ms）、Unityのスライス順。"
+        },
+        "approvedRun": {
+          "version": "v01",
+          "count": 1,
+          "driveFileName": "yorunoshirube-enemy-onbu-v01.png",
+          "scope": "2026-12-08 Humanが試作3素材の生成指示をClaudeが仕様から作り、候補はすべて採用することを指示。移動2コマ目だけを描き直す（v02で4コマ目、v03で6コマ目を image-briefs.md から続ける）。一度だけ生成する。",
+          "referenceImage": {
+            "path": "docs/agent-work/refs/yorunoshirube-enemy-onbu-move-reference.png",
+            "sha256": "75691c75138ba7af1abd302dc7b80e8caad464cd638475afebe1360718f8ca8f",
+            "delivery": "Chrome拡張がGitHubから取得しSHA-256一致を確認して投稿に添付する。ChatGPTにGitHubの画像を開かせない。"
+          },
+          "patch": {
+            "x": 180,
+            "y": 180,
+            "width": 180,
+            "height": 180,
+            "featherPx": 0,
+            "cropToAspect": true,
+            "alphaThreshold": 128,
+            "basis": "移動2コマ目のセル。原本を中央で正方形に切り出し、180×180に縮小して不透明度を128で二値化し、そのセルだけを置き換える。"
+          },
+          "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
+        }
+      }
     },
     {
       "id": "stage1-background",

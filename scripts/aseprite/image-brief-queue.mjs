@@ -11,6 +11,9 @@
 // Writing an entry is the Human approval to generate that version once.
 
 export const BRIEFS = 'docs/agent-work/image-briefs.md';
+// Rows processed by compositing one generated image into a rectangle of the baseline:
+// a background area, or one cell of an enemy sheet.
+export const PATCH_TYPES = ['background', 'enemy'];
 export const QUEUE_BRANCH_PREFIX = 'automation/image-queue/';
 export const BRIEF_MAX = 800;
 export const REFERENCE_MAX_BYTES = 1_000_000; // the extension fetches at most 1 MB
@@ -62,7 +65,7 @@ export function nextBrief(briefs, queue) {
   for (const brief of briefs) {
     const row = queue?.assets?.find(asset => asset.id === brief.id);
     const run = row?.progress?.approvedRun;
-    if (row?.type !== 'background' || !run) continue;
+    if (!PATCH_TYPES.includes(row?.type) || !run) continue;
     if (versionNumber(brief.version) <= versionNumber(run.version)) continue;
     const candidate = row.progress[`candidate${run.version.toUpperCase()}`];
     const finished = candidate?.status === 'no-image' || candidate?.processing?.pngSha256 !== undefined;
@@ -77,7 +80,11 @@ export function applyBrief(text, brief, row, { referenceSha256, date }) {
   if (!brief.brief) throw new Error(`${brief.id} ${brief.version}: the brief is empty.`);
   if (brief.brief.length > BRIEF_MAX) throw new Error(`${brief.id} ${brief.version}: the brief is longer than ${BRIEF_MAX} characters.`);
   const previous = row.progress.approvedRun;
-  const patch = rangeToPatch(brief.range, row.deliverables?.[0]?.sizePx) ?? previous.patch;
+  let patch = rangeToPatch(brief.range, row.deliverables?.[0]?.sizePx) ?? previous.patch;
+  // A transparent sheet cell is replaced outright, with hard alpha like the rest of the sheet.
+  if (row.deliverables?.[0]?.alpha === 'required' && brief.range !== undefined) {
+    patch = { ...patch, featherPx: 0, cropToAspect: true, alphaThreshold: 128 };
+  }
   const approvedRun = {
     version: brief.version,
     count: 1,

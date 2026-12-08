@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BRIEFS, QUEUE_BRANCH_PREFIX, REFERENCE_MAX_BYTES, applyBrief, nextBrief, parseBriefs } from './image-brief-queue.mjs';
+import { BRIEFS, PATCH_TYPES, QUEUE_BRANCH_PREFIX, REFERENCE_MAX_BYTES, applyBrief, nextBrief, parseBriefs } from './image-brief-queue.mjs';
 
 export const QUEUE = 'docs/agent-work/dot-asset-pilot-jobs.json';
 export const BRANCH_PREFIX = 'automation/background-intake/';
@@ -56,7 +56,7 @@ export function selectTargets(queue) {
   for (const row of queue?.assets ?? []) {
     const run = row?.progress?.approvedRun;
     const patch = run?.patch;
-    if (row?.type !== 'background' || run?.count !== 1 || !/^[a-z0-9-]+$/.test(row.id ?? '') ||
+    if (!PATCH_TYPES.includes(row?.type) || run?.count !== 1 || !/^[a-z0-9-]+$/.test(row.id ?? '') ||
         !/^v\d+$/.test(run.version ?? '') || !/^[a-zA-Z0-9_-]+\.png$/.test(run.driveFileName ?? '') ||
         ![patch?.x, patch?.y, patch?.width, patch?.height].every(Number.isSafeInteger)) continue;
     const candidate = row.progress[`candidate${run.version.toUpperCase()}`];
