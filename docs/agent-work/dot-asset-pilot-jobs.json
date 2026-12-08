@@ -241,6 +241,29 @@
           ],
           "fixed": "ほかの45セル、タグ、フレーム時間（100ms）、Unityのスライス順。"
         },
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-enemy-onbu-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-enemy-onbu-v01.png",
+            "sizeBytes": 198022,
+            "sha256": "c91eba8fa671026831ac854db3623eed9a00561298cb98ca2e33e397cb546428"
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [
+              180,
+              180
+            ],
+            "featherPx": 0,
+            "outsideChangedPixels": 0,
+            "insideChangedPixels": 4127,
+            "pngSha256": "33bb65551d5242bfd1d41c347128011e3759ab4ccec75998eec0717ce60f615a",
+            "patchSha256": "c4188c7b8396664681d6e69228d472cbb018634d556f54a80aa813c25dfbd489"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
