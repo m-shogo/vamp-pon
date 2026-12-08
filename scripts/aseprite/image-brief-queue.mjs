@@ -56,6 +56,25 @@ export function parseBriefs(markdown) {
   return entries.map(({ lines, ...entry }) => ({ ...entry, brief: lines.join('\n').replace(/<!--[\s\S]*?-->/g, '').trim().replace(/\s*\n\s*/g, '') }));
 }
 
+export const SHEET_LABELS = 'docs/agent-work/character-sheet-labels.json';
+
+// Keep every character and enemy master on the locked style and, for a character, on its
+// canonical design sheet 01 (GAME_DESIGN_INVENTORY.md). Returns why a brief may not be
+// approved, or null. Checked on the brief as written, before a large reference is shrunk.
+export function briefConsistencyError(brief, labels) {
+  const where = `${brief.id} ${brief.version}`;
+  if (brief.kind !== MASTER_TYPE || !/^(char|enemy)-/.test(brief.id)) return null;
+  if (!labels?.styleAnchor || !labels?.canonicalSheet01) return `${where}: ${SHEET_LABELS} has no styleAnchor or canonicalSheet01.`;
+  if (!brief.brief.includes(labels.styleAnchor)) return `${where}: the brief must name the locked style (${labels.styleAnchor}).`;
+  if (brief.brief.includes('デフォルメ')) return `${where}: the locked style is not deformed (Human 2026-12-08).`;
+  const person = /^char-([a-z]+)-/.exec(brief.id)?.[1];
+  if (!person || /^char-[a-z]+-design-sheet-01-/.test(brief.id)) return null;
+  const canonical = labels.canonicalSheet01[person];
+  if (!canonical) return `${where}: ${person} has no canonical design sheet 01 yet; make sheet 01 first.`;
+  if (brief.reference !== canonical) return `${where}: attach the canonical design sheet 01 (${canonical}).`;
+  return null;
+}
+
 export function rangeToPatch(range, sizePx) {
   if (range === undefined) return null;
   if (range === '全体') {

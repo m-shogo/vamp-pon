@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { BACKOFF_MAX_MS, BACKOFF_MIN_MS, BRANCH_PREFIX, ORIGINALS_DIR, QUEUE, SHEETS_DIR, classify, intake, mergeDecision, nextBackoff, selectTargets } from './intake-approved-backgrounds.mjs';
-import { BRIEFS, QUEUE_BRANCH_PREFIX, applyBrief, nextBrief, parseBriefs, recordStoredOriginal } from './image-brief-queue.mjs';
+import { BRIEFS, QUEUE_BRANCH_PREFIX, SHEET_LABELS, applyBrief, briefConsistencyError, nextBrief, parseBriefs, recordStoredOriginal } from './image-brief-queue.mjs';
 
 const row = (version, processing) => ({
   id: 'stage1-background', type: 'background',
@@ -444,5 +444,26 @@ describe('image brief queue', () => {
     expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, { ...ok, files: [...ok.files, board] })).toBe('mergeable');
     expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, { ...ok, files: [...ok.files, board, { path: `${SHEETS_DIR}/b.jpg` }] })).toBe('not-auto-mergeable');
     expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, { ...ok, files: [...ok.files, { path: `${ORIGINALS_DIR}/b.png` }] })).toBe('not-auto-mergeable');
+  });
+});
+
+describe('brief consistency with the locked style', () => {
+  const labels = { styleAnchor: '紙の絵本のような', canonicalSheet01: { asa: 'docs/agent-work/originals/asa-01-v01.png' } };
+  const brief = (id, text, reference) => ({ id, version: 'v01', kind: 'master', brief: text, ...(reference && { reference }) });
+  it('requires the style words and the canonical sheet 01 for later character sheets', () => {
+    expect(briefConsistencyError(brief('char-asa-design-sheet-01-x', '紙の絵本のような絵'), labels)).toBeNull();
+    expect(briefConsistencyError(brief('char-asa-design-sheet-02-x', '紙の絵本のような絵', 'docs/agent-work/originals/asa-01-v01.png'), labels)).toBeNull();
+    expect(briefConsistencyError(brief('char-asa-design-sheet-02-x', '紙の絵本のような絵', 'docs/agent-work/originals/asa-01-v02.png'), labels)).toMatch(/canonical/);
+    expect(briefConsistencyError(brief('char-asa-design-sheet-02-x', '紙の絵本のような絵'), labels)).toMatch(/canonical/);
+    expect(briefConsistencyError(brief('char-sen-design-sheet-02-x', '紙の絵本のような絵', 'x.png'), labels)).toMatch(/sheet 01 first/);
+    expect(briefConsistencyError(brief('enemy-family-x', '油絵'), labels)).toMatch(/locked style/);
+    expect(briefConsistencyError(brief('char-asa-design-sheet-01-x', '紙の絵本のような絵のデフォルメ'), labels)).toMatch(/deformed/);
+    expect(briefConsistencyError({ id: 'enemy-onbu', version: 'v02', brief: 'コマ' }, labels)).toBeNull();
+    expect(briefConsistencyError(brief('char-asa-design-sheet-01-x', '紙の絵本のような絵'), null)).toMatch(/styleAnchor/);
+  });
+  it('holds for every brief written in the queue', () => {
+    const labels = JSON.parse(readFileSync(SHEET_LABELS, 'utf8'));
+    const errors = parseBriefs(readFileSync(BRIEFS, 'utf8')).map(b => briefConsistencyError(b, labels)).filter(Boolean);
+    expect(errors).toEqual([]);
   });
 });

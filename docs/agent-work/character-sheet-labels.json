@@ -212,5 +212,14 @@
     "char-tomori-design-sheet-01-identity-turnaround v01": "横向きは逆向き、余白と持ち物の位置も指示どおり。額のゴーグル・継ぎ当て・工具ベルト・半眼の顔・修理ランプも指示どおり。台紙は取り込み処理が自動で作った最初の1枚。",
     "char-yui-design-sheet-01-identity-turnaround v02": "8月の却下理由のうち、持ち物・左右の側面・正面の鞄とひもは直った。背面は正面を裏返した描き方で、鞄が画面の右にある（本人の左腰なら画面の左）。えくぼは頬の赤みに近く読みにくい。片耳の飾りが正面と右側面で別の耳。全部採用の決定により採用扱い。",
     "char-asa-design-sheet-01-identity-turnaround v02": "デフォルメ版。頭が大きく約4.5〜5頭身、線と色がやわらかくなった。v01で欠けていた右側面が描かれ、2つの横向きは逆向き。斜めのベルトは正面・背面で同じ肩から腰。狐目と半笑い、左右で違う耳飾り、名札、小鋏も指示どおり。腰の札飾りは正面で本人の右腰なのに左側面にも見え、側がそろっていない。全部採用の決定により採用扱い。 Human は v01 と比べて v01 の絵柄を選んだ（2026-12-08）。正本は v01。"
-  }
+  },
+  "canonicalSheet01": {
+    "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
+    "nagi": "docs/agent-work/originals/yorunoshirube-char-nagi-design-sheet-01-identity-turnaround-v01.png",
+    "michiru": "docs/agent-work/originals/yorunoshirube-char-michiru-design-sheet-01-identity-turnaround-v01.png",
+    "tomori": "docs/agent-work/originals/yorunoshirube-char-tomori-design-sheet-01-identity-turnaround-v01.png",
+    "yui": "docs/agent-work/originals/yorunoshirube-char-yui-design-sheet-01-identity-turnaround-v02.png"
+  },
+  "styleAnchor": "紙の絵本のような",
+  "purposeOfCanonical": "canonicalSheet01 はその人の絵柄の正本（Human 2026-12-08）。キャラクターのシート2以降とゲーム用の絵は、これを参照に付けないと承認の PR を作らない（image-brief-queue.mjs の briefConsistencyError）。styleAnchor は、キャラクターと敵の master の指示に必ず入れる画風の言葉。"
 }

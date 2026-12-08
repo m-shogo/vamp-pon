@@ -1,5 +1,7 @@
 # 172. Design Backlog Priority
 
+> **古い案（2026-12-08 に印を付けた）**：優先順位は今の作る順番ではない。今の正本は [docs/agent-work/GAME_DESIGN_INVENTORY.md](agent-work/GAME_DESIGN_INVENTORY.md) から辿る。この文書は経緯として残す。
+
 ## Priority 1
 
 Yui master prototype.
