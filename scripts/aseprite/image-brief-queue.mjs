@@ -17,8 +17,8 @@
 
 export const BRIEFS = 'docs/agent-work/image-briefs.md';
 // Rows processed by compositing one generated image into a rectangle of the baseline:
-// a background area, or one cell of an enemy sheet.
-export const PATCH_TYPES = ['background', 'enemy'];
+// a background area, one cell of an enemy sheet, or a whole single-sprite item.
+export const PATCH_TYPES = ['background', 'enemy', 'item'];
 // Rows whose generated original is stored unchanged (design sheets and other masters).
 export const MASTER_TYPE = 'master';
 export const QUEUE_BRANCH_PREFIX = 'automation/image-queue/';
@@ -114,12 +114,13 @@ export function applyBrief(text, brief, row, { referenceSha256, date }) {
   // decides how the candidate is finished, so a replaced part matches the rest.
   const dot = row.dotStandard;
   if (dot) {
-    const { alphaThreshold, alphaFloor, pixelScale, fitSubject, ...rest } = patch;
+    const { alphaThreshold, alphaFloor, pixelScale, fitSubject, maxColors, ...rest } = patch;
     patch = { ...rest,
       ...(dot.fitSubject && { fitSubject: dot.fitSubject }),
       ...(dot.pixelScale > 1 && { pixelScale: dot.pixelScale }),
       ...(dot.alphaFloor !== undefined && { alphaFloor: dot.alphaFloor }),
-      ...(dot.alphaThreshold !== undefined && { alphaThreshold: dot.alphaThreshold }) };
+      ...(dot.alphaThreshold !== undefined && { alphaThreshold: dot.alphaThreshold }),
+      ...(dot.maxColors !== undefined && { maxColors: dot.maxColors }) };
   } else if (row.deliverables?.[0]?.alpha === 'required' && patch.alphaThreshold === undefined && patch.alphaFloor === undefined) {
     patch = { ...patch, alphaThreshold: 128 };
   }

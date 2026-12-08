@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, w
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { asepriteCandidatePaths, canExecute } from './aseprite-config.mjs';
+import { PATCH_TYPES } from './image-brief-queue.mjs';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -95,7 +96,7 @@ function readGitOriginal(name) {
 }
 
 function recordProcessing(record, storage) {
-  const { id, version, originalSha256, patch, featherPx, cropPx, pixelScale, alphaFloor, alphaThreshold } = record.recipe;
+  const { id, version, originalSha256, patch, featherPx, cropPx, pixelScale, alphaFloor, alphaThreshold, maxColors } = record.recipe;
   const key = `candidate${version.toUpperCase()}`;
   const scratch = mkdtempSync(join(dirname(queuePath), '.processing-record-'));
   try {
@@ -125,6 +126,7 @@ function recordProcessing(record, storage) {
       ...(pixelScale && { pixelScale }),
       ...(alphaFloor !== undefined && { alphaFloor }),
       ...(alphaThreshold !== undefined && { alphaThreshold }),
+      ...(maxColors !== undefined && { maxColors }),
       ...(record.chromaKey && { chromaKey: record.chromaKey }),
     };
     for (const [name, value] of Object.entries(fields)) {
@@ -189,7 +191,7 @@ async function run() {
   const row = queue.assets.find(asset => asset.id === id);
   const approved = row?.progress?.approvedRun;
   const patch = approved?.patch;
-  if (!['background', 'enemy'].includes(row?.type) || approved?.version !== version || approved.count !== 1 || !patch ||
+  if (!PATCH_TYPES.includes(row?.type) || approved?.version !== version || approved.count !== 1 || !patch ||
       ![patch.x, patch.y, patch.width, patch.height].every(Number.isSafeInteger)) {
     throw new Error('No matching single-candidate background recipe in the work table.');
   }
@@ -254,6 +256,9 @@ async function run() {
     throw new Error('patch.pixelScale must be a positive integer dividing the patch size and position.');
   }
   const needsAlpha = patch.alphaThreshold !== undefined || patch.alphaFloor !== undefined;
+  if (patch.maxColors !== undefined && !(Number.isSafeInteger(patch.maxColors) && patch.maxColors >= 1 && patch.maxColors <= 256)) {
+    throw new Error('patch.maxColors must be an integer from 1 to 256.');
+  }
   // A sheet cell can take its size and ground line from the neighbouring cells of the row.
   if (patch.fitSubject !== undefined && patch.fitSubject !== 'neighbors') throw new Error('patch.fitSubject must be "neighbors".');
   let crop = null;
@@ -278,6 +283,7 @@ async function run() {
     ...(patch.alphaFloor !== undefined && { alphaFloor: patch.alphaFloor }),
     ...(needsAlpha && { keyerSha256: hash(keyer) }),
     ...(pixelScale > 1 && { pixelScale }),
+    ...(patch.maxColors !== undefined && { maxColors: patch.maxColors }),
     ...(patch.fitSubject && { fitSubject: patch.fitSubject, fitterSha256: hash(fitter) }),
   };
   const parent = resolve(reviewRoot, id);
@@ -333,7 +339,8 @@ async function run() {
     const params = { baseline, candidate: patchPng, output: review, ...recipe.patch, feather: recipe.featherPx,
       ...(recipe.alphaThreshold !== undefined && { alphaThreshold: recipe.alphaThreshold }),
       ...(recipe.alphaFloor !== undefined && { alphaFloor: recipe.alphaFloor }),
-      ...(pixelScale > 1 && { pixelScale }) };
+      ...(pixelScale > 1 && { pixelScale }),
+      ...(recipe.maxColors !== undefined && { maxColors: recipe.maxColors }) };
     const args = Object.entries(params).flatMap(([key, value]) => ['--script-param', `${key}=${value}`]);
     const result = execFileSync(aseprite, ['-b', ...args, '--script', lua], { encoding: 'utf8' });
     const verified = result.match(/^Verified review: inside=(\d+) outside=0$/m);

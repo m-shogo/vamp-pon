@@ -49,6 +49,76 @@ local original = Image(baseline.spec)
 original:drawSprite(baseline, 1)
 local edits = Image(candidate.spec)
 edits:drawSprite(candidate, 1)
+
+-- Optional colour limit for small sprites drawn with a few colours: the candidate's visible
+-- colours are reduced to at most maxColors, then each pixel takes the nearest.
+local maxColors = app.params.maxColors and tonumber(app.params.maxColors)
+assert(app.params.maxColors == nil or (maxColors and maxColors % 1 == 0 and maxColors >= 1 and maxColors <= 256),
+  "maxColors must be an integer from 1 to 256")
+local paletteSize = 0
+if maxColors then
+  local visibleFrom = alphaThreshold or alphaFloor or 1
+  local samples, seen = {}, {}
+  for pixel in edits:pixels() do
+    local value = pixel()
+    if color.rgbaA(value) >= visibleFrom then
+      local key = (color.rgbaR(value) // 8) * 1024 + (color.rgbaG(value) // 8) * 32 + color.rgbaB(value) // 8
+      if not seen[key] then
+        seen[key] = { color.rgbaR(value), color.rgbaG(value), color.rgbaB(value), n = 0 }
+        samples[#samples + 1] = seen[key]
+      end
+      seen[key].n = seen[key].n + 1
+    end
+  end
+  assert(#samples > 0, "the candidate has no visible pixels to reduce")
+  -- Palette: start from the most common colour, add the colour farthest from every chosen one
+  -- (so a small accent such as a glow line is kept), then refine with a few k-means passes
+  -- weighted by how often each colour appears.
+  local function distance(a, b) return (a[1] - b[1]) ^ 2 + (a[2] - b[2]) ^ 2 + (a[3] - b[3]) ^ 2 end
+  local best = samples[1]
+  for _, sample in ipairs(samples) do if sample.n > best.n then best = sample end end
+  local palette = { { best[1], best[2], best[3] } }
+  while #palette < maxColors and #palette < #samples do
+    local far, farDistance = nil, -1
+    for _, sample in ipairs(samples) do
+      local near = math.huge
+      for _, entry in ipairs(palette) do near = math.min(near, distance(sample, entry)) end
+      if near > farDistance then far, farDistance = sample, near end
+    end
+    palette[#palette + 1] = { far[1], far[2], far[3] }
+  end
+  for _ = 1, 8 do
+    local sums = {}
+    for index = 1, #palette do sums[index] = { 0, 0, 0, 0 } end
+    for _, sample in ipairs(samples) do
+      local pick, pickDistance = 1, math.huge
+      for index, entry in ipairs(palette) do
+        local d = distance(sample, entry)
+        if d < pickDistance then pick, pickDistance = index, d end
+      end
+      local sum = sums[pick]
+      for c = 1, 3 do sum[c] = sum[c] + sample[c] * sample.n end
+      sum[4] = sum[4] + sample.n
+    end
+    for index, sum in ipairs(sums) do
+      if sum[4] > 0 then
+        palette[index] = { math.floor(sum[1] / sum[4] + 0.5), math.floor(sum[2] / sum[4] + 0.5), math.floor(sum[3] / sum[4] + 0.5) }
+      end
+    end
+  end
+  paletteSize = #palette
+  for pixel in edits:pixels() do
+    local value = pixel()
+    local r, g, b = color.rgbaR(value), color.rgbaG(value), color.rgbaB(value)
+    local best, bestDistance = palette[1], math.huge
+    for _, entry in ipairs(palette) do
+      local distance = (r - entry[1]) ^ 2 + (g - entry[2]) ^ 2 + (b - entry[3]) ^ 2
+      if distance < bestDistance then best, bestDistance = entry, distance end
+    end
+    pixel(color.rgba(best[1], best[2], best[3], color.rgbaA(value)))
+  end
+end
+
 local result = Sprite(baseline.width, baseline.height, ColorMode.RGB)
 local image = result.layers[1]:cel(1).image
 image:drawImage(original)
@@ -95,4 +165,5 @@ for pixel in savedImage:pixels() do
   end
 end
 assert(inside > 0, "the exported review has no changes")
+if maxColors then print("Reduced colours: " .. paletteSize) end
 print("Verified review: inside=" .. inside .. " outside=0")

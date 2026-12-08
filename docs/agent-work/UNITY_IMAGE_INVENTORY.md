@@ -64,12 +64,12 @@
 - 背景は 2×2 の粒（195×422 のドットを2倍）。
 - UI は Bilinear・九分割（Sliced）。ドットの粒より、九分割の枠（border）と伸ばしたときの崩れを確認する。
 
-## 2. 本番以外に Unity のコードが読む画像
+## 2. U48 以外に Unity のコードが読む画像
 
 | 場所 | 読むコード | 枚数 | 扱い |
 | --- | --- | --- | --- |
-| `Resources/U45Candidates/UI/` | `AppQualityAssetProvider.cs` | 12 | 実行時に読む可能性あり。本番かどうかは未確認（要確認） |
-| `Resources/U46Candidates/UI/{Collection,Result,Common}` | `U46UiAssetCatalog.cs` | 22 | 同上 |
+| `Resources/U45Candidates/UI/` | `AppQualityAssetProvider.cs` | 12 | 本番で使う（2026-12-08 にコードで確認）。最初の画面・ステージ選択・初回案内・設定の紙ボタンと灯りの飾り、`U1Stage1SceneBootstrap` の地図パネル・墨の区切り・ステージカード枠・戦闘上部の枠・持ち物枠・仮想スティックの輪。移行対象 |
+| `Resources/U46Candidates/UI/{Collection,Result,Common}` | `U46UiAssetCatalog.cs` | 22 | 本番で使う（同日確認）。結果画面・灯録（コレクション）画面・`U46RuntimeShell`。移行対象 |
 | `Resources/RuntimeVisuals/Stage1/` | `RuntimeVisualAssetProvider.cs` | 4 ほか | 本番の提供元は U48 を使う設定（`unity-runtime-visual-readiness`）。旧経路として残っている |
 | `Resources/U8Candidates`、`U10Candidates` | 証拠撮影・Prefab 試作のエディタ用スクリプトだけ | — | ゲーム本体の移行対象ではない |
 | `Resources/U48Preview` | U48 の比較撮影用 | — | 比較用。本番ではない |
@@ -105,6 +105,6 @@
 
 ## 5. 移行前に片付けること
 
-- 経験値の拾得物 v02 は、本番と作り（粒・色数・縁）が違う（上の表と `dot-asset-pilot-jobs.json` の `dotStandard`）。差し替え前に 90×90 の粒と 3 色前後へ整える加工を足す（未実装）。
+- 経験値の拾得物 v02 は、粒・二値の縁・色数をそろえる加工（`pixelScale: 2`、`alphaThreshold: 128`、`maxColors: 3`）で本番と同じ作りにできる（2026-12-08 に試験で確認）。ただし v02 の細い青緑の光の線は 2×2 の粒より細く、加工で消える。差し替えるなら、太く濃い光の線で描き直した版が要る。
 - Stage1 背景 v12 の比較画像は 2×2 の粒を保たない旧加工で作った。新しい加工（`pixelScale: 2`）で原本から作り直せば粒の一致は 100% になる（2026-12-08 に試験で確認）。
-- 2 の表の U45・U46 の画像が本番で使われているかを確かめる。
+- 2 の表の U45・U46 の画像は本番で使う。U48 と別の置き場なので、生成ループの作業表へ載せるかを決める（未着手）。
