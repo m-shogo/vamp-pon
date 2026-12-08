@@ -396,6 +396,29 @@ describe('image brief queue', () => {
     expect(JSON.parse(applyBrief(bgText, whole, bgRow, { date: 'd' })).assets[0].progress.approvedRun.patch).toMatchObject({ width: 390, height: 844, pixelScale: 2 });
   });
 
+  it('opens the approved run of an item row from before the queue with its first ranged brief', () => {
+    const item = { id: 'pickup-exp', dotStandard: { pixelScale: 2, alphaThreshold: 128, maxColors: 3, fitSubject: 'neighbors' }, type: 'item',
+      deliverables: [{ sizePx: [180, 180], alpha: 'required' }], generate: 'x', queueStatus: 'external-qa',
+      progress: { state: 'external-qa', candidate: { version: 'v01' }, additionalCandidates: [{ version: 'v02' }] } };
+    const text = JSON.stringify({ assets: [item] }, null, 2);
+    const table = JSON.parse(text);
+    expect(nextBrief(parseBriefs('## pickup-exp v03\n紙片\n'), table)).toBeNull();
+    const found = nextBrief(parseBriefs('## pickup-exp v03\n- 範囲: 全体\n紙片\n'), table);
+    expect(found.brief.version).toBe('v03');
+    const next = JSON.parse(applyBrief(text, found.brief, table.assets[0], { date: 'd' })).assets[0];
+    expect(next).toMatchObject({ queueStatus: 'revise', activation: 'human-approved-single-candidate', generate: '紙片' });
+    expect(next.progress.state).toBe('revise');
+    expect(next.progress.additionalCandidates).toEqual([{ version: 'v02' }]);
+    expect(next.progress.approvedRun).toMatchObject({ version: 'v03', count: 1, driveFileName: 'yorunoshirube-pickup-exp-v03.png' });
+    expect(next.progress.approvedRun.patch).toMatchObject({ x: 0, y: 0, width: 180, height: 180, pixelScale: 2, alphaThreshold: 128, maxColors: 3, fitSubject: 'neighbors' });
+    // The next version replaces the run without touching the activation.
+    const after = JSON.stringify({ assets: [{ ...next, progress: { ...next.progress, candidateV03: { version: 'v03', processing: { pngSha256: 'p' } } } }] }, null, 2);
+    const [v04] = parseBriefs('## pickup-exp v04\n紙片2\n');
+    const again = JSON.parse(applyBrief(after, v04, JSON.parse(after).assets[0], { date: 'd' })).assets[0];
+    expect(again.progress.approvedRun.version).toBe('v04');
+    expect(again.activation).toBe('human-approved-single-candidate');
+  });
+
   it('classifies automation PRs for merging', () => {
     const ok = { files: [{ path: QUEUE }, { path: `${ORIGINALS_DIR}/a.png` }], mergeable: 'MERGEABLE', statusCheckRollup: [{ __typename: 'CheckRun', status: 'COMPLETED', conclusion: 'SUCCESS' }, { __typename: 'StatusContext', state: 'SUCCESS' }] };
     expect(mergeDecision(`${BRANCH_PREFIX}a-v1`, ok)).toBe('mergeable');
