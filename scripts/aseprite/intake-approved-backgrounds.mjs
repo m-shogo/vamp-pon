@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BRIEFS, MASTER_TYPE, PATCH_TYPES, QUEUE_BRANCH_PREFIX, recordStoredOriginal, REFERENCE_MAX_BYTES, applyBrief, nextBrief, parseBriefs } from './image-brief-queue.mjs';
+import { BRIEFS, MASTER_TYPE, SHEET_LABELS, briefConsistencyError, PATCH_TYPES, QUEUE_BRANCH_PREFIX, recordStoredOriginal, REFERENCE_MAX_BYTES, applyBrief, nextBrief, parseBriefs } from './image-brief-queue.mjs';
 
 export const QUEUE = 'docs/agent-work/dot-asset-pilot-jobs.json';
 export const BRANCH_PREFIX = 'automation/background-intake/';
@@ -311,6 +311,10 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, au
         const branch = `${QUEUE_BRANCH_PREFIX}${id}-${version}`;
         // A branch already pushed for this version means it was offered once: never redo it.
         if (git('branch', '-r', '--list', `origin/${branch}`).trim()) return { status: 'branch-exists', id, version, branch };
+        let labels = null;
+        try { labels = JSON.parse(git('show', `${head}:${SHEET_LABELS}`)); } catch {}
+        const inconsistent = briefConsistencyError(found.brief, labels);
+        if (inconsistent) return { status: 'error', detail: inconsistent };
         let referenceSha256;
         let derived = null;
         if (found.brief.reference) {

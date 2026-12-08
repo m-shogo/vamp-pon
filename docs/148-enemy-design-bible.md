@@ -134,6 +134,8 @@ Vamp Pon の敵を、ただの色違いではなく、記憶・小物・キャ�
 
 # 4. 敵50体候補
 
+> **古い案（2026-12-08 に印を付けた）**：この50体の表は、今の敵48体（`src/game/data/enemyProductionDatabase.ts`）と名前も並びも違う。敵の生成指示はデータベースに合わせる。0〜3章の原則は今も使う。全体は [docs/agent-work/GAME_DESIGN_INVENTORY.md](agent-work/GAME_DESIGN_INVENTORY.md)。
+
 ## 基本オンブ 01〜10
 
 | No | 名前 | 記憶テーマ | 造形 | 動き | 対応 |

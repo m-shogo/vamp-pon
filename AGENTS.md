@@ -47,6 +47,14 @@ docs/unity-u44-to-u51-app-quality-roadmap-2026-07-06.md
 docs/visual-production-system.md
 ```
 
+Before image generation briefs or any character, enemy, stage, item, or UI design work, also read:
+
+```txt
+docs/agent-work/GAME_DESIGN_INVENTORY.md
+```
+
+It holds the locked art style (the Core5 design sheet 01 originals, Human 2026-12-08), the world and enemy rules that must not drift, the full list of designs the game needs, and the production order. The early candidate notes in `docs/01-concept.md`, `docs/10-design-inventory.md` (world candidates), `docs/172-design-backlog-priority.md`, `docs/173-design-ready-state.md`, and section 4 of `docs/148-enemy-design-bible.md` are not current.
+
 Historical U0-U45.1 documents are evidence/history, not standalone current instructions. A historical readiness JSON must never override the current readiness JSON.
 
 Required static preflight before a large phase:
