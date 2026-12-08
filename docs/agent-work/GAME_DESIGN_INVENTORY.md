@@ -22,6 +22,8 @@
 
 これで、`design-production-completeness-gates-v1.md` の `artDirection=PROPOSED_NOT_LOCKED`（2026-07-27）は、キャラクターの絵柄については決まった。ほかの項目（UI の作り、アクセシビリティ、権利など）のゲートは、その文書のまま残る。
 
+画面全体（UI、背景、演出）の画風の正本は、Human が 2026-07-28 に選んだ「静かな夜と小さな温かさ」（`docs/design-art-direction-quiet-night-warmth-v1.md`、HD-ART-DIRECTION-001 = A）。深い夜の中にランタンと小さな光、恐怖を目的にしない。キャラクターの絵柄はこれと同じ方向で、背景・UI・キャラが同じランタンの光を感じさせる。
+
 ### 絵柄の言葉（すべての生成指示に入れる）
 
 - 紙の絵本のような彩色イラスト。細い線、落ち着いた淡彩、夜の静かな空気。
@@ -48,6 +50,8 @@
 | 用語は固定（黒耀化、灯技、継灯、暁灯、灯具、持ち物、忘れ物、記憶片など）。「黒曜化」とは書かない。 | `docs/181-current-production-canon.md` |
 | 画面は美しさより見分けやすさを先にする。プレイヤー、敵の種類、危険な場所、弾と攻撃範囲の順。背景は静かに、描き込みすぎない。 | `docs/10-design-inventory.md`、`docs/88-adopted-visual-direction.md` 5章 |
 
+古い版の印（2026-12-08）：`character-book-v2.md`・`v3.md`（今は v4）、`STORY-BOOK.md`（今は `story-book-v1.md`）、下の `01`・`10`・`172`・`173`・`148` の4章。
+
 注意：`docs/01-concept.md` と `docs/10-design-inventory.md` の世界観の候補（ちびキャラ防衛、おもちゃ箱、お菓子など）は初期のメモで、今の世界観ではない。視認性の優先順位だけを使う。
 
 ## 3. 全体一覧
@@ -65,7 +69,7 @@
 | 星獣 | 21 | Master | `data/character-assets/manifests/visual-image-production-list.v1.json` | 未着手 |
 | 名のある持ち物 | 21 | Master | `src/game/data/namedObjectRegistry.ts` | 未着手（Core5 は設定シート1に小さく描いた） |
 
-設定画の一覧（486件）の正本は `visual-image-production-list.v1.json`。キービジュアルは、人物と朔夜座の Master が決まるまで作らない（同ファイルの `omittedUntilAuthorityExists`）。
+設定画の一覧（486件）の正本は `visual-image-production-list.v1.json`。人物・朔夜座・星獣などの Master の作り方と、既にある素材・再利用できるもの・未決定の項目の詳しい一覧は `docs/visual/visual-production-control-center-v1.md`。キービジュアルは、人物と朔夜座の Master が決まるまで作らない（同ファイルの `omittedUntilAuthorityExists`）。
 
 ### 3.2 敵
 
@@ -119,7 +123,7 @@
 
 ### キャラクター（1人ずつ、この順）
 
-1. 外見の契約を読む（顔の形、目、眉、まつげ、鼻、口、頬の印、髪、体つき、装身具、服の作り、表情、避けること）。契約に無い特徴を発明しない。
+1. 外見の契約と、デザインの作り方の正本（`docs/visual/visual-design-production-master-v1.md`：人物→姿勢→顔→髪→シルエット→服の順、ドットやアイコンへの縮め方。Core5 は `docs/visual/core5-identity-geometry-master-v1.md` も）を読む。契約は（顔の形、目、眉、まつげ、鼻、口、頬の印、髪、体つき、装身具、服の作り、表情、避けること）。契約に無い特徴を発明しない。
 2. **設定シート1**（4面図）を作る。これがその人の絵の正本になる。左右は本人基準と画面の向きの両方で書く。
 3. 設定シート2〜4（顔と表情、服と持ち物、シルエットと動き）は、必ず設定シート1の原本を参照に付けて作る。
 4. ゲーム用の絵（操作キャラのシート、アイコン、立ち絵、カットイン、灯紋）は、設定シート1〜4を参照に付ける。ドットの作りは U48 のユイに合わせる。
@@ -160,4 +164,5 @@ Unity への差し替えは、生成がすべて終わってからまとめて�
 | --- | --- | --- |
 | 操作キャラのユイ（U48） | 本番のシートは、今の絵柄の正本（設定シート1 v02）より前に作ったもの。紺のフードや顔の作りが合っているかは未確認。 | Core5 のゲーム用シートを作るときに比べる |
 | 武器・状態異常・属性・変化・実績の絵 | 専用の生成契約があるかを確かめていない。 | 5章の7に進む前に調べる |
+| Heavy Design（画面全体のデザイン）の状態 | `docs/design-documentation-readiness-control-center-v1.md` と `workflow-state.json` は「画像生成を始めていない」状態のまま（検査 `check-heavy-design-documentation.ts` もこれを確かめる）。キャラクターと敵の設定画は 2026-12-08 の決定で生成しているが、UI と画面全体の絵はこの流れの関門（Human の選択）を通す。状態は Human が決めるので、Claude は書き換えない。 | 5章の8（UI など）に進む前に Human に聞く |
 | `design-production-completeness-gates-v1.md` の HOLD | 2026-07-27 の「画像生成を始めない」という状態は、2026-12-08 の Human 決定（Claude が指示を書き、全部採用）で、この一覧の生成指示については解かれている。ほかのゲート（G1〜G8）は残る。 | Unity へ入れる前に G1〜G8 を確かめる |

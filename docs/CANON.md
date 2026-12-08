@@ -3,6 +3,8 @@
 Date: 2026-08-11  
 Status: **CURRENT HUMAN / AI DESIGN ENTRYPOINT / STORY-WORLD MASTER ROUTED**
 
+> **絵を作るとき（2026-12-08 追記）**：画像の生成指示、キャラクター・敵・背景・アイテム・UI のデザインは [GAME_DESIGN_INVENTORY.md](agent-work/GAME_DESIGN_INVENTORY.md) から始める（絵柄の正本、変えない約束、全体一覧、作る順番）。
+
 > **物語・年代・Dream・星空・月相・朔夜座・群青残響録は `00-current-story-world-master.md` が最上位Authority。**
 > Design Current、Definition Foundation、Runtime Implemented、Device Verified、Release Readyを混同しない。
 

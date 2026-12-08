@@ -3,6 +3,8 @@
 Date: 2026-07-28  
 Status: **CURRENT STORY UNDERSTANDING BOOK / HUMAN + AI FIRST-CLASS MEMORY**
 
+> **古い版（2026-12-08 に印を付けた）**：より新しい `story-book-v1.md`（題名は Story Book v2、2026-08-11、世界観の最上位文書に合わせ済み）を使う。この文書が指す `character-book-v2.md` も古い版で、今は `character-book-v4.md`。
+
 この本は、ヨルノシルベの物語を「仕様の断片」ではなく、一つの作品として思い出すための本。
 
 Character Bookと同じ立場で使う。

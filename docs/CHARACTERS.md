@@ -3,6 +3,8 @@
 Date: 2026-07-28  
 Status: **CURRENT CHARACTER ENTRYPOINT**
 
+> **絵を作るとき（2026-12-08 追記）**：画像の生成指示、キャラクター・敵・背景・アイテム・UI のデザインは [GAME_DESIGN_INVENTORY.md](agent-work/GAME_DESIGN_INVENTORY.md) から始める（絵柄の正本、変えない約束、全体一覧、作る順番）。
+
 > キャラクターに関する質問・設計・画像brief・会話・Bond・関係性を扱う時は、まずこの1ファイルを見る。  
 > repo全体から毎回キャラ設定を探し直さない。移行済みlegacyは通常読まない。
 

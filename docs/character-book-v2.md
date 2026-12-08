@@ -3,6 +3,8 @@
 Date: 2026-07-28  
 Status: **CURRENT WORKING MASTER FOR CHARACTER UNDERSTANDING**
 
+> **古い版（2026-12-08 に印を付けた）**：`character-book-v4.md` が新しい版（v4 の中に v3 を置き換えたとある）。この v2 は経緯として残す。
+
 この本はキャラを縛る規約ではない。  
 君とAIが、今まで積み上げた人物像をすぐ思い出し、次の会話やイベントを同じ土台から作るための人物本。
 

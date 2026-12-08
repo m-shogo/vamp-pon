@@ -3,6 +3,8 @@
 Date: 2026-07-29  
 Status: **CURRENT ENEMY ENTRYPOINT / CURRENT 48 IDENTITY + LEGACY MIGRATION MAP**
 
+> **絵を作るとき（2026-12-08 追記）**：画像の生成指示、キャラクター・敵・背景・アイテム・UI のデザインは [GAME_DESIGN_INVENTORY.md](agent-work/GAME_DESIGN_INVENTORY.md) から始める（絵柄の正本、変えない約束、全体一覧、作る順番）。
+
 > 目的: エネミー / カゲモノについて、現在の48体・オンブ / オンブロ造形・過去のEnemy Bible・Stage別48体詳細案を一本の入口から理解できるようにする。
 >  
 > 今後、通常の敵設計でrepo全体から古い資料を探し直さない。
