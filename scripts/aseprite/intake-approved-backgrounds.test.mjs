@@ -338,6 +338,13 @@ describe('master sheets', () => {
     expect(after.assets[1].progress.candidateV01.processing).toEqual({ status: 'stored-original', sizePx: [1536, 1024], pngSha256: 's' });
     expect(selectTargets(after).at(-1).recorded).toBe(true);
     expect(nextBrief([{ ...brief, version: 'v02' }], after).brief.version).toBe('v02');
+    // The next version keeps the earlier original and replaces only the approved run, without a patch.
+    const v02 = { ...brief, version: 'v02', brief: '描き直し。', reference: `${ORIGINALS_DIR}/x.png` };
+    const next = JSON.parse(applyBrief(stored, v02, after.assets[1], { referenceSha256: 'q', date: '2026-12-08' })).assets[1];
+    expect(next.generate).toBe('描き直し。');
+    expect(next.progress.candidateV01).toEqual(after.assets[1].progress.candidateV01);
+    expect(next.progress.approvedRun).toMatchObject({ version: 'v02', count: 1, driveFileName: 'yorunoshirube-char-asa-sheet-01-v02.png', referenceImage: { path: `${ORIGINALS_DIR}/x.png`, sha256: 'q' } });
+    expect(next.progress.approvedRun.patch).toBeUndefined();
   });
   it('skips briefs inside an HTML comment, headings included', () => {
     const briefs = parseBriefs('## a-sheet-01 v01\nA\n<!-- 一時停止\n## a-sheet-02 v01\nB\n一時停止ここまで -->\n## a-sheet-01 v02\nC\n');
