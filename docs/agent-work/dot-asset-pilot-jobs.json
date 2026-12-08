@@ -266,6 +266,30 @@
             "patchSha256": "c4188c7b8396664681d6e69228d472cbb018634d556f54a80aa813c25dfbd489"
           }
         },
+        "candidateV02": {
+          "version": "v02",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-enemy-onbu-v02.png",
+            "path": "docs/agent-work/originals/yorunoshirube-enemy-onbu-v02.png",
+            "sizeBytes": 237387,
+            "sha256": "d02ce61aa6a8b7cad4cd413313d0f1d241c341aec88fd265c737382760b4954a"
+          },
+          "processing": {
+            "status": "review-exported",
+            "patchPx": [
+              180,
+              180
+            ],
+            "featherPx": 0,
+            "outsideChangedPixels": 0,
+            "insideChangedPixels": 4153,
+            "pngSha256": "f22318ad2aba6ea28ef0c9612177f84247bfc0ddbbf450ee8e02de63e9b7842e",
+            "patchSha256": "7a2f84541c554f09e3b85c99dbd4231ea87e21da298323fcad434e44df36101c",
+            "alphaFloor": 16
+          }
+        },
         "approvedRun": {
           "version": "v02",
           "count": 1,
