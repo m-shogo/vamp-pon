@@ -284,7 +284,8 @@
             "basis": "540,180から幅180×高さ180の範囲に合成する。",
             "featherPx": 0,
             "cropToAspect": true,
-            "alphaThreshold": 128
+            "alphaFloor": 16,
+            "fitSubject": "neighbors"
           },
           "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
         }
