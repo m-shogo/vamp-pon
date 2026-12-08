@@ -63,7 +63,7 @@
 | 種類 | 数 | 1人分に要る絵 | 正本 | 今の状態 |
 | --- | --- | --- | --- | --- |
 | Core5（ユイ、アサ、ナギ、ミチル、トモリ） | 5 | 設定シート4枚、全体図、ゲームのアイコン・立ち絵、操作キャラのシート、カットイン3、灯紋4 | 外見：`src/game/data/characterAppearanceGenerationContracts.ts`。人物：`docs/180-unified-character-canon.md`、`src/game/data/characterCanon.ts`。持ち物：`src/game/data/namedObjectRegistry.ts` | 設定シート1 済（絵柄の正本）。シート2〜4は生成指示あり。ユイの操作キャラのシートだけ本番（U48、絵柄は今の正本より前のもの） |
-| Current21 の残り16人（セン、リツ、コヨリ、ゲン、ハナ、ユウビ、マドカ、シロ、トバリ、ネム、クロオリ、カナメ、カスミ、トキ、ツムギ、レン） | 16 | Core5 と同じ | 同上 | 未着手 |
+| Current21 の残り16人（セン、リツ、コヨリ、ゲン、ハナ、ユウビ、マドカ、シロ、トバリ、ネム、クロオリ、カナメ、カスミ、トキ、ツムギ、レン） | 16 | Core5 と同じ | 同上 | 設定シート1の生成指示あり（2026-12-08） |
 | Future15 | 15 | 設定シートなど | 同上（`rosterScope: FUTURE15`） | ヨルノシルベ1 には混ぜない。後回し |
 | 朔夜座 | 8 | 人物の設定（Master） | `docs/sakuyaza-current-identity-v1.md` | 未着手 |
 | 星獣 | 21 | Master | `data/character-assets/manifests/visual-image-production-list.v1.json` | 未着手 |
