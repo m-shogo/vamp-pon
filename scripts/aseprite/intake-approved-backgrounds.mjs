@@ -103,6 +103,9 @@ function sh(cmd, args, opts = {}) {
 
 // Reference copies made smaller than the extension's 1 MB limit, added by the approval PR.
 export const DERIVED_REFS_DIR = 'docs/agent-work/refs/derived';
+// A character design sheet also gets its labelled presentation board (compose-character-sheet.mjs).
+export const SHEETS_DIR = 'docs/agent-work/character-sheets';
+export const CHARACTER_SHEET_ID = /^char-[a-z]+-design-sheet-0[1-4]-[a-z-]+$/;
 const CHECK_OK = new Set(['SUCCESS', 'SKIPPED', 'NEUTRAL']);
 const CHECK_FAILED = new Set(['FAILURE', 'CANCELLED', 'TIMED_OUT', 'ACTION_REQUIRED', 'ERROR', 'STARTUP_FAILURE']);
 // One status for an open automation PR from `gh pr view --json files,statusCheckRollup,mergeable`.
@@ -110,8 +113,10 @@ export function mergeDecision(headRefName, view) {
   const files = (view.files ?? []).map(file => file.path);
   const allowed = headRefName.startsWith(QUEUE_BRANCH_PREFIX)
     ? files.includes(QUEUE) && files.length <= 2 && files.every(path => path === QUEUE || new RegExp(`^${DERIVED_REFS_DIR}/[a-zA-Z0-9_.-]+\\.png$`).test(path))
-    : headRefName.startsWith(BRANCH_PREFIX) && files.includes(QUEUE) && files.length <= 2 &&
-      files.every(path => path === QUEUE || new RegExp(`^${ORIGINALS_DIR}/[a-zA-Z0-9_-]+\\.png$`).test(path));
+    : headRefName.startsWith(BRANCH_PREFIX) && files.includes(QUEUE) && files.length <= 3 &&
+      files.filter(path => path.startsWith(`${SHEETS_DIR}/`)).length <= 1 && files.filter(path => path.startsWith(`${ORIGINALS_DIR}/`)).length <= 1 &&
+      files.every(path => path === QUEUE || new RegExp(`^${ORIGINALS_DIR}/[a-zA-Z0-9_-]+\\.png$`).test(path) ||
+        new RegExp(`^${SHEETS_DIR}/[a-z0-9-]+\\.jpg$`).test(path));
   if (!allowed) return 'not-auto-mergeable';
   const checks = view.statusCheckRollup ?? [];
   const result = check => check.__typename === 'StatusContext' ? check.state : check.status === 'COMPLETED' ? check.conclusion : 'PENDING';
@@ -197,6 +202,7 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, au
       }
       const fromRepo = inGit || !!downloaded;
       let run;
+      let board = null;
       if (target.master) {
         try {
           const png = readFileSync(join(worktree, originalPath));
@@ -206,6 +212,16 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, au
           writeFileSync(join(worktree, QUEUE), recordStoredOriginal(table, target.id, target.version,
             { path: originalPath, sha256, sizeBytes: png.length, width: png.readUInt32BE(16), height: png.readUInt32BE(20) }));
           run = { stdout: JSON.stringify({ status: 'review-exported', workTable: 'updated', output: originalPath, reviewSha256: sha256, recipe: { originalSha256: sha256 } }), code: 0 };
+          // The labelled board is a convenience: if it cannot be drawn, the original is still stored.
+          if (CHARACTER_SHEET_ID.test(target.id) && env.INTAKE_CHARACTER_BOARD !== 'skip') {
+            try {
+              execFileSync(node, [join(worktree, 'scripts/aseprite/compose-character-sheet.mjs'), target.id, target.version],
+                { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env, cwd: worktree, timeout: 3 * 60 * 1000 });
+              board = `${SHEETS_DIR}/${target.id}-${target.version}.jpg`;
+            } catch (error) {
+              item.boardError = String(error.stderr ?? error.message).trim().slice(0, 200);
+            }
+          }
         } catch (error) {
           run = { stdout: '', stderr: String(error.message), code: 1 };
         }
@@ -234,7 +250,7 @@ export async function intake({ worktree, remote, reviewRoot, publish = false, au
         if (changed.length) { discard(); item.detail = `${item.detail ?? ''} (unexpected changes discarded)`.trim(); item.status = 'error'; }
         continue;
       }
-      const expected = downloaded ? [QUEUE, originalPath].sort() : [QUEUE];
+      const expected = [QUEUE, ...(downloaded ? [originalPath] : []), ...(board ? [board] : [])].sort();
       if (changed.length !== expected.length || [...changed].sort().some((path, i) => path !== expected[i])) {
         discard();
         item.status = 'error';
