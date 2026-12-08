@@ -1125,6 +1125,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-michiru-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-michiru-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2951961,
+            "sha256": "a54734dfeb77ac4d3b829bbec5ba1a8651e59ff5d218121cd228820e77db26a4"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "a54734dfeb77ac4d3b829bbec5ba1a8651e59ff5d218121cd228820e77db26a4"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
