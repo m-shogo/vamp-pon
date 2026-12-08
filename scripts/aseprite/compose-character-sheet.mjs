@@ -8,10 +8,11 @@
 //
 // The original is read from docs/agent-work/originals/; the board is written to
 // docs/agent-work/character-sheets/<row id>-<version>.jpg unless an output path is given.
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const LABELS = 'docs/agent-work/character-sheet-labels.json';
@@ -139,6 +140,20 @@ function drawGuides() {
   return { figures: 4, drift: figures.map(f => +((front.top - f.top) / height * 100).toFixed(1)) };
 }
 
+// The intake worktree has no node_modules: borrow playwright from another worktree of the
+// same repository that has its dependencies installed.
+async function loadChromium() {
+  try {
+    return (await import('playwright')).chromium;
+  } catch (error) {
+    const worktrees = execFileSync('git', ['-C', root, 'worktree', 'list', '--porcelain'], { encoding: 'utf8' })
+      .split('\n').filter(line => line.startsWith('worktree ')).map(line => line.slice('worktree '.length));
+    const found = worktrees.find(path => existsSync(join(path, 'node_modules/playwright/package.json')));
+    if (!found) throw error;
+    return createRequire(join(found, 'package.json'))('playwright').chromium;
+  }
+}
+
 export async function composeCharacterSheet(id, version, output) {
   const labels = JSON.parse(readFileSync(join(root, LABELS), 'utf8'));
   const original = join(root, 'docs/agent-work/originals', `yorunoshirube-${id}-${version}.png`);
@@ -146,6 +161,7 @@ export async function composeCharacterSheet(id, version, output) {
   const imageDataUrl = `data:image/png;base64,${readFileSync(original).toString('base64')}`;
   const target = output ?? join(root, SHEETS_DIR, `${id}-${version}.jpg`);
   mkdirSync(dirname(target), { recursive: true });
+  const chromium = await loadChromium();
   const browser = await chromium.launch({ channel: process.env.CHARACTER_SHEET_BROWSER ?? 'chrome' });
   try {
     const page = await browser.newPage({ viewport: { width: BOARD.width, height: BOARD.height } });
