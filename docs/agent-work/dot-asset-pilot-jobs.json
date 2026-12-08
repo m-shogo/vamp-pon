@@ -1201,6 +1201,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-tomori-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-tomori-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2962517,
+            "sha256": "50878686018e6aa380063f9790ec7b91ad745a22462951ed0fe7fec58d8179c9"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1536,
+              1024
+            ],
+            "pngSha256": "50878686018e6aa380063f9790ec7b91ad745a22462951ed0fe7fec58d8179c9"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
