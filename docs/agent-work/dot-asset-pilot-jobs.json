@@ -2264,6 +2264,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kaname-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kaname-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2588595,
+            "sha256": "9f711d03370e5674670a62e7df0d59bbdbc5a0afe8114ba4121d25c729951dbc"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "9f711d03370e5674670a62e7df0d59bbdbc5a0afe8114ba4121d25c729951dbc"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
