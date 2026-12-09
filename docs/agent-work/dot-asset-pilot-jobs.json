@@ -1674,6 +1674,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-yui-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-yui-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2525615,
+            "sha256": "e65fdae1dbc9f60e81343a9738c2d6be5489c81764333d927f2928d376adc855"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "e65fdae1dbc9f60e81343a9738c2d6be5489c81764333d927f2928d376adc855"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
