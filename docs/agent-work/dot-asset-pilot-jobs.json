@@ -2302,6 +2302,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kasumi-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kasumi-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2534067,
+            "sha256": "c540fe83c3c84729f32b6798d054f1d0da6324272297e3a72163754203222ca1"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "c540fe83c3c84729f32b6798d054f1d0da6324272297e3a72163754203222ca1"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
