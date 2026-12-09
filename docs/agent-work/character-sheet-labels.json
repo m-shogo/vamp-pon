@@ -730,7 +730,8 @@
     "char-madoka-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並び、リボン（本人の右）は背面でも正しい側。卵形の顔、横に広い目、非対称の前髪、紙の翼のような二段の肩掛け、角の開いた枠のレンズ。レンズの中心のずれは読みにくい。",
     "char-shiro-design-sheet-01-identity-turnaround v01": "細いハート形の顔、寄りぎみの小さな目、はねる毛、小さめの丸い眼鏡、紙を重ねたような羽織、白いしおりの灯りは指示どおり。背面の帯と札は正面と同じ画面上の側で、左右が入れ替わっていない。",
     "char-tobari-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並び、耳飾り（本人の右耳）は4面とも正しい側。広いあご、細い目、なで上げた髪、縦の面で分かれた紺の外衣と門の線の裾、丸い2つの刃の改札鋏。立ち姿の向きの意味は読みにくい。",
-    "char-nemu-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並び、リボン（本人の左）は4面とも正しい側。眠そうな垂れ目と目の下の影、寝ぐせの髪、波の線の長い上掛け、水面の窓の日記。目はやや大きくアニメ寄り。"
+    "char-nemu-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並び、リボン（本人の左）は4面とも正しい側。眠そうな垂れ目と目の下の影、寝ぐせの髪、波の線の長い上掛け、水面の窓の日記。目はやや大きくアニメ寄り。",
+    "char-kuroori-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並び、耳飾り（本人の右耳）と斜めの面は背面まで正しい側。ひし形の顔、角ばった髪、折り紙の面のような衣、折った黒い紙。眉の傷、非対称の口、折り目の光は小さくて見えない。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
@@ -747,7 +748,8 @@
     "madoka": "docs/agent-work/originals/yorunoshirube-char-madoka-design-sheet-01-identity-turnaround-v01.png",
     "shiro": "docs/agent-work/originals/yorunoshirube-char-shiro-design-sheet-01-identity-turnaround-v01.png",
     "tobari": "docs/agent-work/originals/yorunoshirube-char-tobari-design-sheet-01-identity-turnaround-v01.png",
-    "nemu": "docs/agent-work/originals/yorunoshirube-char-nemu-design-sheet-01-identity-turnaround-v01.png"
+    "nemu": "docs/agent-work/originals/yorunoshirube-char-nemu-design-sheet-01-identity-turnaround-v01.png",
+    "kuroori": "docs/agent-work/originals/yorunoshirube-char-kuroori-design-sheet-01-identity-turnaround-v01.png"
   },
   "styleAnchor": "紙の絵本のような",
   "purposeOfCanonical": "canonicalSheet01 はその人の絵柄の正本（Human 2026-12-08）。キャラクターのシート2以降とゲーム用の絵は、これを参照に付けないと承認の PR を作らない（image-brief-queue.mjs の briefConsistencyError）。styleAnchor は、キャラクターと敵の master の指示に必ず入れる画風の言葉。"
