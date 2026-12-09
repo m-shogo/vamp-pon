@@ -734,7 +734,8 @@
     "char-kuroori-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並び、耳飾り（本人の右耳）と斜めの面は背面まで正しい側。ひし形の顔、角ばった髪、折り紙の面のような衣、折った黒い紙。眉の傷、非対称の口、折り目の光は小さくて見えない。",
     "char-kaname-design-sheet-01-identity-turnaround v01": "広い角丸の顔、やさしい目、太い眉、広い肩と厚い胴、臙脂の防護の上着と腕帯、腰を落とした立ち姿は指示どおり。耳飾りが両耳に付き、背面の腰帯の垂れは左右が入れ替わっていない。腕はやや筋肉寄り。",
     "char-kasumi-design-sheet-01-identity-turnaround v01": "細い顔、アーモンド形の目、左こめかみのほくろ、後ろで結んだ長い髪、濃淡を重ねた霧の緑の衣は指示どおり。イヤーカフが本人の右側の側面にも描かれる。消し道具は石のようで灯りに見えにくい。",
-    "char-toki-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並ぶ。細長い顔、くぼんだ対称の目、分けた髪、眼鏡無し、格子の長い外衣、本人の左腰の目盛りの下げ帯、余白のある夜の定規は指示どおり。外衣の色はややくすむ。"
+    "char-toki-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並ぶ。細長い顔、くぼんだ対称の目、分けた髪、眼鏡無し、格子の長い外衣、本人の左腰の目盛りの下げ帯、余白のある夜の定規は指示どおり。外衣の色はややくすむ。",
+    "char-tsumugi-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並び、結びひもと糸の耳飾り（本人の右）は4面とも正しい側。やわらかな三角形の顔、垂れた目、結びかけの髪、仮縫いの縫い目の見える紅の服、糸巻き。目はやや大きい。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
@@ -755,7 +756,8 @@
     "kuroori": "docs/agent-work/originals/yorunoshirube-char-kuroori-design-sheet-01-identity-turnaround-v01.png",
     "kaname": "docs/agent-work/originals/yorunoshirube-char-kaname-design-sheet-01-identity-turnaround-v01.png",
     "kasumi": "docs/agent-work/originals/yorunoshirube-char-kasumi-design-sheet-01-identity-turnaround-v01.png",
-    "toki": "docs/agent-work/originals/yorunoshirube-char-toki-design-sheet-01-identity-turnaround-v01.png"
+    "toki": "docs/agent-work/originals/yorunoshirube-char-toki-design-sheet-01-identity-turnaround-v01.png",
+    "tsumugi": "docs/agent-work/originals/yorunoshirube-char-tsumugi-design-sheet-01-identity-turnaround-v01.png"
   },
   "styleAnchor": "紙の絵本のような",
   "purposeOfCanonical": "canonicalSheet01 はその人の絵柄の正本（Human 2026-12-08）。キャラクターのシート2以降とゲーム用の絵は、これを参照に付けないと承認の PR を作らない（image-brief-queue.mjs の briefConsistencyError）。styleAnchor は、キャラクターと敵の master の指示に必ず入れる画風の言葉。"
