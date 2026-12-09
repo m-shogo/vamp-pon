@@ -721,7 +721,8 @@
     "char-michiru-design-sheet-04-silhouette-motion-derivation v01": "シルエット4つは結んだ髪、斜め掛けの鞄、開く裾で外形だけで読める。彩色の動きは大きな歩幅で外へ向かい、7つ（「痛みに耐えて立ち直る」が2つに分かれた）。コンパスは両手で持つ。胸から上の切り抜きは右上に置かれ、少しアニメ調に寄る。小さな全身も本人と分かる。",
     "char-tomori-design-sheet-04-silhouette-motion-derivation v01": "シルエット4つは乱れたハーフアップと工具ベルトで読めるが、額のゴーグルは髪に埋もれて外形では読みにくい。彩色の動きは6つで、低い構えで道具を扱う。最後は痛みに耐える姿だけで、立ち直る姿は読みにくい。継ぎ当ては全身に多い。",
     "char-yui-design-sheet-04-silhouette-motion-derivation v01": "シルエット4つはフード、短い外衣、腰の鞄、耳にかけた髪で外形だけで読める。落ちた紙片へ先に手を伸ばす動きが描かれた。鞄と耳飾りは本人の左で設定シート1と同じ。「力を込める」動きが無く、「休む」は立って息をつく姿。えくぼは弱い。",
-    "char-sen-design-sheet-01-identity-turnaround v01": "4面は正しい向きで並ぶ。角の丸い四角の顔、少し垂れた目、袖をまくった少し長い上衣と前掛けで、教室と作業着の中間の服。緑灰の筒に白い線の灯り。笑いじわと額のしわは弱く、顔は若めに寄る。"
+    "char-sen-design-sheet-01-identity-turnaround v01": "4面は正しい向きで並ぶ。角の丸い四角の顔、少し垂れた目、袖をまくった少し長い上衣と前掛けで、教室と作業着の中間の服。緑灰の筒に白い線の灯り。笑いじわと額のしわは弱く、顔は若めに寄る。",
+    "char-ritsu-design-sheet-01-identity-turnaround v01": "4面は正しい向きで、肩当て（本人の右）とリボン（本人の左）は背面でも正しい側。角丸の四角い顔、太く短い眉、つむじのはね、半分に分かれた飴缶。背景が紙でなく夜の景色になった。眉の傷は見えない。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
@@ -729,7 +730,8 @@
     "michiru": "docs/agent-work/originals/yorunoshirube-char-michiru-design-sheet-01-identity-turnaround-v01.png",
     "tomori": "docs/agent-work/originals/yorunoshirube-char-tomori-design-sheet-01-identity-turnaround-v01.png",
     "yui": "docs/agent-work/originals/yorunoshirube-char-yui-design-sheet-01-identity-turnaround-v02.png",
-    "sen": "docs/agent-work/originals/yorunoshirube-char-sen-design-sheet-01-identity-turnaround-v01.png"
+    "sen": "docs/agent-work/originals/yorunoshirube-char-sen-design-sheet-01-identity-turnaround-v01.png",
+    "ritsu": "docs/agent-work/originals/yorunoshirube-char-ritsu-design-sheet-01-identity-turnaround-v01.png"
   },
   "styleAnchor": "紙の絵本のような",
   "purposeOfCanonical": "canonicalSheet01 はその人の絵柄の正本（Human 2026-12-08）。キャラクターのシート2以降とゲーム用の絵は、これを参照に付けないと承認の PR を作らない（image-brief-queue.mjs の briefConsistencyError）。styleAnchor は、キャラクターと敵の master の指示に必ず入れる画風の言葉。"
