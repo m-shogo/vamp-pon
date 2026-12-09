@@ -2626,6 +2626,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-enemy-ombu-variants-05-design-sheet-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-enemy-ombu-variants-05-design-sheet-v01.png",
+            "sizeBytes": 2346869,
+            "sha256": "4439bc81992e2316318b79f7eb6629b50154ab211fb20d49ea8c16da86afb973"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "4439bc81992e2316318b79f7eb6629b50154ab211fb20d49ea8c16da86afb973"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
