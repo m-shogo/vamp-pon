@@ -1588,6 +1588,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-michiru-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-michiru-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2408228,
+            "sha256": "9fede44a63fa7f2a211cb0c529cbe2b901dddaa8dbfac13a5ba9c12790603c2b"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "9fede44a63fa7f2a211cb0c529cbe2b901dddaa8dbfac13a5ba9c12790603c2b"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
