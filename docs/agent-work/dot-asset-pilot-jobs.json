@@ -2036,6 +2036,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-yubi-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-yubi-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2699734,
+            "sha256": "354b4b36d4527e02dd0b3a7ff3de548a7f22c2c61a310e4d3209e0353426d9de"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "354b4b36d4527e02dd0b3a7ff3de548a7f22c2c61a310e4d3209e0353426d9de"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
