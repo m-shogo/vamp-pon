@@ -1663,6 +1663,30 @@
           "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
         }
       }
+    },
+    {
+      "id": "char-yui-design-sheet-04-silhouette-motion-derivation",
+      "type": "master",
+      "title": "ユイ 設定シート4 シルエットと動き",
+      "generate": "キャラクター設定シート4（シルエットと動き）を1枚描く。添付は同じ人物ユイの設定シート1。顔、髪、体つき、服、色は添付と同じにし、作り変えない。横長の生成りの紙の上段に、全身を一色の黒で塗りつぶしたシルエットを4つ（立つ、歩く、走る、持ち物を使う）。外形だけで本人と分かるようにする：深い紺のフード、短い外衣、本人の左腰の小さな鞄（背面では画面の左）、片側を耳にかけた髪。下段に彩色した全身の動きを6つ（休む、歩く、走る、両手で持ち物を使う、力を込める、痛みに耐えて立ち直る）。動きは半歩前へ出て、落とし物へ先に手が伸びる。右端に、胸から上の切り抜きと、とても小さく描いた全身を1つずつ。小さくても本人と分かる形にする。持ち物は片手に決めない。避ける：大きな丸いアニメの目、V字のあご、子どもの体つき、えくぼの無い笑顔。画風は添付と同じ紙の絵本のような彩色イラスト。厚塗り、リッチなアニメ調、3D、光の粒は使わない。文字、数字、ロゴ、見出し、色見本は入れない。",
+      "finish": "生成した原本をそのまま保存する。縮小・合成・透過の加工はしない。",
+      "queueStatus": "revise",
+      "activation": "human-approved-single-candidate",
+      "progress": {
+        "state": "revise",
+        "approvedRun": {
+          "version": "v01",
+          "count": 1,
+          "driveFileName": "yorunoshirube-char-yui-design-sheet-04-silhouette-motion-derivation-v01.png",
+          "scope": "2026-12-09 docs/agent-work/image-briefs.md の指示（Claude がレビューして記入、Human が一括採用を決定）から自動で承認。一度だけ生成する。",
+          "referenceImage": {
+            "path": "docs/agent-work/refs/derived/yorunoshirube-char-yui-design-sheet-01-identity-turnaround-v02-1024.png",
+            "sha256": "fd98b4f3971e4d1a1e75a66a7f2eac7f2a01f6c44545417062c417c9dee87d86",
+            "delivery": "Chrome拡張がGitHubから取得しSHA-256一致を確認して投稿に添付する。ChatGPTにGitHubの画像を開かせない。"
+          },
+          "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
+        }
+      }
     }
   ],
   "commonChecks": [
