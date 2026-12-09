@@ -2226,6 +2226,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kuroori-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kuroori-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2597852,
+            "sha256": "129fd4de76182ad5fdc5674bc558a83c567fed40661b8092eeebd9873cb061c3"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "129fd4de76182ad5fdc5674bc558a83c567fed40661b8092eeebd9873cb061c3"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
