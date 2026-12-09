@@ -2150,6 +2150,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-tobari-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-tobari-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2626647,
+            "sha256": "acb6255d7f7ba521f1cb8c6a480358fe25e2b38b5657e482449f6fc704d11582"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "acb6255d7f7ba521f1cb8c6a480358fe25e2b38b5657e482449f6fc704d11582"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
