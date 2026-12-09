@@ -2416,6 +2416,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-ren-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-ren-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2707826,
+            "sha256": "8488110056a79988420d83d193af764aa33e98398892e36b9696764de1a1fe96"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "8488110056a79988420d83d193af764aa33e98398892e36b9696764de1a1fe96"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
