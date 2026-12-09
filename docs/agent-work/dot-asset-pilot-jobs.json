@@ -2188,6 +2188,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-nemu-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-nemu-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2665726,
+            "sha256": "9c694665b34fabb5e1a672aaafb6291768a08af4d86b5fb7a4bf78613aa2ace8"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "9c694665b34fabb5e1a672aaafb6291768a08af4d86b5fb7a4bf78613aa2ace8"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
