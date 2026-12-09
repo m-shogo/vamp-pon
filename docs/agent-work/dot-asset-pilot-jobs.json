@@ -1884,6 +1884,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-ritsu-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-ritsu-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 3043487,
+            "sha256": "2fb0e915dd731a41c3bf7c7a6946588aa95c632466989f19d6d5e971d52a36a2"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "2fb0e915dd731a41c3bf7c7a6946588aa95c632466989f19d6d5e971d52a36a2"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
