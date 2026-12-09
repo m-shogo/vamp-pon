@@ -2074,6 +2074,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-madoka-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-madoka-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2660003,
+            "sha256": "26444798f944abcf1d15018d274aae8580e5e718f490051c06e82de89b3d23c3"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "26444798f944abcf1d15018d274aae8580e5e718f490051c06e82de89b3d23c3"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
