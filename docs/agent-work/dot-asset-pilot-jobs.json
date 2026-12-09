@@ -1960,6 +1960,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-gen-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-gen-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2951298,
+            "sha256": "a0f87d305da16a3108af798c61874ec165f8aaf2732fbc925cef247b37918836"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "a0f87d305da16a3108af798c61874ec165f8aaf2732fbc925cef247b37918836"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
