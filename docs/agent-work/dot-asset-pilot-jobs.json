@@ -1803,6 +1803,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-enemy-family-great-shadow-design-sheet-01-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-enemy-family-great-shadow-design-sheet-01-v01.png",
+            "sizeBytes": 2868467,
+            "sha256": "c4a568502611f380d27c499976837618fbfcf18b3bedd49ae8353c1c86f85fbd"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "c4a568502611f380d27c499976837618fbfcf18b3bedd49ae8353c1c86f85fbd"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
