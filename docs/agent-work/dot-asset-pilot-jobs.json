@@ -1631,6 +1631,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-tomori-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-tomori-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2516417,
+            "sha256": "8f640efe45aca1ce3e3f9beab6e6579c02280b31c910744d39cc59c59fe35f8a"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1536,
+              1024
+            ],
+            "pngSha256": "8f640efe45aca1ce3e3f9beab6e6579c02280b31c910744d39cc59c59fe35f8a"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
