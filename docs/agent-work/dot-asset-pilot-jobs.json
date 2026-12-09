@@ -2340,6 +2340,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-toki-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-toki-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2411448,
+            "sha256": "c53aae23cd5da07f929c51684d9ec37a8a53878047b0734d0ea562e482e66678"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "c53aae23cd5da07f929c51684d9ec37a8a53878047b0734d0ea562e482e66678"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
