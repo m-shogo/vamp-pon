@@ -1760,6 +1760,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-enemy-family-omburo-design-sheet-01-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-enemy-family-omburo-design-sheet-01-v01.png",
+            "sizeBytes": 2500646,
+            "sha256": "fd89cd28f11f713ea37a8a86210792e1c204bd8710c16f25e18b72eaeb2dddd3"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "fd89cd28f11f713ea37a8a86210792e1c204bd8710c16f25e18b72eaeb2dddd3"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
