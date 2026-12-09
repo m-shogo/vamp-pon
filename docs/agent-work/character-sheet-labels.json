@@ -724,7 +724,8 @@
     "char-sen-design-sheet-01-identity-turnaround v01": "4面は正しい向きで並ぶ。角の丸い四角の顔、少し垂れた目、袖をまくった少し長い上衣と前掛けで、教室と作業着の中間の服。緑灰の筒に白い線の灯り。笑いじわと額のしわは弱く、顔は若めに寄る。",
     "char-ritsu-design-sheet-01-identity-turnaround v01": "4面は正しい向きで、肩当て（本人の右）とリボン（本人の左）は背面でも正しい側。角丸の四角い顔、太く短い眉、つむじのはね、半分に分かれた飴缶。背景が紙でなく夜の景色になった。眉の傷は見えない。",
     "char-koyori-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並ぶ。子どもの体の比率、丸い頬と離れぎみの丸い目、紙縒りの髪飾り、本人の左胸の名札、紙縒りの札。二つ結びは左右がほぼそろい、不ぞろいさは弱い。",
-    "char-gen-design-sheet-01-identity-turnaround v01": "こけた頬の長い顔、横顔の鉤鼻、無精ひげ、古い帽子と外套、方位磁針の卓上灯は指示どおり。背面の鞄は正面と同じ画面上の側で左右が入れ替わっていない。眼鏡は側面だけにあり正面と背面に無い。継ぎ当てが多い。"
+    "char-gen-design-sheet-01-identity-turnaround v01": "こけた頬の長い顔、横顔の鉤鼻、無精ひげ、古い帽子と外套、方位磁針の卓上灯は指示どおり。背面の鞄は正面と同じ画面上の側で左右が入れ替わっていない。眼鏡は側面だけにあり正面と背面に無い。継ぎ当てが多い。",
+    "char-hana-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並ぶ。ふっくらした体つきと丸い顔、まとめ髪と押し花の髪飾り、丸いショール。ほくろは本人の左頬で、4面とも左右が正しい。持ち物の丸い保管箱も指示どおり。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
@@ -735,7 +736,8 @@
     "sen": "docs/agent-work/originals/yorunoshirube-char-sen-design-sheet-01-identity-turnaround-v01.png",
     "ritsu": "docs/agent-work/originals/yorunoshirube-char-ritsu-design-sheet-01-identity-turnaround-v01.png",
     "koyori": "docs/agent-work/originals/yorunoshirube-char-koyori-design-sheet-01-identity-turnaround-v01.png",
-    "gen": "docs/agent-work/originals/yorunoshirube-char-gen-design-sheet-01-identity-turnaround-v01.png"
+    "gen": "docs/agent-work/originals/yorunoshirube-char-gen-design-sheet-01-identity-turnaround-v01.png",
+    "hana": "docs/agent-work/originals/yorunoshirube-char-hana-design-sheet-01-identity-turnaround-v01.png"
   },
   "styleAnchor": "紙の絵本のような",
   "purposeOfCanonical": "canonicalSheet01 はその人の絵柄の正本（Human 2026-12-08）。キャラクターのシート2以降とゲーム用の絵は、これを参照に付けないと承認の PR を作らない（image-brief-queue.mjs の briefConsistencyError）。styleAnchor は、キャラクターと敵の master の指示に必ず入れる画風の言葉。"
