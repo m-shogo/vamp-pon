@@ -1717,6 +1717,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-enemy-family-ombu-design-sheet-01-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-enemy-family-ombu-design-sheet-01-v01.png",
+            "sizeBytes": 2712161,
+            "sha256": "a2f0ae7a88e1038e091e94147a2720c4e24ac91718ff30f38490cb486bd5a786"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "a2f0ae7a88e1038e091e94147a2720c4e24ac91718ff30f38490cb486bd5a786"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
