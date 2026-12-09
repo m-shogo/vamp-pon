@@ -1545,6 +1545,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-nagi-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-nagi-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2359434,
+            "sha256": "3f8e3910d848f644e9bf1386cc633b32ec2273b3cf31ae007b3e9894e912049d"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "3f8e3910d848f644e9bf1386cc633b32ec2273b3cf31ae007b3e9894e912049d"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
