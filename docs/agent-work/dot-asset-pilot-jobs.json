@@ -2112,6 +2112,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-shiro-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-shiro-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2513761,
+            "sha256": "1a6e246be5804a9921578254e390945fccf3da63569086ed7bdb55653688c959"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "1a6e246be5804a9921578254e390945fccf3da63569086ed7bdb55653688c959"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
