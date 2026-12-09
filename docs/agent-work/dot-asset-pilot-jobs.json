@@ -1998,6 +1998,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-hana-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-hana-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2601426,
+            "sha256": "7261758a377d1eb5eac7af4444c5386ae11022254fbd58e090ee4409b0dbd44b"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "7261758a377d1eb5eac7af4444c5386ae11022254fbd58e090ee4409b0dbd44b"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
