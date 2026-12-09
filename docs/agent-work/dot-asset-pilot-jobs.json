@@ -1846,6 +1846,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-sen-design-sheet-01-identity-turnaround-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-sen-design-sheet-01-identity-turnaround-v01.png",
+            "sizeBytes": 2714376,
+            "sha256": "6ee69ed33b58d03ff4800ab5bc067920f035f7cda50f46dc9c3aaea47229a57c"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "6ee69ed33b58d03ff4800ab5bc067920f035f7cda50f46dc9c3aaea47229a57c"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
