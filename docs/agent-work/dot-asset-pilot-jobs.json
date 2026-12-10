@@ -3056,6 +3056,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-enemy-boss-night-without-route-design-sheet-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-enemy-boss-night-without-route-design-sheet-v01.png",
+            "sizeBytes": 2667123,
+            "sha256": "513417788b3d7445496e6b6a7a7907c3cea9de473510cb276f74f9c830c7adde"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "513417788b3d7445496e6b6a7a7907c3cea9de473510cb276f74f9c830c7adde"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
