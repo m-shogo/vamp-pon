@@ -2970,6 +2970,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-enemy-boss-name-without-owner-design-sheet-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-enemy-boss-name-without-owner-design-sheet-v01.png",
+            "sizeBytes": 2641163,
+            "sha256": "fb00ab498552bbce38d5e8801442ab2f458d7b065397eafd6fe1c3ad18eaa68e"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "fb00ab498552bbce38d5e8801442ab2f458d7b065397eafd6fe1c3ad18eaa68e"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
