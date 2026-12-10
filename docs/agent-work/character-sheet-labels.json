@@ -742,7 +742,8 @@
     "char-sen-design-sheet-04-silhouette-motion-derivation v01": "シルエット4つは外形で本人と分かり、動きは落ち着いている。持ち物を使う動きがチョークの筒ではなく鉢をこねる動きになった。立ち直りを2つに分け下段が7つ。小道具が入った。",
     "char-ritsu-design-sheet-02-face-expression-acting v01": "5つの向きは正しく、肩当てと結びひもの左右も向きに合う。顔の作り・髪・服は10の顔で同じで、表情も描き分けられる。眉の傷は見えない。",
     "char-ritsu-design-sheet-03-costume-equipment-material v01": "全身の正面と背面で肩当てと結びひもの左右が正しい。服と靴の拡大、半分に分かれた飴缶の運び方・両手持ち・使う手元は指示どおり。",
-    "char-ritsu-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで、持ち物を使う動きは本人の飴缶、小道具も無い（足した指示が効いた）。シルエット4つで本人と分かる。肩当ての出っ張りは外形に出にくい。"
+    "char-ritsu-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで、持ち物を使う動きは本人の飴缶、小道具も無い（足した指示が効いた）。シルエット4つで本人と分かる。肩当ての出っ張りは外形に出にくい。",
+    "char-koyori-design-sheet-02-face-expression-acting v01": "5つの向きと名札の側は正しく、子どもの顔の作り・髪飾り・服は10の顔で同じ。表情も描き分けられる。反対側の髪の結び目は見えにくい。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
