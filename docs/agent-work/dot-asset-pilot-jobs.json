@@ -3271,6 +3271,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-ritsu-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-ritsu-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2908273,
+            "sha256": "4818995ed0cbcac0cb6874254b0dfef1975fa748e11f5de8497668e8be229f82"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "4818995ed0cbcac0cb6874254b0dfef1975fa748e11f5de8497668e8be229f82"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
