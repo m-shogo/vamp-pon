@@ -3357,6 +3357,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-koyori-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-koyori-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2679373,
+            "sha256": "8c4d6ff3a799b0ed45979f263de80a32a1e781d523818d407cabc883e680732c"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "8c4d6ff3a799b0ed45979f263de80a32a1e781d523818d407cabc883e680732c"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
