@@ -737,7 +737,8 @@
     "char-toki-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並ぶ。細長い顔、くぼんだ対称の目、分けた髪、眼鏡無し、格子の長い外衣、本人の左腰の目盛りの下げ帯、余白のある夜の定規は指示どおり。外衣の色はややくすむ。",
     "char-tsumugi-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並び、結びひもと糸の耳飾り（本人の右）は4面とも正しい側。やわらかな三角形の顔、垂れた目、結びかけの髪、仮縫いの縫い目の見える紅の服、糸巻き。目はやや大きい。",
     "char-ren-design-sheet-01-identity-turnaround v01": "無地の紙に4面が正しい向きで並び、右肩の留め具と左肩の鎖は背面まで正しい側。卵形の顔、眉間のしわ、一房の髪、高めの丸い眼鏡、若草色の上掛け、ずれた枠のレンズの灯り。髪と眼鏡がシロにやや近い。",
-    "char-sen-design-sheet-02-face-expression-acting v01": "5つの向きは正しく、顔の作り・髪・服は10の顔で同じ。表情の描き分けも良い。ふだんの顔の片側の口角は弱い。紙の縁取りが入った。"
+    "char-sen-design-sheet-02-face-expression-acting v01": "5つの向きは正しく、顔の作り・髪・服は10の顔で同じ。表情の描き分けも良い。ふだんの顔の片側の口角は弱い。紙の縁取りが入った。",
+    "char-sen-design-sheet-03-costume-equipment-material v01": "全身の正面と背面、上着の内側・ペン差し・帯・靴・汚れの拡大、筒の灯りの運び方と両手持ちと使う手元は指示どおり。筒の白い線は交差の模様で、灯りの光は弱い。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
