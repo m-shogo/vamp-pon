@@ -3142,6 +3142,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-sen-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-sen-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2722372,
+            "sha256": "afb31eace91e7cefdce3f3cd90bf574c6ad4f9fc60443c0fc390bdaa4c09d5f9"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "afb31eace91e7cefdce3f3cd90bf574c6ad4f9fc60443c0fc390bdaa4c09d5f9"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
