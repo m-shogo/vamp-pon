@@ -3400,6 +3400,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-koyori-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-koyori-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2743302,
+            "sha256": "b9e2cbfc32fbb2deda2a6a804721023e218e0197d42b284682512e76a252202a"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "b9e2cbfc32fbb2deda2a6a804721023e218e0197d42b284682512e76a252202a"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
