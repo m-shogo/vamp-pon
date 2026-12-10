@@ -3228,6 +3228,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-ritsu-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-ritsu-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2635525,
+            "sha256": "02303bef12b6d7a8390558a129e379678f8d4467e8b9d5a88c11820bf38daad5"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "02303bef12b6d7a8390558a129e379678f8d4467e8b9d5a88c11820bf38daad5"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
