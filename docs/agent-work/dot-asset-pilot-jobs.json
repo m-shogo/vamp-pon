@@ -2884,6 +2884,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-enemy-omburo-variants-02-design-sheet-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-enemy-omburo-variants-02-design-sheet-v01.png",
+            "sizeBytes": 2234659,
+            "sha256": "e99389601636a987d64a2ee7b504406d6681b8797b8a5ea66ce08d12ed6c0291"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "e99389601636a987d64a2ee7b504406d6681b8797b8a5ea66ce08d12ed6c0291"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
