@@ -3185,6 +3185,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-sen-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-sen-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2366252,
+            "sha256": "284b4a3559c050b8a9b992e48ca0514b08e73e89b6db2df07f5ff358bc5f0cd0"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "284b4a3559c050b8a9b992e48ca0514b08e73e89b6db2df07f5ff358bc5f0cd0"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
