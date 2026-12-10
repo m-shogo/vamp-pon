@@ -3013,6 +3013,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-enemy-boss-closed-morning-box-design-sheet-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-enemy-boss-closed-morning-box-design-sheet-v01.png",
+            "sizeBytes": 2646556,
+            "sha256": "3aaece05c01f461e4e33735312649e1603f5745c9c13490aa7c09402ad14fdb2"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "3aaece05c01f461e4e33735312649e1603f5745c9c13490aa7c09402ad14fdb2"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
