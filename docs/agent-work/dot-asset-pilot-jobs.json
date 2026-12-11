@@ -3787,6 +3787,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-yubi-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-yubi-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2678082,
+            "sha256": "27330724b14346705b781f5bb0f0f9068b83543a3e289e8f2160b8bce004132d"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "27330724b14346705b781f5bb0f0f9068b83543a3e289e8f2160b8bce004132d"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
