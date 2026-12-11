@@ -4088,6 +4088,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-shiro-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-shiro-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2225670,
+            "sha256": "684277b2bf0ce4feafc8feee50fdb9f46aab3719dba0b67ea7001d75619bb2f2"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "684277b2bf0ce4feafc8feee50fdb9f46aab3719dba0b67ea7001d75619bb2f2"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
