@@ -4303,6 +4303,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-nemu-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-nemu-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2572278,
+            "sha256": "010022dad87bda8d7e3df5804c73ada6008b2cc59353d2e8835e149dc8b8140c"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "010022dad87bda8d7e3df5804c73ada6008b2cc59353d2e8835e149dc8b8140c"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
