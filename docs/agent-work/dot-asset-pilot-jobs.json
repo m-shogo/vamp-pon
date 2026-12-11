@@ -4131,6 +4131,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-tobari-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-tobari-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2551919,
+            "sha256": "7d600b62c63ae8c4471f0bd5babc158d2e4bcee5cab5d32ec14815833bf15a51"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "7d600b62c63ae8c4471f0bd5babc158d2e4bcee5cab5d32ec14815833bf15a51"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
