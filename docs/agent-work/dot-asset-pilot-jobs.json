@@ -3443,6 +3443,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-koyori-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-koyori-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2433769,
+            "sha256": "fd3ee294e0e6fb009e0bf34f422b87845de58d77deace7023b659b227fc59e27"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "fd3ee294e0e6fb009e0bf34f422b87845de58d77deace7023b659b227fc59e27"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
