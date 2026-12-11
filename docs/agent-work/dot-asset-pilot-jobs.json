@@ -3701,6 +3701,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-hana-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-hana-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2199380,
+            "sha256": "bca1f4353c323db9e29f77f9947d1ed2cf92d00f8a71cc45fde2d02c91427dfd"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "bca1f4353c323db9e29f77f9947d1ed2cf92d00f8a71cc45fde2d02c91427dfd"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
