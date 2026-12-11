@@ -3486,6 +3486,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-gen-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-gen-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2805468,
+            "sha256": "f27c6c4f01265cdc9b22c87d560b2bcf97a72ac7bbe81c184a449d73947065b0"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1536,
+              1024
+            ],
+            "pngSha256": "f27c6c4f01265cdc9b22c87d560b2bcf97a72ac7bbe81c184a449d73947065b0"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
