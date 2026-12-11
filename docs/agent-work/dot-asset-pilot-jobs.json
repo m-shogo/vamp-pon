@@ -3959,6 +3959,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-madoka-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-madoka-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2323501,
+            "sha256": "6c40d1fab09b56bb110260bf2186ab287dd4f4fc236819e580fab0c0784c4973"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "6c40d1fab09b56bb110260bf2186ab287dd4f4fc236819e580fab0c0784c4973"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
