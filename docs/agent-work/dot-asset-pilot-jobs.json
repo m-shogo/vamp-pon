@@ -3615,6 +3615,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-hana-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-hana-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2538054,
+            "sha256": "9a9bab4f77baf1ad47239d1853fbae0fc9d4b2e9694b0b60ba88f6c6be2e22c4"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "9a9bab4f77baf1ad47239d1853fbae0fc9d4b2e9694b0b60ba88f6c6be2e22c4"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
