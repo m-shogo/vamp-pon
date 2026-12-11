@@ -4045,6 +4045,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-shiro-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-shiro-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2437790,
+            "sha256": "6b4ec8a575e67e00112f82ffce8ae4c0737e19265f05c8a6b96d45e556d92f3e"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "6b4ec8a575e67e00112f82ffce8ae4c0737e19265f05c8a6b96d45e556d92f3e"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
