@@ -3658,6 +3658,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-hana-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-hana-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2931124,
+            "sha256": "26148658b8aa1bfac06d7400792875bbfdd4a7f1dec14ba3ff2feedbcc4e970e"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "26148658b8aa1bfac06d7400792875bbfdd4a7f1dec14ba3ff2feedbcc4e970e"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
