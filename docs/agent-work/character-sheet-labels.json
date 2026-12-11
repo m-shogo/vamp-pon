@@ -747,7 +747,8 @@
     "char-koyori-design-sheet-03-costume-equipment-material v01": "子どもの比率の全身の正面と背面、服と靴の拡大、紙縒りの名札の運び方・両手持ち・結ぶ手元は指示どおり。二つ結びはほぼ左右対称で不ぞろいさは弱い。",
     "char-koyori-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで、持ち物を使う動きは本人の紙縒りの名札、小道具も無い。シルエット4つで本人と分かる。こらえて立つ顔は痛みより眠たげにも読める。",
     "char-gen-design-sheet-02-face-expression-acting v01": "5つの向きと顔の作り・帽子・襟巻きは10の顔で同じ。表情も描き分けられる。横顔だけに眼鏡のような線が見える。",
-    "char-gen-design-sheet-03-costume-equipment-material v01": "背面の鞄の左右が正しくなった。外套の内側や靴の拡大、卓上灯の運び方・両手持ち・手元は指示どおり。単独の方位磁針が別に描かれた。"
+    "char-gen-design-sheet-03-costume-equipment-material v01": "背面の鞄の左右が正しくなった。外套の内側や靴の拡大、卓上灯の運び方・両手持ち・手元は指示どおり。単独の方位磁針が別に描かれた。",
+    "char-gen-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つでシルエットも本人と分かる。持ち物を使う動きが卓上灯でなく本を読む姿になった。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
