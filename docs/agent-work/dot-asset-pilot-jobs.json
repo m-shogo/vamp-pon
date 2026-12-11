@@ -4346,6 +4346,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-nemu-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-nemu-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2197312,
+            "sha256": "d4c73961f83edb0845ae321315ecf89b6f9579d2dc809026e363f55e7a7596c2"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "d4c73961f83edb0845ae321315ecf89b6f9579d2dc809026e363f55e7a7596c2"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
