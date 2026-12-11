@@ -757,7 +757,8 @@
     "char-yubi-design-sheet-04-silhouette-motion-derivation v01": "持ち物を使う動きは本人の郵便の灯りで、下段はちょうど6つ、シルエットも本人と分かる。灯りは角灯寄りで差し入れ口が見えにくい。",
     "char-madoka-design-sheet-02-face-expression-acting v01": "5つの向きとリボンの側は正しく、顔の作り・前髪・二段の肩掛けは10の顔で同じ。表情も描き分けられる。反対の横顔でもリボンが大きく見える。",
     "char-madoka-design-sheet-03-costume-equipment-material v01": "背面のリボンの左右が正しい。服と靴の拡大、角の開いた枠の観察レンズの運び方・両手持ち・手元は指示どおり。",
-    "char-madoka-design-sheet-04-silhouette-motion-derivation v01": "持ち物を使う動きは本人の観察レンズで、下段はちょうど6つ、シルエットも本人と分かる。休む姿は立ち姿に近い。"
+    "char-madoka-design-sheet-04-silhouette-motion-derivation v01": "持ち物を使う動きは本人の観察レンズで、下段はちょうど6つ、シルエットも本人と分かる。休む姿は立ち姿に近い。",
+    "char-shiro-design-sheet-02-face-expression-acting v01": "5つの向きと左肩の帯・札の側は正しく、顔の作り・はねる毛・丸い眼鏡は10の顔で同じ。表情も描き分けられる。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
