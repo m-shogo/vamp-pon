@@ -4163,6 +4163,30 @@
           "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
         }
       }
+    },
+    {
+      "id": "char-tobari-design-sheet-03-costume-equipment-material",
+      "type": "master",
+      "title": "トバリ 設定シート3 服と持ち物",
+      "generate": "キャラクター設定シート3（服と持ち物）を1枚描く。添付は同じ人物トバリの設定シート1。顔、髪、体つき、服、色は添付と同じにし、作り変えない。横長の生成りの紙の左に、全身の正面と背面を1つずつ。中央に、上着を開いた内側、留め具、収納、靴、手元の飾りを部分ごとに拡大して並べる。服の作り：深い夜の紺の長い外衣を、くすんだ青の縦の面で分け、背中の中央にも縦の面が通る、裾が段になって門の線を作る、胸の左右の留め具と房、打ち合わせの内衣と幅の広い帯、紺の下衣と革靴。重装備にせず、全身を黒にしない。素材の質感と使い込みを淡彩で見せる。右に持ち物の手に収まる改札鋏（向かい合う丸い2つの刃と、開け閉めのすき間。本物の鉄道の道具の写しにしない）を3つ：体のどこに付けて運ぶか、両手で体の前に持つ姿、使っている手元。片手に決めない。左右で違う部分は同じ側に保つ。避ける：駅員の仮装、先生のようなやわらかい顔、巨漢の門番、重装備、全身黒。背景は無地の生成りの紙だけで、景色や空、紙の縁取りは描かない。画風は添付と同じ紙の絵本のような彩色イラスト。厚塗り、リッチなアニメ調、3D、光の粒は使わない。文字、数字、ロゴ、見出し、色見本は入れない。",
+      "finish": "生成した原本をそのまま保存する。縮小・合成・透過の加工はしない。",
+      "queueStatus": "revise",
+      "activation": "human-approved-single-candidate",
+      "progress": {
+        "state": "revise",
+        "approvedRun": {
+          "version": "v01",
+          "count": 1,
+          "driveFileName": "yorunoshirube-char-tobari-design-sheet-03-costume-equipment-material-v01.png",
+          "scope": "2026-12-12 docs/agent-work/image-briefs.md の指示（Claude がレビューして記入、Human が一括採用を決定）から自動で承認。一度だけ生成する。",
+          "referenceImage": {
+            "path": "docs/agent-work/refs/derived/yorunoshirube-char-tobari-design-sheet-01-identity-turnaround-v01-1024.png",
+            "sha256": "086d586633e89fcc135e3848bf343c37ca4698a056bdcee428c925d26238c58d",
+            "delivery": "Chrome拡張がGitHubから取得しSHA-256一致を確認して投稿に添付する。ChatGPTにGitHubの画像を開かせない。"
+          },
+          "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
+        }
+      }
     }
   ],
   "commonChecks": [
