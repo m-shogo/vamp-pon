@@ -4120,6 +4120,30 @@
           "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
         }
       }
+    },
+    {
+      "id": "char-tobari-design-sheet-02-face-expression-acting",
+      "type": "master",
+      "title": "トバリ 設定シート2 顔と表情",
+      "generate": "キャラクター設定シート2（顔と表情）を1枚描く。添付は同じ人物トバリの設定シート1（正面・2つの側面・背面）。顔、髪、体つき、服、色は添付と同じにし、作り変えない。古い金属の耳飾りは本人の右耳だけ（正面では画面の左）。横長の生成りの紙に、胸から上を2段で描く。上段は無表情で、正面、顔が画面の右へ向く斜め前、顔が画面の左へ向く斜め前、画面の右を向く横顔、画面の左を向く横顔の5つ。4番目の横顔は鼻先が画面の右を指し、5番目の横顔は鼻先が画面の左を指す。同じ向きを2つ描かない。反転で済ませず別々に描く。下段は正面で、ふだんの顔（出口を静かに確かめる、引き締まった口の落ち着いた顔）、うれしい、驚き、悲しみ、真剣の5つ。表情が変わっても本人の顔の作りを保つ：下顔の広い安定したあご、細く少し垂れた疲れても油断しない目、重い二重、太く低い弧の長い眉、広い鼻筋、中くらいに広い引き締まった口、ほうれい線、耳が見えるなで上げた髪、本人の右耳の古い金属の耳飾り。避ける：駅員の仮装、先生のようなやわらかい顔、巨漢の門番、重装備、全身黒。背景は無地の生成りの紙だけで、景色や空、紙の縁取りは描かない。画風は添付と同じ紙の絵本のような彩色イラスト。厚塗り、リッチなアニメ調、3D、光の粒は使わない。文字、数字、ロゴ、見出し、色見本は入れない。",
+      "finish": "生成した原本をそのまま保存する。縮小・合成・透過の加工はしない。",
+      "queueStatus": "revise",
+      "activation": "human-approved-single-candidate",
+      "progress": {
+        "state": "revise",
+        "approvedRun": {
+          "version": "v01",
+          "count": 1,
+          "driveFileName": "yorunoshirube-char-tobari-design-sheet-02-face-expression-acting-v01.png",
+          "scope": "2026-12-12 docs/agent-work/image-briefs.md の指示（Claude がレビューして記入、Human が一括採用を決定）から自動で承認。一度だけ生成する。",
+          "referenceImage": {
+            "path": "docs/agent-work/refs/derived/yorunoshirube-char-tobari-design-sheet-01-identity-turnaround-v01-1024.png",
+            "sha256": "086d586633e89fcc135e3848bf343c37ca4698a056bdcee428c925d26238c58d",
+            "delivery": "Chrome拡張がGitHubから取得しSHA-256一致を確認して投稿に添付する。ChatGPTにGitHubの画像を開かせない。"
+          },
+          "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
+        }
+      }
     }
   ],
   "commonChecks": [
