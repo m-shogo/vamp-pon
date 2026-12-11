@@ -3873,6 +3873,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-madoka-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-madoka-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2561140,
+            "sha256": "bf4c6c626f858e575567efe8598dde6df574246c1dc6b6da024a0cc058eba41b"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "bf4c6c626f858e575567efe8598dde6df574246c1dc6b6da024a0cc058eba41b"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
