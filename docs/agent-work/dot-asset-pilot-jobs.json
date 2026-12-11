@@ -3916,6 +3916,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-madoka-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-madoka-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2758717,
+            "sha256": "77df0d825a8ff44c0ec0b530bd13ec0a7e14d15ed48cd44e5abbda8858724778"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "77df0d825a8ff44c0ec0b530bd13ec0a7e14d15ed48cd44e5abbda8858724778"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
