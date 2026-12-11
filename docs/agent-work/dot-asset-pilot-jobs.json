@@ -4077,6 +4077,30 @@
           "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
         }
       }
+    },
+    {
+      "id": "char-shiro-design-sheet-04-silhouette-motion-derivation",
+      "type": "master",
+      "title": "シロ 設定シート4 シルエットと動き",
+      "generate": "キャラクター設定シート4（シルエットと動き）を1枚描く。添付は同じ人物シロの設定シート1。顔、髪、体つき、服、色は添付と同じにし、作り変えない。横長の生成りの紙の上段に、全身を一色の黒で塗りつぶしたシルエットを4つ（立つ、歩く、走る、持ち物を使う）。外形だけで本人と分かるようにする：1本だけはねる毛と丸い眼鏡の頭、紙を重ねたように段になる羽織の裾、頁を近くで読む少し前かがみ。下段に彩色した全身の動きを6つ（腰を下ろして休む、歩く、走る、両手で持ち物を使う、力を込める、痛みに耐えて立ち直る）。動きは急がず静かで、頁を近くで読むように少し前かがみ。右端に、胸から上の切り抜きと、とても小さく描いた全身を1つずつ。小さくても本人と分かる形にする。持ち物は片手に決めない。下段はちょうど6つで、痛みに耐えて立ち直るは1つの姿にまとめる。上段と下段の持ち物を使う動きでは本人の白いしおりの灯りを使い、本やほかの物に置き換えず、ほかの道具や台、箱は描かない。避ける：レンと同じ顔・体格・髪、大きすぎるかわいい眼鏡、眼鏡だけで賢さを示すこと。背景は無地の生成りの紙だけで、景色や空、紙の縁取りは描かない。画風は添付と同じ紙の絵本のような彩色イラスト。厚塗り、リッチなアニメ調、3D、光の粒は使わない。文字、数字、ロゴ、見出し、色見本は入れない。",
+      "finish": "生成した原本をそのまま保存する。縮小・合成・透過の加工はしない。",
+      "queueStatus": "revise",
+      "activation": "human-approved-single-candidate",
+      "progress": {
+        "state": "revise",
+        "approvedRun": {
+          "version": "v01",
+          "count": 1,
+          "driveFileName": "yorunoshirube-char-shiro-design-sheet-04-silhouette-motion-derivation-v01.png",
+          "scope": "2026-12-12 docs/agent-work/image-briefs.md の指示（Claude がレビューして記入、Human が一括採用を決定）から自動で承認。一度だけ生成する。",
+          "referenceImage": {
+            "path": "docs/agent-work/refs/derived/yorunoshirube-char-shiro-design-sheet-01-identity-turnaround-v01-1024.png",
+            "sha256": "1dea35f47fc2b5c7d4bff48437ab83c47ea1617df34bf049ffb984170bcf70ad",
+            "delivery": "Chrome拡張がGitHubから取得しSHA-256一致を確認して投稿に添付する。ChatGPTにGitHubの画像を開かせない。"
+          },
+          "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
+        }
+      }
     }
   ],
   "commonChecks": [
