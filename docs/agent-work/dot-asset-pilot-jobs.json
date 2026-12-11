@@ -4002,6 +4002,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-shiro-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-shiro-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2342061,
+            "sha256": "d213982594dc84e60663fb4a59773fad55546c8d55ecc34fcc8868ecc9f86aa4"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "d213982594dc84e60663fb4a59773fad55546c8d55ecc34fcc8868ecc9f86aa4"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
