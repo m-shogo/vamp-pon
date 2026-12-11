@@ -4389,6 +4389,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kuroori-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kuroori-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2377494,
+            "sha256": "5cba6354eeb2ef3e84c2ba9430ccc14bd1190b28afd7847cef9831182e2505fa"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "5cba6354eeb2ef3e84c2ba9430ccc14bd1190b28afd7847cef9831182e2505fa"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
