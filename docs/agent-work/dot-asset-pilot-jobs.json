@@ -4260,6 +4260,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-nemu-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-nemu-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2623745,
+            "sha256": "d1fac75652db912049ed5dd1e64be248b5381a99eec8170beac00c532264165d"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "d1fac75652db912049ed5dd1e64be248b5381a99eec8170beac00c532264165d"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
