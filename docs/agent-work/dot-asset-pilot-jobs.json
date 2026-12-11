@@ -3991,6 +3991,30 @@
           "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
         }
       }
+    },
+    {
+      "id": "char-shiro-design-sheet-02-face-expression-acting",
+      "type": "master",
+      "title": "シロ 設定シート2 顔と表情",
+      "generate": "キャラクター設定シート2（顔と表情）を1枚描く。添付は同じ人物シロの設定シート1（正面・2つの側面・背面）。顔、髪、体つき、服、色は添付と同じにし、作り変えない。青灰の帯と白い札は本人の左肩から下がる（正面では画面の右、背面では画面の左）。丸い眼鏡は小さめで、かけたまま描く。横長の生成りの紙に、胸から上を2段で描く。上段は無表情で、正面、顔が画面の右へ向く斜め前、顔が画面の左へ向く斜め前、画面の右を向く横顔、画面の左を向く横顔の5つ。4番目の横顔は鼻先が画面の右を指し、5番目の横顔は鼻先が画面の左を指す。同じ向きを2つ描かない。反転で済ませず別々に描く。下段は正面で、ふだんの顔（静かに分類している集中の、目を少し伏せた顔）、うれしい、驚き、悲しみ、真剣の5つ。表情が変わっても本人の顔の作りを保つ：小さなあごの細いハート形の顔、寄りぎみで少し垂れた小さな目、一重かごく薄い奥二重、短く薄いまっすぐな眉、目立たないまつげ、細い鼻筋、小さくまっすぐ閉じた口、きれいな髪に1本だけはねる毛、小さめの丸い眼鏡。避ける：レンと同じ顔・体格・髪、大きすぎるかわいい眼鏡、眼鏡だけで賢さを示すこと。背景は無地の生成りの紙だけで、景色や空、紙の縁取りは描かない。画風は添付と同じ紙の絵本のような彩色イラスト。厚塗り、リッチなアニメ調、3D、光の粒は使わない。文字、数字、ロゴ、見出し、色見本は入れない。",
+      "finish": "生成した原本をそのまま保存する。縮小・合成・透過の加工はしない。",
+      "queueStatus": "revise",
+      "activation": "human-approved-single-candidate",
+      "progress": {
+        "state": "revise",
+        "approvedRun": {
+          "version": "v01",
+          "count": 1,
+          "driveFileName": "yorunoshirube-char-shiro-design-sheet-02-face-expression-acting-v01.png",
+          "scope": "2026-12-12 docs/agent-work/image-briefs.md の指示（Claude がレビューして記入、Human が一括採用を決定）から自動で承認。一度だけ生成する。",
+          "referenceImage": {
+            "path": "docs/agent-work/refs/derived/yorunoshirube-char-shiro-design-sheet-01-identity-turnaround-v01-1024.png",
+            "sha256": "1dea35f47fc2b5c7d4bff48437ab83c47ea1617df34bf049ffb984170bcf70ad",
+            "delivery": "Chrome拡張がGitHubから取得しSHA-256一致を確認して投稿に添付する。ChatGPTにGitHubの画像を開かせない。"
+          },
+          "retry": "画像が出た場合は元チャットで保存のみ確認し、保存できない場合も同じ版を再生成しない。"
+        }
+      }
     }
   ],
   "commonChecks": [
