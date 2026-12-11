@@ -760,7 +760,8 @@
     "char-madoka-design-sheet-04-silhouette-motion-derivation v01": "持ち物を使う動きは本人の観察レンズで、下段はちょうど6つ、シルエットも本人と分かる。休む姿は立ち姿に近い。",
     "char-shiro-design-sheet-02-face-expression-acting v01": "5つの向きと左肩の帯・札の側は正しく、顔の作り・はねる毛・丸い眼鏡は10の顔で同じ。表情も描き分けられる。",
     "char-shiro-design-sheet-03-costume-equipment-material v01": "服と靴の拡大、しおりの灯りの運び方・両手持ち・手元は指示どおり。背面の帯と札の左右が入れ替わっていない（シート1と同じ）。",
-    "char-shiro-design-sheet-04-silhouette-motion-derivation v01": "腰を下ろして休む指示が効き、下段はちょうど6つ、持ち物を使う動きは本人のしおりの灯り。シルエットでは持ち物が分かりにくい。"
+    "char-shiro-design-sheet-04-silhouette-motion-derivation v01": "腰を下ろして休む指示が効き、下段はちょうど6つ、持ち物を使う動きは本人のしおりの灯り。シルエットでは持ち物が分かりにくい。",
+    "char-tobari-design-sheet-02-face-expression-acting v01": "5つの向きと右耳だけの耳飾りの側は正しく、顔の作り・なで上げた髪・外衣は10の顔で同じ。表情も描き分けられる。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
