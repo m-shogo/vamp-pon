@@ -4217,6 +4217,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-tobari-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-tobari-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2198429,
+            "sha256": "d7f652932d1595f5b52ba5ab5954c6fab711e1fabd9077df9e2bf1d411d290e1"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "d7f652932d1595f5b52ba5ab5954c6fab711e1fabd9077df9e2bf1d411d290e1"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
