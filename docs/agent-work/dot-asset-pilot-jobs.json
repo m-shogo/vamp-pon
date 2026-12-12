@@ -5077,6 +5077,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-ren-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-ren-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2580626,
+            "sha256": "451bb8dd9a178c96c23a733c54964f4ad27e53516a0b367fc840dc36d2cf0f67"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "451bb8dd9a178c96c23a733c54964f4ad27e53516a0b367fc840dc36d2cf0f67"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
