@@ -4733,6 +4733,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kasumi-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kasumi-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2272965,
+            "sha256": "56efe2caffdcf6cace5a43be350ef100ec0a48b8966d99d3107cc24ff0589bc2"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "56efe2caffdcf6cace5a43be350ef100ec0a48b8966d99d3107cc24ff0589bc2"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
