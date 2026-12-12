@@ -4604,6 +4604,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kaname-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kaname-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2255971,
+            "sha256": "db24a9b3f8441cc458ab6ea181d0e2a8999aef84f6189dc24f3c03ac0963115a"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "db24a9b3f8441cc458ab6ea181d0e2a8999aef84f6189dc24f3c03ac0963115a"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
