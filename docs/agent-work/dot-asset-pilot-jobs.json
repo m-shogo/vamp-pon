@@ -4518,6 +4518,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kaname-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kaname-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2427014,
+            "sha256": "889e237fa5692ea012e1241c9e3777e7c9933afa462da4971f631e923b9cff93"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "889e237fa5692ea012e1241c9e3777e7c9933afa462da4971f631e923b9cff93"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
