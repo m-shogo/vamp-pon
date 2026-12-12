@@ -4862,6 +4862,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-toki-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-toki-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2147964,
+            "sha256": "cfcaa33b6fdc513e7dfb6257fdc74374a785fd086d0178beea5bb14a2d03fdbb"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "cfcaa33b6fdc513e7dfb6257fdc74374a785fd086d0178beea5bb14a2d03fdbb"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
