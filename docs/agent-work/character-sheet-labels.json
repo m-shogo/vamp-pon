@@ -780,7 +780,8 @@
     "char-toki-design-sheet-03-costume-equipment-material v01": "格子の外衣、服と靴の拡大、夜の定規の運び方・両手持ち・目盛りをたどる手元は指示どおり。下げ帯は背面で見えず、横向きで側が揺れる。",
     "char-toki-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで持ち物を使う動きは本人の夜の定規。休む姿は座らず中腰。シルエットは一般的な長い外衣の形に近い。",
     "char-tsumugi-design-sheet-02-face-expression-acting v01": "5つの向きと右側の糸の耳飾りの側は正しく、垂れた目・結びかけの髪は10の顔で同じ。迷いの顔など表情も描き分けられる。結びひもの側は揺れる。",
-    "char-tsumugi-design-sheet-03-costume-equipment-material v01": "背面の結びひもと袖の左右が正しい。仮縫いの縫い目の服、服と靴の拡大、糸巻きの運び方・両手持ち・糸を引く手元は指示どおり。"
+    "char-tsumugi-design-sheet-03-costume-equipment-material v01": "背面の結びひもと袖の左右が正しい。仮縫いの縫い目の服、服と靴の拡大、糸巻きの運び方・両手持ち・糸を引く手元は指示どおり。",
+    "char-tsumugi-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで持ち物を使う動きは本人の糸巻き。シルエットも結びかけの髪とふぞろいの裾で本人と分かる。糸の端が隣の人物に近い。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
