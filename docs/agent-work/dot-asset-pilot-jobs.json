@@ -5120,6 +5120,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-ren-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-ren-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2231269,
+            "sha256": "81be82a81f898e57a947451d665d767a0a4c4f9ae1afa01e2e58a6c4456ad59b"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "81be82a81f898e57a947451d665d767a0a4c4f9ae1afa01e2e58a6c4456ad59b"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
