@@ -4475,6 +4475,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kuroori-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kuroori-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2149761,
+            "sha256": "21ab801dd2b0da446d7cda8cea1e21b3b1d96f598305971360329711a68ff311"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1491,
+              1055
+            ],
+            "pngSha256": "21ab801dd2b0da446d7cda8cea1e21b3b1d96f598305971360329711a68ff311"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
