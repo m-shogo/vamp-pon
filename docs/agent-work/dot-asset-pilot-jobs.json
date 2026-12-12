@@ -4647,6 +4647,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kasumi-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kasumi-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2506277,
+            "sha256": "5df3be5ccabe24984bfd35f9fb4b320e6eee8747b34feb3d3b3efcc5427b5e5e"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "5df3be5ccabe24984bfd35f9fb4b320e6eee8747b34feb3d3b3efcc5427b5e5e"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
