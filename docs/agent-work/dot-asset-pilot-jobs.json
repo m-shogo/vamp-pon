@@ -4819,6 +4819,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-toki-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-toki-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2539025,
+            "sha256": "7ed4f25bb58bca23e1ebe739a7e3b422df0e27f15352f5e3620effe5cd83c69a"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "7ed4f25bb58bca23e1ebe739a7e3b422df0e27f15352f5e3620effe5cd83c69a"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
