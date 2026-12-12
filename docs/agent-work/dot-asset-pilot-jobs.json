@@ -4561,6 +4561,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kaname-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kaname-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2537522,
+            "sha256": "619b7b72b7a314a1e47a5f74ce64fd353468c2c809af60c8d5934a4184a22938"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "619b7b72b7a314a1e47a5f74ce64fd353468c2c809af60c8d5934a4184a22938"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
