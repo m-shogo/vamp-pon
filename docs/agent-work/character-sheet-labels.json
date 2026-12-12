@@ -774,7 +774,8 @@
     "char-kaname-design-sheet-03-costume-equipment-material v01": "服と靴の拡大、腕帯の運び方・両手持ち・締める手元は指示どおり。腰帯の垂れは正面と背面で揃うが本人の右腰になった。腕は筋肉寄り。",
     "char-kaname-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで持ち物を使う動きは本人の腕帯。腕と肩の筋肉が大きく、ボディビルダー寄りの体になった。",
     "char-kasumi-design-sheet-02-face-expression-acting v01": "5つの向き、正面のほくろとイヤーカフの側は正しく、顔の作り・髪・リボンは10の顔で同じ。右側の横顔にもほくろとイヤーカフが出た。",
-    "char-kasumi-design-sheet-03-costume-equipment-material v01": "縁のぼける霧の緑の衣、背面のリボン、消し道具の運び方・両手持ち・消す手元は指示どおり。消し道具は石か石けんに見え、光が読めない。"
+    "char-kasumi-design-sheet-03-costume-equipment-material v01": "縁のぼける霧の緑の衣、背面のリボン、消し道具の運び方・両手持ち・消す手元は指示どおり。消し道具は石か石けんに見え、光が読めない。",
+    "char-kasumi-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで持ち物を使う動きは本人の消し道具。シルエットもリボンの長い髪と揺れる裾で本人と分かる。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
