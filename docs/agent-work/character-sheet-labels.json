@@ -777,7 +777,8 @@
     "char-kasumi-design-sheet-03-costume-equipment-material v01": "縁のぼける霧の緑の衣、背面のリボン、消し道具の運び方・両手持ち・消す手元は指示どおり。消し道具は石か石けんに見え、光が読めない。",
     "char-kasumi-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで持ち物を使う動きは本人の消し道具。シルエットもリボンの長い髪と揺れる裾で本人と分かる。",
     "char-toki-design-sheet-02-face-expression-acting v01": "5つの向きと細長い顔・左右対称の目・分けた髪は10の顔で同じ。眼鏡は無く、表情も描き分けられる。外衣はくすんだ灰緑。",
-    "char-toki-design-sheet-03-costume-equipment-material v01": "格子の外衣、服と靴の拡大、夜の定規の運び方・両手持ち・目盛りをたどる手元は指示どおり。下げ帯は背面で見えず、横向きで側が揺れる。"
+    "char-toki-design-sheet-03-costume-equipment-material v01": "格子の外衣、服と靴の拡大、夜の定規の運び方・両手持ち・目盛りをたどる手元は指示どおり。下げ帯は背面で見えず、横向きで側が揺れる。",
+    "char-toki-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで持ち物を使う動きは本人の夜の定規。休む姿は座らず中腰。シルエットは一般的な長い外衣の形に近い。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
