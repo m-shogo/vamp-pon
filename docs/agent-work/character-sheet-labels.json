@@ -769,7 +769,8 @@
     "char-nemu-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで休む姿は座る。持ち物を使う動きは本人の日記で、シルエットも寝ぐせの髪と重ね裾で本人と分かる。",
     "char-kuroori-design-sheet-02-face-expression-acting v01": "5つの向きと右耳の耳飾りの側は正しく、ひし形の顔・角ばった髪・眉の傷が見える。表情も描き分けられる。傷の側は横顔で揺れる。",
     "char-kuroori-design-sheet-03-costume-equipment-material v01": "三角の重なりの長い衣、服と靴の拡大、黒い折り紙の運び方・両手持ち・広げる手元は指示どおり。折り目の縁の光は見えない。",
-    "char-kuroori-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで休む姿は座る。持ち物を使う動きは本人の黒い折り紙で、シルエットも角ばった髪と裾で本人と分かる。"
+    "char-kuroori-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで休む姿は座る。持ち物を使う動きは本人の黒い折り紙で、シルエットも角ばった髪と裾で本人と分かる。",
+    "char-kaname-design-sheet-02-face-expression-acting v01": "5つの向き、両耳の耳飾り、眉の傷の側が揃い、角丸の顔・太い眉・上着は10の顔で同じ。表情も描き分けられる。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
