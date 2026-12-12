@@ -5034,6 +5034,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-ren-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-ren-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2621205,
+            "sha256": "7bfe279026a0254b7f180587fdceeaf28b28006b579fa68f2d2ed0f6f2be6f1d"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "7bfe279026a0254b7f180587fdceeaf28b28006b579fa68f2d2ed0f6f2be6f1d"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
