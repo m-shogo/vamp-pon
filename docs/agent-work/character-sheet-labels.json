@@ -782,7 +782,8 @@
     "char-tsumugi-design-sheet-02-face-expression-acting v01": "5つの向きと右側の糸の耳飾りの側は正しく、垂れた目・結びかけの髪は10の顔で同じ。迷いの顔など表情も描き分けられる。結びひもの側は揺れる。",
     "char-tsumugi-design-sheet-03-costume-equipment-material v01": "背面の結びひもと袖の左右が正しい。仮縫いの縫い目の服、服と靴の拡大、糸巻きの運び方・両手持ち・糸を引く手元は指示どおり。",
     "char-tsumugi-design-sheet-04-silhouette-motion-derivation v01": "下段はちょうど6つで持ち物を使う動きは本人の糸巻き。シルエットも結びかけの髪とふぞろいの裾で本人と分かる。糸の端が隣の人物に近い。",
-    "char-ren-design-sheet-02-face-expression-acting v01": "5つの向きと、右肩の留め具・左肩の鎖の側はすべて正しい。片目を細めて比べる顔など表情も描き分けられる。こめかみの一房の側は揺れる。"
+    "char-ren-design-sheet-02-face-expression-acting v01": "5つの向きと、右肩の留め具・左肩の鎖の側はすべて正しい。片目を細めて比べる顔など表情も描き分けられる。こめかみの一房の側は揺れる。",
+    "char-ren-design-sheet-03-costume-equipment-material v01": "背面の鎖と留め具の左右が正しい。服・ポケット・靴の拡大、レンズの灯りの運び方・両手持ち・焦点を合わせる手元は指示どおり。灯りの光は読みにくい。"
   },
   "canonicalSheet01": {
     "asa": "docs/agent-work/originals/yorunoshirube-char-asa-design-sheet-01-identity-turnaround-v01.png",
