@@ -4991,6 +4991,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-tsumugi-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-tsumugi-design-sheet-04-silhouette-motion-derivation-v01.png",
+            "sizeBytes": 2211683,
+            "sha256": "bbcbf04de35216980ffb9da9fa65752d5bba05e7b35413f3e93e5839c9b16623"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "bbcbf04de35216980ffb9da9fa65752d5bba05e7b35413f3e93e5839c9b16623"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
