@@ -4776,6 +4776,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-toki-design-sheet-02-face-expression-acting-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-toki-design-sheet-02-face-expression-acting-v01.png",
+            "sizeBytes": 2351249,
+            "sha256": "6f172d94d2db6043ef3833248272cec6559317a4cd82d7c8711a818819dfb0ae"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "6f172d94d2db6043ef3833248272cec6559317a4cd82d7c8711a818819dfb0ae"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
