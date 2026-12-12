@@ -4690,6 +4690,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kasumi-design-sheet-03-costume-equipment-material-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kasumi-design-sheet-03-costume-equipment-material-v01.png",
+            "sizeBytes": 2456321,
+            "sha256": "39848d3900c2412b3cae9324d2c78c14bce31726f52a0d6a33dec3b0d86cccd5"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1448,
+              1086
+            ],
+            "pngSha256": "39848d3900c2412b3cae9324d2c78c14bce31726f52a0d6a33dec3b0d86cccd5"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
