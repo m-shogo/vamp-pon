@@ -5214,6 +5214,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-yui-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-yui-game-idle-right-v01.png",
+            "sizeBytes": 514232,
+            "sha256": "9b952d4853c14ca7462222d5bc67d3c645e756be88e8a0267ebfa9603a368877"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "9b952d4853c14ca7462222d5bc67d3c645e756be88e8a0267ebfa9603a368877"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
