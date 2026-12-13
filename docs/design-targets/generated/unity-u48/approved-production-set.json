@@ -42,7 +42,8 @@
       "candidateSourcePath": "unity/VampPonUnity/Assets/_Project/Art/Candidates/U48/BatchA/enemy-onbu/enemy-onbu-c-sprout-mist.png",
       "candidateSourceSha256": "1b5fe597999802f66e980d850d24822a2e2f0af2e65a972d680baa655a2d9c2f",
       "productionPath": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/enemy-onbu.png",
-      "productionSha256": "1b5fe597999802f66e980d850d24822a2e2f0af2e65a972d680baa655a2d9c2f",
+      "productionSha256": "e82a28be644049f1a4aa38abcfbddd8f191def409eecef977e62de8604bec313",
+      "humanOverride": "docs/design-targets/generated/unity-u48/human-production-overrides.json#enemy-onbu",
       "productionGuid": "8a238654260a576ea95d9013829280c2",
       "candidateGuid": "0bbb3846f9244134a24b26b4d93bb5d9",
       "importContract": {
@@ -69,7 +70,7 @@
       "candidateSourcePath": "unity/VampPonUnity/Assets/_Project/Art/Candidates/U48/BatchA/stage1-background/stage1-background-c-night-street.png",
       "candidateSourceSha256": "b07e10ab845f6e342dee06f81cbbf22a50a8ce3ea8f89a79ce810f57d4ac1c17",
       "productionPath": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/stage1-background.png",
-      "productionSha256": "e98a6e27e06792f23f0e7fbc888292222616faf2fc1f283d09a1434844ea56fe",
+      "productionSha256": "ec4bac2312ada883a29c96229bb5f1b69f29be7c151da9ca5785cd415d5d6aa3",
       "humanOverride": "docs/design-targets/generated/unity-u48/human-production-overrides.json#stage1-background",
       "productionGuid": "09a8aa1dee5f527282b79c3e2c3e7821",
       "candidateGuid": "8609971eda803b7ff707aeb7c06bbaa5",
@@ -97,7 +98,8 @@
       "candidateSourcePath": "unity/VampPonUnity/Assets/_Project/Art/Candidates/U48/BatchA/exp-pickup/exp-pickup-b-paper-fragment.png",
       "candidateSourceSha256": "b00ff1f545b028bfbffad81f34e6a08dea96a080daba5e8925a239c07581d196",
       "productionPath": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/pickup-exp.png",
-      "productionSha256": "b00ff1f545b028bfbffad81f34e6a08dea96a080daba5e8925a239c07581d196",
+      "productionSha256": "aebe59cda75c026bb5627b4ef133e34cf068adb3cac912d2f2a56cddc5802882",
+      "humanOverride": "docs/design-targets/generated/unity-u48/human-production-overrides.json#pickup-exp",
       "productionGuid": "fee555f2da5a59148170336f1ee788ef",
       "candidateGuid": "686e2b82b0ab5c6f08b3852fb86933ad",
       "importContract": {

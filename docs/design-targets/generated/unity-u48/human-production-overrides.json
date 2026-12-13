@@ -4,18 +4,84 @@
   "overrides": [
     {
       "assetGroup": "stage1-background",
-      "decidedAt": "2026-12-07",
+      "decidedAt": "2026-12-13",
       "decidedBy": "Human",
-      "decisionText": "stage1-background の本番背景を ヨルノシルベ候補 v11 の比較画像に差し替える。",
-      "scope": "右上の試験範囲（x241–318, y91–188 の画素）だけが v11 の地面。ほかの画素は差し替え前の本番背景と同じ。",
+      "decisionText": "採用：2026-12-08 生成した候補はすべて採用扱い。差し替え：2026-12-13「Unityへのまとめて差し替えに進みますか？」に「進める」。",
+      "scope": "背景全体（390×844）を v13 に替える。2×2 の粒に加工済み。地面の明るさだけを差し替え前の本番に合わせた。v11 の部分差し替えは v13 で上書きされる。",
       "supersededCandidateId": "stage1-background-c-night-street",
       "supersededProductionSha256": "b07e10ab845f6e342dee06f81cbbf22a50a8ce3ea8f89a79ce810f57d4ac1c17",
-      "sourcePath": "docs/design-targets/generated/unity-u48/human-overrides/stage1-background-v11.png",
-      "sourceSha256": "e98a6e27e06792f23f0e7fbc888292222616faf2fc1f283d09a1434844ea56fe",
-      "originalPath": "docs/agent-work/originals/yorunoshirube-stage1-background-v11.png",
-      "originalSha256": "062d6a7fbde450c03266fef8f8323206a1166d21357ad20e4a45b8ae632ee419",
-      "workTableRef": "docs/agent-work/dot-asset-pilot-jobs.json#adoptedCandidate",
+      "sourcePath": "docs/design-targets/generated/unity-u48/human-overrides/stage1-background-v13-ground-matched.png",
+      "sourceSha256": "ec4bac2312ada883a29c96229bb5f1b69f29be7c151da9ca5785cd415d5d6aa3",
+      "originalPath": "docs/agent-work/originals/yorunoshirube-stage1-background-v13.png",
+      "originalSha256": "673fdfbbfa7b7d350468832680d0d8d3a03dd082d6fa39e0d2078261abcb654f",
+      "workTableRef": "docs/agent-work/dot-asset-pilot-jobs.json#stage1-background",
       "productionGuidPreserved": "09a8aa1dee5f527282b79c3e2c3e7821",
+      "importSettingsPreserved": true,
+      "previousOverride": {
+        "assetGroup": "stage1-background",
+        "decidedAt": "2026-12-07",
+        "decidedBy": "Human",
+        "decisionText": "stage1-background の本番背景を ヨルノシルベ候補 v11 の比較画像に差し替える。",
+        "scope": "右上の試験範囲（x241–318, y91–188 の画素）だけが v11 の地面。ほかの画素は差し替え前の本番背景と同じ。",
+        "supersededCandidateId": "stage1-background-c-night-street",
+        "supersededProductionSha256": "b07e10ab845f6e342dee06f81cbbf22a50a8ce3ea8f89a79ce810f57d4ac1c17",
+        "sourcePath": "docs/design-targets/generated/unity-u48/human-overrides/stage1-background-v11.png",
+        "sourceSha256": "e98a6e27e06792f23f0e7fbc888292222616faf2fc1f283d09a1434844ea56fe",
+        "originalPath": "docs/agent-work/originals/yorunoshirube-stage1-background-v11.png",
+        "originalSha256": "062d6a7fbde450c03266fef8f8323206a1166d21357ad20e4a45b8ae632ee419",
+        "workTableRef": "docs/agent-work/dot-asset-pilot-jobs.json#adoptedCandidate",
+        "productionGuidPreserved": "09a8aa1dee5f527282b79c3e2c3e7821",
+        "importSettingsPreserved": true
+      },
+      "adjustment": {
+        "by": "Claude",
+        "reason": "v13 のままだと地面の輝度の中央値が 0.0150 で、黒いオンブの体（0.0122）との明るさの比が 1.25 から 1.05 に落ち、輪郭が沈む。画面は見分けやすさを先にする決まり（GAME_DESIGN_INVENTORY.md 2章）に合わせた。この調整そのものは Human の確認待ち。",
+        "method": "線形RGBに g = 1 + (0.0278/0.0150 - 1) × max(0, 1 - L/0.25) を掛ける（L は相対輝度）。明るい所ほど変えない。粒は 2×2 のまま。",
+        "inputSha256": "2edbe54c71047b9553acb3752734b01ffb5104ebd8c383bf11e0cd449c5fa898",
+        "measuredAfter": {
+          "groundMedianLuminance": 0.0268,
+          "onbuContrast": 1.23
+        }
+      }
+    },
+    {
+      "assetGroup": "enemy-onbu",
+      "decidedAt": "2026-12-13",
+      "decidedBy": "Human",
+      "decisionText": "採用：2026-12-08 生成した候補はすべて採用扱い。差し替え：2026-12-13「Unityへのまとめて差し替えに進みますか？」に「進める」。",
+      "scope": "移動アニメの4コマ目（x540 y180 の180pxセル、v02）と6コマ目（x900 y180、v03）だけ。ほかの46コマの画素は差し替え前と同じ。",
+      "supersededCandidateId": "enemy-onbu-c-sprout-mist",
+      "supersededProductionSha256": "1b5fe597999802f66e980d850d24822a2e2f0af2e65a972d680baa655a2d9c2f",
+      "sourcePath": "docs/design-targets/generated/unity-u48/human-overrides/enemy-onbu-v02-v03.png",
+      "sourceSha256": "e82a28be644049f1a4aa38abcfbddd8f191def409eecef977e62de8604bec313",
+      "originals": [
+        {
+          "path": "docs/agent-work/originals/yorunoshirube-enemy-onbu-v02.png",
+          "sha256": "d02ce61aa6a8b7cad4cd413313d0f1d241c341aec88fd265c737382760b4954a"
+        },
+        {
+          "path": "docs/agent-work/originals/yorunoshirube-enemy-onbu-v03.png",
+          "sha256": "ceae873fd5cfcd3b776e475c84ad9aab833915c2d0fa17ef213d92baea8f7168"
+        }
+      ],
+      "workTableRef": "docs/agent-work/dot-asset-pilot-jobs.json#enemy-onbu",
+      "productionGuidPreserved": "8a238654260a576ea95d9013829280c2",
+      "importSettingsPreserved": true
+    },
+    {
+      "assetGroup": "pickup-exp",
+      "decidedAt": "2026-12-13",
+      "decidedBy": "Human",
+      "decisionText": "採用：2026-12-08 生成した候補はすべて採用扱い。差し替え：2026-12-13「Unityへのまとめて差し替えに進みますか？」に「進める」。",
+      "scope": "180×180 の全体を v03 に替える。2×2 の粒、二値の縁、3色に加工済み。",
+      "supersededCandidateId": "exp-pickup-b-paper-fragment",
+      "supersededProductionSha256": "b00ff1f545b028bfbffad81f34e6a08dea96a080daba5e8925a239c07581d196",
+      "sourcePath": "docs/design-targets/generated/unity-u48/human-overrides/pickup-exp-v03.png",
+      "sourceSha256": "aebe59cda75c026bb5627b4ef133e34cf068adb3cac912d2f2a56cddc5802882",
+      "originalPath": "docs/agent-work/originals/yorunoshirube-pickup-exp-v03.png",
+      "originalSha256": "f53706f092aec101e050b9f0614d6d7d1d04ca253297c9d9a4be8ec9c5d3e2da",
+      "workTableRef": "docs/agent-work/dot-asset-pilot-jobs.json#pickup-exp",
+      "productionGuidPreserved": "fee555f2da5a59148170336f1ee788ef",
       "importSettingsPreserved": true
     }
   ]

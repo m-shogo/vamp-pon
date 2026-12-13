@@ -84,13 +84,13 @@
 
 | 種類 | 数 | 要る絵 | 正本 | 今の状態 |
 | --- | --- | --- | --- | --- |
-| 戦闘背景（390×844） | 20 | 背景、多重スクロールの層、サムネイル、床の模様 | `src/game/data/stageProductionDatabase.ts`、`docs/149-stage-visual-bible.md` | Stage1「忘れられた夜道」だけ本番（U48）。v12 の候補あり。ほかは未着手 |
+| 戦闘背景（390×844） | 20 | 背景、多重スクロールの層、サムネイル、床の模様 | `src/game/data/stageProductionDatabase.ts`、`docs/149-stage-visual-bible.md` | Stage1「忘れられた夜道」だけ本番（U48、2026-12-13 に v13 へ差し替え。外周の小物は今の背景寸法ではほとんど画面の外）。ほかは未着手 |
 
 ### 3.4 戦いの道具と効果
 
 | 種類 | 数 | 正本 | 今の状態 |
 | --- | --- | --- | --- |
-| アイテム（アイコン、カード、拾得物、進化、枠） | 105×5 | `src/game/data/itemAssetProductionDatabase.ts` | 経験値の拾得物（pickup-exp）は本番。v03 の候補あり。回復は本番の仮素材 |
+| アイテム（アイコン、カード、拾得物、進化、枠） | 105×5 | `src/game/data/itemAssetProductionDatabase.ts` | 経験値の拾得物（pickup-exp）は v03 を本番に反映済み（2026-12-13）。回復は本番の仮素材 |
 | 基本の武器 | 24（採用16・現行8、保留4） | `docs/title1-content-master-integrity-v1.md` | 弾は仮素材1種が本番。武器ごとの生成契約は未確認 |
 | 戦闘アイテム | 18 | 同上 | 未確認 |
 | 変化（進化） | 38（採用29、保留9） | 同上 | 演出の生成契約は未確認 |
