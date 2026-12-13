@@ -479,7 +479,7 @@
             "overrideRecord": "docs/design-targets/generated/unity-u48/human-production-overrides.json#stage1-background",
             "verification": "docs/design-targets/generated/unity-u48/production-verification/live-captures/stage1-background/"
           },
-          "runtimeObservation": "2026-12-13 iPhone 18 Pro シミュレーターの撮影で確認。地面とオンブの体の明るさの比は 1.44 → 1.41。背景は 8.8×12.4 に引き伸ばされ、動かないカメラ（縦 10.8）には中央の幅およそ57%・高さ87%だけが映る。外周に描いた店・傘立て・巾着・ランタンは標準の画面（390×844）ではほとんど見えない。U1Stage1SceneBootstrap.cs の背景寸法が原因で、v11 以前から同じ。"
+          "runtimeObservation": "2026-12-13 iPhone 18 Pro シミュレーターの撮影で確認。地面とオンブの体の明るさの比は 1.44 → 1.41。背景は 8.8×12.4 に引き伸ばされ、動かないカメラ（縦 10.8）には中央の幅およそ57%・高さ87%だけが映る。外周に描いた店・傘立て・巾着・ランタンは標準の画面（390×844）ではほとんど見えない。U1Stage1SceneBootstrap.cs の背景寸法が原因で、v11 以前から同じ。 → 同日、背景を縦横比のまま画面に合わせる形（StageBackgroundCameraFit.cs）へ直し、光の位置も絵のランタンに移した。撮影で店・傘立て・ランタンが見えることを確認。右下の巾着は下のHUDにほぼ隠れる。"
         },
         "state": "revise",
         "referenceImage": {

@@ -58,6 +58,8 @@ namespace VampPon.UnitySpike.Runtime
 
     public sealed class U3CameraImpulseController : MonoBehaviour
     {
+        public const float MaxStrength = 0.12f;
+
         private GameFeelConfig config;
         private Transform target;
         private Vector3 basePosition;
@@ -87,7 +89,7 @@ namespace VampPon.UnitySpike.Runtime
 
             duration = Mathf.Max(0.01f, config.impulseDuration);
             remaining = duration;
-            strength = Mathf.Min(0.12f, config.impulseStrength);
+            strength = Mathf.Min(MaxStrength, config.impulseStrength);
             direction = impulseDirection.sqrMagnitude > 0.0001f ? impulseDirection.normalized : Random.insideUnitCircle.normalized;
             TriggerCount++;
         }
