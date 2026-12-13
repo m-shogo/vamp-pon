@@ -65,6 +65,18 @@ export function briefConsistencyError(brief, labels) {
   const where = `${brief.id} ${brief.version}`;
   if (brief.kind !== MASTER_TYPE || !/^(char|enemy)-/.test(brief.id)) return null;
   if (!labels?.styleAnchor || !labels?.canonicalSheet01) return `${where}: ${SHEET_LABELS} has no styleAnchor or canonicalSheet01.`;
+  // In-game sprites are 3 heads tall (Human 2026-12-13); only the design sheets keep the undeformed style.
+  const game = /^char-([a-z]+)-game-/.exec(brief.id)?.[1];
+  if (game) {
+    if (!labels.gameStyleAnchor || !brief.brief.includes(labels.gameStyleAnchor)) return `${where}: a game sprite brief must name the game style (${labels.gameStyleAnchor}).`;
+    const sheet = labels.canonicalSheet01[game];
+    if (!sheet) return `${where}: ${game} has no canonical design sheet 01 yet; make sheet 01 first.`;
+    // The first frame follows sheet 01; later frames may follow that person's own game frames.
+    if (brief.reference !== sheet && !brief.reference?.startsWith(`docs/agent-work/originals/yorunoshirube-char-${game}-game-`)) {
+      return `${where}: attach the canonical design sheet 01 (${sheet}) or a game frame of ${game}.`;
+    }
+    return null;
+  }
   if (!brief.brief.includes(labels.styleAnchor)) return `${where}: the brief must name the locked style (${labels.styleAnchor}).`;
   if (brief.brief.includes('デフォルメ')) return `${where}: the locked style is not deformed (Human 2026-12-08).`;
   const person = /^char-([a-z]+)-/.exec(brief.id)?.[1];

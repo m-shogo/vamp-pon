@@ -810,5 +810,6 @@
     "ren": "docs/agent-work/originals/yorunoshirube-char-ren-design-sheet-01-identity-turnaround-v01.png"
   },
   "styleAnchor": "紙の絵本のような",
+  "gameStyleAnchor": "3頭身のドット絵",
   "purposeOfCanonical": "canonicalSheet01 はその人の絵柄の正本（Human 2026-12-08）。キャラクターのシート2以降とゲーム用の絵は、これを参照に付けないと承認の PR を作らない（image-brief-queue.mjs の briefConsistencyError）。styleAnchor は、キャラクターと敵の master の指示に必ず入れる画風の言葉。"
 }
