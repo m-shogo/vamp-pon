@@ -7,11 +7,11 @@
       "decidedAt": "2026-12-13",
       "decidedBy": "Human",
       "decisionText": "採用：2026-12-08 生成した候補はすべて採用扱い。差し替え：2026-12-13「Unityへのまとめて差し替えに進みますか？」に「進める」。",
-      "scope": "背景全体（390×844）を v13 に替える。2×2 の粒に加工済み。v11 の部分差し替えは v13 で上書きされる。",
+      "scope": "背景全体（390×844）を v13 に替える。2×2 の粒に加工済み。地面の明るさだけを差し替え前の本番に合わせた。v11 の部分差し替えは v13 で上書きされる。",
       "supersededCandidateId": "stage1-background-c-night-street",
       "supersededProductionSha256": "b07e10ab845f6e342dee06f81cbbf22a50a8ce3ea8f89a79ce810f57d4ac1c17",
-      "sourcePath": "docs/design-targets/generated/unity-u48/human-overrides/stage1-background-v13.png",
-      "sourceSha256": "2edbe54c71047b9553acb3752734b01ffb5104ebd8c383bf11e0cd449c5fa898",
+      "sourcePath": "docs/design-targets/generated/unity-u48/human-overrides/stage1-background-v13-ground-matched.png",
+      "sourceSha256": "ec4bac2312ada883a29c96229bb5f1b69f29be7c151da9ca5785cd415d5d6aa3",
       "originalPath": "docs/agent-work/originals/yorunoshirube-stage1-background-v13.png",
       "originalSha256": "673fdfbbfa7b7d350468832680d0d8d3a03dd082d6fa39e0d2078261abcb654f",
       "workTableRef": "docs/agent-work/dot-asset-pilot-jobs.json#stage1-background",
@@ -32,6 +32,16 @@
         "workTableRef": "docs/agent-work/dot-asset-pilot-jobs.json#adoptedCandidate",
         "productionGuidPreserved": "09a8aa1dee5f527282b79c3e2c3e7821",
         "importSettingsPreserved": true
+      },
+      "adjustment": {
+        "by": "Claude",
+        "reason": "v13 のままだと地面の輝度の中央値が 0.0150 で、黒いオンブの体（0.0122）との明るさの比が 1.25 から 1.05 に落ち、輪郭が沈む。画面は見分けやすさを先にする決まり（GAME_DESIGN_INVENTORY.md 2章）に合わせた。この調整そのものは Human の確認待ち。",
+        "method": "線形RGBに g = 1 + (0.0278/0.0150 - 1) × max(0, 1 - L/0.25) を掛ける（L は相対輝度）。明るい所ほど変えない。粒は 2×2 のまま。",
+        "inputSha256": "2edbe54c71047b9553acb3752734b01ffb5104ebd8c383bf11e0cd449c5fa898",
+        "measuredAfter": {
+          "groundMedianLuminance": 0.0268,
+          "onbuContrast": 1.23
+        }
       }
     },
     {

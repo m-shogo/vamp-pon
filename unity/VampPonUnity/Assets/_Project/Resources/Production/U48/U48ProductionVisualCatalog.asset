@@ -199,7 +199,7 @@ MonoBehaviour:
     - {fileID: -345690309, guid: 88806a2d42f354c582d11578d77f276a, type: 3}
   - assetGroup: stage1-background
     productionPath: unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/stage1-background.png
-    productionSha256: 2edbe54c71047b9553acb3752734b01ffb5104ebd8c383bf11e0cd449c5fa898
+    productionSha256: ec4bac2312ada883a29c96229bb5f1b69f29be7c151da9ca5785cd415d5d6aa3
     primary: {fileID: 21300000, guid: 09a8aa1dee5f527282b79c3e2c3e7821, type: 3}
     sprites:
     - {fileID: 21300000, guid: 09a8aa1dee5f527282b79c3e2c3e7821, type: 3}
