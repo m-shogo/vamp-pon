@@ -36,6 +36,22 @@
         "暗い地面で弾・回復と区別できる"
       ],
       "progress": {
+        "adoptedCandidate": {
+          "versions": [
+            "v03"
+          ],
+          "decidedAt": "2026-12-13",
+          "decidedBy": "Human",
+          "scope": "180×180 の全体を v03 に替える。2×2 の粒、二値の縁、3色に加工済み。",
+          "productionReplacement": {
+            "status": "DONE",
+            "doneAt": "2026-12-13",
+            "productionPath": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/pickup-exp.png",
+            "productionSha256": "aebe59cda75c026bb5627b4ef133e34cf068adb3cac912d2f2a56cddc5802882",
+            "overrideRecord": "docs/design-targets/generated/unity-u48/human-production-overrides.json#pickup-exp",
+            "verification": "docs/design-targets/generated/unity-u48/production-verification/live-captures/pickup-exp/"
+          }
+        },
         "candidateV03": {
           "version": "v03",
           "storage": {
@@ -261,6 +277,24 @@
         "固定セルとフレーム時間を維持する"
       ],
       "progress": {
+        "adoptedCandidate": {
+          "versions": [
+            "v02",
+            "v03"
+          ],
+          "decidedAt": "2026-12-13",
+          "decidedBy": "Human",
+          "scope": "移動アニメの4コマ目（x540 y180 の180pxセル、v02）と6コマ目（x900 y180、v03）だけ。ほかの46コマの画素は差し替え前と同じ。",
+          "productionReplacement": {
+            "status": "DONE",
+            "doneAt": "2026-12-13",
+            "productionPath": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/enemy-onbu.png",
+            "productionSha256": "e82a28be644049f1a4aa38abcfbddd8f191def409eecef977e62de8604bec313",
+            "overrideRecord": "docs/design-targets/generated/unity-u48/human-production-overrides.json#enemy-onbu",
+            "verification": "docs/design-targets/generated/unity-u48/production-verification/live-captures/enemy-onbu/"
+          },
+          "runtimeObservation": "移動の2コマ目（芽が離れている）は未着手。6コマ目は隣のコマより少し紫で平ら。動かしたときのちらつきは未確認（撮影は静止画）。"
+        },
         "state": "revise",
         "firstReview": {
           "reviewedAt": "2026-12-08",
@@ -430,6 +464,23 @@
         "縦画面で切れる箇所を確認する"
       ],
       "progress": {
+        "adoptedCandidate": {
+          "versions": [
+            "v13"
+          ],
+          "decidedAt": "2026-12-13",
+          "decidedBy": "Human",
+          "scope": "背景全体（390×844）を v13 に替える。2×2 の粒に加工済み。地面の明るさだけを差し替え前の本番に合わせた。v11 の部分差し替えは v13 で上書きされる。",
+          "productionReplacement": {
+            "status": "DONE",
+            "doneAt": "2026-12-13",
+            "productionPath": "unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/stage1-background.png",
+            "productionSha256": "ec4bac2312ada883a29c96229bb5f1b69f29be7c151da9ca5785cd415d5d6aa3",
+            "overrideRecord": "docs/design-targets/generated/unity-u48/human-production-overrides.json#stage1-background",
+            "verification": "docs/design-targets/generated/unity-u48/production-verification/live-captures/stage1-background/"
+          },
+          "runtimeObservation": "2026-12-13 iPhone 18 Pro シミュレーターの撮影で確認。地面とオンブの体の明るさの比は 1.44 → 1.41。背景は 8.8×12.4 に引き伸ばされ、動かないカメラ（縦 10.8）には中央の幅およそ57%・高さ87%だけが映る。外周に描いた店・傘立て・巾着・ランタンは標準の画面（390×844）ではほとんど見えない。U1Stage1SceneBootstrap.cs の背景寸法が原因で、v11 以前から同じ。"
+        },
         "state": "revise",
         "referenceImage": {
           "provider": "google-drive",
@@ -750,7 +801,7 @@
           "runtimeReadability": "NO_CLEAR_GAIN_IN_FIXED_COMPARISON",
           "decision": "2026-12-07 Humanが採用を決定（「v11を採用」）。採用は右上の試験領域に合成した比較画像（processing.pngSha256）としての採用。本番素材の差し替えはこの作業表の対象外で、別工程で行う。"
         },
-        "adoptedCandidate": {
+        "previousAdoptedCandidate": {
           "version": "v11",
           "decidedAt": "2026-12-07",
           "decidedBy": "Human",
