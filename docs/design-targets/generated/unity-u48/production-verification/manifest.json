@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceHead": "e9d4b6a35fbcae3591a4abeee6d593ac93c34ac4",
-  "generatedAtUtc": "2026-12-13T12:44:40.243056Z",
+  "sourceHead": "667e7b312895fefff04d6eb8ba0b1ce1f5458e55",
+  "generatedAtUtc": "2026-12-13T13:18:40.074152Z",
   "verificationBuild": "production-catalog-with-smoke-capture-bridge",
   "previewDefineEnabled": false,
   "assetGroupCount": 46,
@@ -236,7 +236,7 @@
         "high-density"
       ],
       "screenshotPath": "docs/design-targets/generated/unity-u48/production-verification/live-captures/stage1-background/screenshots/stage1-background--compact--production.png",
-      "screenshotSha256": "cb4b9497ba97d4aaec8340bd05af445381bf153e9aa2777b4a35c3439ca7d63d",
+      "screenshotSha256": "dfbf95da8a992f0dfe75cd09f175be888ced6884a15d9a72ff86be626bd77079",
       "runtimeResultPath": "docs/design-targets/generated/unity-u48/production-verification/live-captures/stage1-background/results/stage1-background--compact--production.json",
       "runtimeResultSha256": "4753fb479f3035e4248dcf6c5bb6830de98931b76622160281c011debeae0486",
       "candidateSourcePath": "unity/VampPonUnity/Assets/_Project/Art/Candidates/U48/BatchA/stage1-background/stage1-background-c-night-street.png",
@@ -271,7 +271,7 @@
         "high-density"
       ],
       "screenshotPath": "docs/design-targets/generated/unity-u48/production-verification/live-captures/stage1-background/screenshots/stage1-background--large--production.png",
-      "screenshotSha256": "94a0b4b37760f6f4798834deae5e4169434bd32e110fb5ca6aa998c5440b47ef",
+      "screenshotSha256": "70d70ae4a11c243b8b037be2d663e61015d8d118e37ddb90bda9d6f9b97419c7",
       "runtimeResultPath": "docs/design-targets/generated/unity-u48/production-verification/live-captures/stage1-background/results/stage1-background--large--production.json",
       "runtimeResultSha256": "60160d4fe3255dc9aa4d61d17e17dee7dddd8c622e627a7800b7427cfba98b00",
       "candidateSourcePath": "unity/VampPonUnity/Assets/_Project/Art/Candidates/U48/BatchA/stage1-background/stage1-background-c-night-street.png",
@@ -306,7 +306,7 @@
         "high-density"
       ],
       "screenshotPath": "docs/design-targets/generated/unity-u48/production-verification/live-captures/stage1-background/screenshots/stage1-background--standard--production.png",
-      "screenshotSha256": "0a280820e43d64df941095e0629e2dd0b1a40d4ab239df99c14376c6049f1ab2",
+      "screenshotSha256": "877e80771fd920dc951c8947d1b6f41d79c7c2e6f5efc6de668a4e05c58c2818",
       "runtimeResultPath": "docs/design-targets/generated/unity-u48/production-verification/live-captures/stage1-background/results/stage1-background--standard--production.json",
       "runtimeResultSha256": "38cc9d6b512c981d0e00a8171c10b3dc0826fa76702997719bc3800bdc9d96db",
       "candidateSourcePath": "unity/VampPonUnity/Assets/_Project/Art/Candidates/U48/BatchA/stage1-background/stage1-background-c-night-street.png",

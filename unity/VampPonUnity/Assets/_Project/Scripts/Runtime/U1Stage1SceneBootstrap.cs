@@ -171,9 +171,9 @@ namespace VampPon.UnitySpike.Runtime
             var spriteRenderer = background.AddComponent<SpriteRenderer>();
             spriteRenderer.sprite = U48ProductionVisualCatalog.LoadRequired().SpriteFor("stage1-background");
             spriteRenderer.drawMode = SpriteDrawMode.Sliced;
-            spriteRenderer.size = new Vector2(8.8f, 12.4f);
             spriteRenderer.sortingOrder = -100;
             background.transform.position = new Vector3(0f, 0f, 8f);
+            background.AddComponent<StageBackgroundCameraFit>().Initialize(Camera.main);
         }
 
         private static void CreateLanternGlow()
@@ -182,7 +182,8 @@ namespace VampPon.UnitySpike.Runtime
             var spriteRenderer = glow.AddComponent<SpriteRenderer>();
             spriteRenderer.sprite = ProceduralSpriteFactory.CreateRadialSprite(160, new Color(1f, 0.62f, 0.22f, 0.52f));
             spriteRenderer.sortingOrder = -20;
-            glow.transform.position = new Vector3(2.4f, 2.9f, 0f);
+            // stage1-background の左上に描かれたランタン（画像の x9 y120）の位置。
+            glow.transform.position = new Vector3(-2.43f, 3.95f, 0f);
             glow.transform.localScale = new Vector3(2.4f, 2.4f, 1f);
         }
 
