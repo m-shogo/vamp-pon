@@ -5472,6 +5472,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-ritsu-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-ritsu-game-idle-right-v01.png",
+            "sizeBytes": 639662,
+            "sha256": "0baac5eae5329c7643e53c0c22fb3fc871d1a026897edd88e529061bbc29dac8"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "0baac5eae5329c7643e53c0c22fb3fc871d1a026897edd88e529061bbc29dac8"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
