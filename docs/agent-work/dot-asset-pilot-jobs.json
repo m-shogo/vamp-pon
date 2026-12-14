@@ -5515,6 +5515,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-koyori-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-koyori-game-idle-right-v01.png",
+            "sizeBytes": 943543,
+            "sha256": "0d233f6fd2b0ddf5ba6f6b37b04aaea9924d90a67f7eb1797a04ce5b76fa5c38"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "0d233f6fd2b0ddf5ba6f6b37b04aaea9924d90a67f7eb1797a04ce5b76fa5c38"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
