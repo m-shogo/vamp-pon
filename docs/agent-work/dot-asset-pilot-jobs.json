@@ -5386,6 +5386,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-tomori-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-tomori-game-idle-right-v01.png",
+            "sizeBytes": 900361,
+            "sha256": "87df6a6dcb523a0681995e925bcde73b9c4a7cc74c166e361046b2a2831c7f63"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "87df6a6dcb523a0681995e925bcde73b9c4a7cc74c166e361046b2a2831c7f63"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
