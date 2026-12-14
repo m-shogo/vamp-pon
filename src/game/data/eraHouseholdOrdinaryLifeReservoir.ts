@@ -9,7 +9,8 @@ export type EraHouseholdLensId =
 export const ERA_HOUSEHOLD_ORDINARY_LIFE_RULES = {
   authority: 'docs/era-household-ordinary-life-reservoir-v1.md',
   status: 'AUTHOR_RESERVOIR_NON_CANON',
-  eraCountRequired: 5,
+  characterEntryCountRequired: 5,
+  eraCountRequired: 4,
   lensCountPerEraRequired: 6,
   sceneSeedsPerLensRequired: 4,
   totalSceneSeedCountRequired: 120,
@@ -44,7 +45,7 @@ export const ERA_HOUSEHOLD_LENS_IDS: readonly EraHouseholdLensId[] = [
 export const ERA_HOUSEHOLD_ORDINARY_LIFE_INDEX = [
   {
     characterId: 'tomori',
-    eraCode: 'POSTWAR_RECOVERY_SCARCITY_JAPAN',
+    eraCode: 'HIGH_GROWTH_1960S_FACTORY_RAIL_TOWN_JAPAN',
     lensSeeds: {
       CHILD: ['SCHOOL_RETURN_REPAIRED_BAG', 'SHARED_SNACK_DIVISION_GAME', 'REUSED_TOY_TRADE', 'BATH_FUEL_TURN_ORDER'],
       TEEN_YOUNG_ADULT: ['FIRST_WAGE_HOUSEHOLD_SHARE_ARGUMENT', 'MENDED_CLOTHES_STYLE_PRIDE', 'JOB_OR_TRAINING_MOVE_DISCUSSION', 'EVENING_STREET_STALL_MEETUP'],
@@ -56,7 +57,7 @@ export const ERA_HOUSEHOLD_ORDINARY_LIFE_INDEX = [
   },
   {
     characterId: 'michiru',
-    eraCode: 'LATE_HIGH_GROWTH_POLLUTION_ENERGY_TRANSITION_JAPAN',
+    eraCode: 'HIGH_GROWTH_1960S_FACTORY_RAIL_TOWN_JAPAN',
     lensSeeds: {
       CHILD: ['NEW_ROAD_BICYCLE_EXCITEMENT', 'PLAYGROUND_SMELL_COMPLAINT', 'APPLIANCE_BUTTON_CURIOSITY', 'OLD_PATH_TO_SCHOOL_SHORTCUT'],
       TEEN_YOUNG_ADULT: ['STATION_MEETUP_WITH_NO_MOBILE', 'FASHION_FROM_CITY_TRIP', 'FIRST_COMMUTE_ROUTE_ARGUMENT', 'MUSIC_VOLUME_AND_NEIGHBOR_NOISE'],
@@ -105,7 +106,8 @@ export const ERA_HOUSEHOLD_ORDINARY_LIFE_INDEX = [
 ] as const;
 
 export const eraHouseholdOrdinaryLifeSummary = {
-  eraCount: ERA_HOUSEHOLD_ORDINARY_LIFE_INDEX.length,
+  characterEntryCount: ERA_HOUSEHOLD_ORDINARY_LIFE_INDEX.length,
+  eraCount: new Set(ERA_HOUSEHOLD_ORDINARY_LIFE_INDEX.map((entry) => entry.eraCode)).size,
   uniqueCharacterCount: new Set(ERA_HOUSEHOLD_ORDINARY_LIFE_INDEX.map((entry) => entry.characterId)).size,
   uniqueEraCount: new Set(ERA_HOUSEHOLD_ORDINARY_LIFE_INDEX.map((entry) => entry.eraCode)).size,
   lensCountPerEra: ERA_HOUSEHOLD_LENS_IDS.length,

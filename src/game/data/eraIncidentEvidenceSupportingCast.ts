@@ -32,9 +32,12 @@ export type EraIncidentSupportRole =
 
 export const ERA_INCIDENT_EVIDENCE_CAST = [
   {
-    incidentId: 'ERA-INC-TOMORI-01',
+    incidentId: 'ERA-INC-60S-01',
     core5LeadId: 'tomori',
     realityLead: { characterId: 'tomori', role: 'REALITY_ERA_LEAD' as EraIncidentSupportRole, exactRealityRoleFrozen: false },
+    coRealityLeads: [
+      { characterId: 'michiru', role: 'REALITY_ERA_LEAD' as EraIncidentSupportRole, exactRealityRoleFrozen: false },
+    ] as const,
     current21Support: [
       { characterId: 'ritsu', role: 'DREAM_ARGUMENT_COUNTERPOINT' as EraIncidentSupportRole, function: 'FAIR_DISTRIBUTION_AND_HOUSEHOLD_DUTY', relationshipHooks: ['ritsu-koyori', 'kaname-ritsu'] },
       { characterId: 'koyori', role: 'DREAM_CHILD_LENS' as EraIncidentSupportRole, function: 'CHILD_QUESTIONS_HOUSEHOLD_COUNT_VS_LIVED_HOME', relationshipHooks: ['ritsu-koyori', 'sen-koyori'] },
@@ -43,24 +46,6 @@ export const ERA_INCIDENT_EVIDENCE_CAST = [
       { characterId: 'tsumugi', role: 'DREAM_EVIDENCE_INTERPRETER' as EraIncidentSupportRole, function: 'REPAIR_TRACE_WITHOUT_BLOOD_PROOF', relationshipHooks: ['tomori-tsumugi', 'shiro-tsumugi', 'hana-tsumugi'] },
       { characterId: 'shiro', role: 'DREAM_EVIDENCE_INTERPRETER' as EraIncidentSupportRole, function: 'PRESERVE_BLANK_AND_CORRECTED_RECORD', relationshipHooks: ['sen-shiro', 'shiro-tsumugi', 'hana-shiro'] },
       { characterId: 'yui', role: 'DREAM_CROSS_ERA_INTERPRETER' as EraIncidentSupportRole, function: 'UNRECORDED_NOT_NONEXISTENT_TO_UNVERIFIED_NOT_FALSE', relationshipHooks: ['yui-tomori'] },
-    ] as const,
-    future15Support: [
-      { characterId: 'renji', role: 'FUTURE_SERIES_CANDIDATE' as EraIncidentSupportRole, function: 'CRAFT_AND_MENTOR_LEGACY' },
-      { characterId: 'touma', role: 'FUTURE_SERIES_CANDIDATE' as EraIncidentSupportRole, function: 'CRAFT_INHERITANCE_WITHOUT_GENETIC_DESTINY' },
-      { characterId: 'hiyori', role: 'FUTURE_SERIES_CANDIDATE' as EraIncidentSupportRole, function: 'HOUSEHOLD_SOCIAL_RECOGNITION' },
-    ] as const,
-    evidence: {
-      official: ['E-TOMORI-O1_DISTRIBUTION_LEDGER_REVISION', 'E-TOMORI-O2_PROVISIONAL_OR_DENIED_SLIP', 'E-TOMORI-O3_EXCEPTION_INSTRUCTION'] as const,
-      witness: ['E-TOMORI-W1_CHILD_SCHOOL_MEAL_HOUSEHOLD_MISMATCH', 'E-TOMORI-W2_CLERK_EXCEPTION_MEMO', 'E-TOMORI-W3_HOUSEHOLD_NEIGHBOR_STATEMENT'] as const,
-      physicalOrDigital: ['E-TOMORI-P1_CORRECTED_HOUSEHOLD_PAGE', 'E-TOMORI-P2_TEMPORARY_RESIDENCE_NOTE', 'E-TOMORI-P3_REPAIR_TAG_OR_REUSED_OBJECT'] as const,
-      laterInterpretation: ['E-TOMORI-L1_SHIRO_BLANK_ENTRY', 'E-TOMORI-L2_YUI_RECORD_VISIBILITY_ECHO', 'E-TOMORI-L3_LANTERN_HISTORY_SEPARATE_NON_BLOOD_CHAIN'] as const,
-    },
-  },
-  {
-    incidentId: 'ERA-INC-MICHIRU-01',
-    core5LeadId: 'michiru',
-    realityLead: { characterId: 'michiru', role: 'REALITY_ERA_LEAD' as EraIncidentSupportRole, exactRealityRoleFrozen: false },
-    current21Support: [
       { characterId: 'gen', role: 'OBJECT_OR_PLACE_LEGACY' as EraIncidentSupportRole, function: 'OLD_ROUTE_MEMORY_WITHOUT_OLD_EQUALS_BETTER', relationshipHooks: ['gen-michiru', 'gen-toki'] },
       { characterId: 'toki', role: 'DREAM_ARGUMENT_COUNTERPOINT' as EraIncidentSupportRole, function: 'MEASUREMENT_FLOW_AND_MISSING_METRICS', relationshipHooks: ['michiru-toki', 'gen-toki', 'ren-toki'] },
       { characterId: 'nemu', role: 'DREAM_RESPONDER' as EraIncidentSupportRole, function: 'CARE_RECOVERY_HEALTH_AND_NOISE', relationshipHooks: ['nemu-toki', 'madoka-nemu'] },
@@ -69,14 +54,17 @@ export const ERA_INCIDENT_EVIDENCE_CAST = [
       { characterId: 'tobari', role: 'DREAM_RESPONDER' as EraIncidentSupportRole, function: 'GATE_TRANSIT_AND_RETURN_ACCESS', relationshipHooks: ['yubi-tobari', 'nagi-tobari'] },
     ] as const,
     future15Support: [
+      { characterId: 'renji', role: 'FUTURE_SERIES_CANDIDATE' as EraIncidentSupportRole, function: 'CRAFT_AND_MENTOR_LEGACY' },
+      { characterId: 'touma', role: 'FUTURE_SERIES_CANDIDATE' as EraIncidentSupportRole, function: 'CRAFT_INHERITANCE_WITHOUT_GENETIC_DESTINY' },
+      { characterId: 'hiyori', role: 'FUTURE_SERIES_CANDIDATE' as EraIncidentSupportRole, function: 'HOUSEHOLD_SOCIAL_RECOGNITION' },
       { characterId: 'amane', role: 'FUTURE_SERIES_CANDIDATE' as EraIncidentSupportRole, function: 'ACCESSIBILITY_AS_ROUTE_DESIGN_NOT_TRAGEDY' },
       { characterId: 'maki', role: 'FUTURE_SERIES_CANDIDATE' as EraIncidentSupportRole, function: 'FAST_DECISION_AND_WHAT_COUNTS_AS_INPUT' },
     ] as const,
     evidence: {
-      official: ['E-MICHIRU-O1_MASTER_PLAN_MAP', 'E-MICHIRU-O2_TRAFFIC_TRAVEL_TIME_COUNT', 'E-MICHIRU-O3_TEMPORARY_ENERGY_CLOSURE_MEMO'] as const,
-      witness: ['E-MICHIRU-W1_SCHOOL_ROUTE_PARENT_NOTE', 'E-MICHIRU-W2_DRIVER_OR_NURSE_ACCESS_RECORD', 'E-MICHIRU-W3_SHOP_OR_RESIDENT_ROUTE_TESTIMONY'] as const,
-      physicalOrDigital: ['E-MICHIRU-P1_BEFORE_AFTER_MAPS', 'E-MICHIRU-P2_REMOVED_STOP_NOTICE', 'E-MICHIRU-P3_MEASUREMENT_SHEET_WITH_BLANK_LOCAL_FIELDS'] as const,
-      laterInterpretation: ['E-MICHIRU-L1_GEN_OLD_ROUTE_MEMORY', 'E-MICHIRU-L2_TOKI_MEASUREMENT_COUNTERPOINT', 'E-MICHIRU-L3_MULTI_ERA_MAP_REVISION_CHAIN'] as const,
+      official: ['E-60S-O1_PER_POST_STOP_RECORD', 'E-60S-O2_NEIGHBOR_LINE_NOTICE_RULE_REVISION', 'E-60S-O3_SIGNAL_EQUIPMENT_IMPROVEMENT_MEMO'] as const,
+      witness: ['E-60S-W1_FACTORY_WORKER_ESCAPE_ROUTE_ACCOUNT', 'E-60S-W2_STATION_OR_SIGNAL_STAFF_STATEMENT', 'E-60S-W3_NEIGHBORHOOD_RESIDENT_STATEMENT'] as const,
+      physicalOrDigital: ['E-60S-P1_BEFORE_AFTER_ROUTE_MAP', 'E-60S-P2_HAND_SIGNAL_OR_LANTERN_NOTE', 'E-60S-P3_REPAIR_TAG_OR_REUSED_OBJECT'] as const,
+      laterInterpretation: ['E-TOMORI-L1_SHIRO_BLANK_ENTRY', 'E-60S-L2_TELL_THE_NEIGHBOR_RULE_ECHO', 'E-TOMORI-L3_LANTERN_HISTORY_SEPARATE_NON_BLOOD_CHAIN'] as const,
     },
   },
   {
@@ -170,8 +158,14 @@ export const FUTURE15_INCIDENT_SUPPORT_IDS = [
   'hiyori', 'serika', 'chloe', 'renji', 'touma', 'kuu', 'yomo', 'noa', 'rum', 'maki', 'suzu', 'io', 'kai', 'nao', 'amane',
 ] as const;
 
+const realityLeadIds = ERA_INCIDENT_EVIDENCE_CAST.flatMap((incident) => [
+  incident.realityLead.characterId,
+  ...('coRealityLeads' in incident ? incident.coRealityLeads.map((lead) => lead.characterId) : []),
+]);
+
 const castIds = ERA_INCIDENT_EVIDENCE_CAST.flatMap((incident) => [
   incident.realityLead.characterId,
+  ...('coRealityLeads' in incident ? incident.coRealityLeads.map((lead) => lead.characterId) : []),
   ...incident.current21Support.map((entry) => entry.characterId),
 ]);
 const futureIds = ERA_INCIDENT_EVIDENCE_CAST.flatMap((incident) => incident.future15Support.map((entry) => entry.characterId));
@@ -184,8 +178,8 @@ const evidenceIds = ERA_INCIDENT_EVIDENCE_CAST.flatMap((incident) => [
 
 export const eraIncidentEvidenceSupportingCastSummary = {
   incidentCount: ERA_INCIDENT_EVIDENCE_CAST.length,
-  namedRealityLeadCount: ERA_INCIDENT_EVIDENCE_CAST.length,
-  uniqueRealityLeadCount: new Set(ERA_INCIDENT_EVIDENCE_CAST.map((incident) => incident.realityLead.characterId)).size,
+  namedRealityLeadCount: realityLeadIds.length,
+  uniqueRealityLeadCount: new Set(realityLeadIds).size,
   current21CoveredCount: new Set(castIds).size,
   future15CoveredCount: new Set(futureIds).size,
   evidenceIdCount: evidenceIds.length,

@@ -14,8 +14,7 @@ export const STORY_WORLD_MASTER_SOURCE = {
   era: {
     sameEraRequired: false,
     currentLaneSeeds: [
-      'POSTWAR_RECOVERY_SCARCITY_JAPAN',
-      'LATE_HIGH_GROWTH_POLLUTION_ENERGY_TRANSITION_JAPAN',
+      'HIGH_GROWTH_1960S_FACTORY_RAIL_TOWN_JAPAN',
       'POST_BUBBLE_EARLY_MOBILE_INTERNET_JAPAN',
       'PRESENT_DAY_JAPAN',
       'FAR_FUTURE_HUMAN_ANDROID_ROBOT_AVATAR_SOCIETY',
@@ -25,7 +24,7 @@ export const STORY_WORLD_MASTER_SOURCE = {
     exactDecadesAreExamplesNotAuthority: true,
     explicitTimeTagsWeakInDream: true,
     core5DistinctRealityEraRequired: true,
-    core5DistinctEraCount: 5,
+    core5DistinctEraCount: 4,
     core5CharacterIds: ['yui', 'asa', 'nagi', 'michiru', 'tomori'] as const,
     core5EraAssignments: CORE5_ERA_ASSIGNMENTS,
     core5EraBandsCurrent: true,

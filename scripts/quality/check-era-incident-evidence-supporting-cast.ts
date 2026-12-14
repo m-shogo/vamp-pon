@@ -65,7 +65,7 @@ assert(!ERA_INCIDENT_SUPPORT_RULES.evidenceRoleEqualsCombatBoss, 'evidence role 
 assert(!ERA_INCIDENT_SUPPORT_RULES.wholeCastMayShareOneRealityIncidentSite, 'whole cast may not share one Reality incident site');
 assert(!ERA_INCIDENT_SUPPORT_RULES.runtimeAutoPromotionAllowed, 'evidence/cast matrix may not auto-promote runtime');
 
-assert(eraIncidentEvidenceSupportingCastSummary.incidentCount === 5, 'evidence/cast source must cover five major incidents');
+assert(eraIncidentEvidenceSupportingCastSummary.incidentCount === 4, 'evidence/cast source must cover four major incidents (Human 2026-12-14)');
 assert(eraIncidentEvidenceSupportingCastSummary.namedRealityLeadCount === 5, 'evidence/cast source must contain five named Reality leads');
 assert(eraIncidentEvidenceSupportingCastSummary.uniqueRealityLeadCount === 5, 'Reality leads must be five unique characters');
 assert(eraIncidentEvidenceSupportingCastSummary.current21CoveredCount === 21, `Current21 incident coverage must be 21/21, got ${eraIncidentEvidenceSupportingCastSummary.current21CoveredCount}`);
@@ -87,7 +87,7 @@ for (const id of FUTURE15_INCIDENT_SUPPORT_IDS) {
 }
 assert(seasonArchitectureSummary.future15AutoPromotionCount === 0, 'Future15 support use must not promote roster');
 
-const expectedIncidentLeadById = new Map(ERA_MAJOR_INCIDENTS.map((incident) => [incident.id, incident.core5Id]));
+const expectedIncidentLeadById = new Map<string, string>(ERA_MAJOR_INCIDENTS.map((incident) => [incident.id, incident.core5Id]));
 for (const incident of ERA_INCIDENT_EVIDENCE_CAST) {
   assert(expectedIncidentLeadById.get(incident.incidentId) === incident.core5LeadId, `incident lead mismatch: ${incident.incidentId}`);
   assert(incident.realityLead.characterId === incident.core5LeadId, `named Reality lead must match Core5 lead: ${incident.incidentId}`);
@@ -117,17 +117,16 @@ const rootIds = new Set(CHARACTER_REALITY_ROOTS.map((entry) => entry.id));
 for (const id of CURRENT21_INCIDENT_SUPPORT_IDS) assert(rootIds.has(id), `Current21 support character missing Reality root: ${id}`);
 for (const id of FUTURE15_INCIDENT_SUPPORT_IDS) assert(rootIds.has(id), `Future15 support character missing Reality root: ${id}`);
 
-const tomori = ERA_INCIDENT_EVIDENCE_CAST.find((entry) => entry.incidentId === 'ERA-INC-TOMORI-01');
-const michiru = ERA_INCIDENT_EVIDENCE_CAST.find((entry) => entry.incidentId === 'ERA-INC-MICHIRU-01');
+const sixties = ERA_INCIDENT_EVIDENCE_CAST.find((entry) => entry.incidentId === 'ERA-INC-60S-01');
 const nagi = ERA_INCIDENT_EVIDENCE_CAST.find((entry) => entry.incidentId === 'ERA-INC-NAGI-01');
 const yui = ERA_INCIDENT_EVIDENCE_CAST.find((entry) => entry.incidentId === 'ERA-INC-YUI-01');
 const asa = ERA_INCIDENT_EVIDENCE_CAST.find((entry) => entry.incidentId === 'ERA-INC-ASA-01');
-assert(tomori?.realityLead.characterId === 'tomori', 'Tomori Reality lead drift');
-assert(michiru?.realityLead.characterId === 'michiru', 'Michiru Reality lead drift');
+assert(sixties?.realityLead.characterId === 'tomori', 'Tomori Reality lead drift');
+assert(sixties?.coRealityLeads.map((lead) => lead.characterId).join(',') === 'michiru', 'Michiru must be the co-lead of the shared 1960s incident');
 assert(nagi?.realityLead.characterId === 'nagi', 'Nagi Reality lead drift');
 assert(yui?.realityLead.characterId === 'yui', 'Yui Reality lead drift');
 assert(asa?.realityLead.characterId === 'asa', 'Asa Reality lead drift');
-assert(tomori?.evidence.laterInterpretation.includes('E-TOMORI-L3_LANTERN_HISTORY_SEPARATE_NON_BLOOD_CHAIN'), 'Tomori/Yui lantern must remain separate non-blood chain');
+assert(sixties?.evidence.laterInterpretation.includes('E-TOMORI-L3_LANTERN_HISTORY_SEPARATE_NON_BLOOD_CHAIN'), 'Tomori/Yui lantern must remain separate non-blood chain');
 assert(nagi?.evidence.laterInterpretation.includes('E-NAGI-L2_YUI_FAMILY_PHRASE_CLUE_ONLY'), 'Nagi/Yui lineage must remain clue-only in S1 evidence');
 assert(nagi?.evidence.laterInterpretation.includes('E-NAGI-L3_NO_FACE_OR_SURNAME_ONLY_BLOOD_CONFIRMATION'), 'face/surname alone may not confirm Nagi/Yui bloodline');
 assert(yui?.evidence.laterInterpretation.includes('E-YUI-L3_S1_LEGIBILITY_PATTERN_WITHOUT_MAIN_MYSTERY_ANSWER'), 'Yui S1 evidence may not answer Main Mystery');

@@ -31,10 +31,9 @@ v2に残っていた:
 
 Currentでは使用しない。
 
-Current Core5 Era bands:
+Current Core5 Era bands（2026-12-14 Human決定：時代は4つ。トモリとミチルは同じ60年代。上流は `docs/00-current-story-world-master.md` 0.2）:
 
-- `POSTWAR_RECOVERY_SCARCITY_JAPAN`
-- `LATE_HIGH_GROWTH_POLLUTION_ENERGY_TRANSITION_JAPAN`
+- `HIGH_GROWTH_1960S_FACTORY_RAIL_TOWN_JAPAN`（トモリ・ミチル）
 - `POST_BUBBLE_EARLY_MOBILE_INTERNET_JAPAN`
 - `PRESENT_DAY_JAPAN`
 - `FAR_FUTURE_HUMAN_ANDROID_ROBOT_AVATAR_SOCIETY`
@@ -95,12 +94,11 @@ combat Boss
 
 # 2. Current Core5 major incident overlay
 
-Exact incident names are still working titles / Candidate.
+Exact incident names are still working titles / Candidate. **事件は4つ**（2026-12-14 Human決定。60年代はトモリとミチルで1つ。案は `docs/four-era-incident-foreshadow-design-v1.md`）。元の5つの案（空欄世帯事件・一本線計画事件）は `docs/era-major-incident-family-lens-atlas-v1.md` に残る旧案で、Currentでは使わない。
 
 | Core5 | Current Era | Current major incident | Main failure |
 |---|---|---|---|
-| トモリ | `POSTWAR_RECOVERY_SCARCITY_JAPAN` | **空欄世帯事件** | recordに追いつかない生活者がdistribution eligibilityから落ちる |
-| ミチル | `LATE_HIGH_GROWTH_POLLUTION_ENERGY_TRANSITION_JAPAN` | **一本線計画事件** | priority route外のhealth / local accessがinvisible costになる |
+| トモリ・ミチル | `HIGH_GROWTH_1960S_FACTORY_RAIL_TOWN_JAPAN` | **隣の線路** | 自分の持ち場は止めたが、隣の線路へ知らせが届かない |
 | ナギ | `POST_BUBBLE_EARLY_MOBILE_INTERNET_JAPAN` | **安心共有名簿事件** | warning copyがcorrectionより速く残る |
 | ユイ | `PRESENT_DAY_JAPAN` | **消えたSOS事件** | unverifiedだが本物のSOSがtrusted attention surfaceから落ちる |
 | アサ | `FAR_FUTURE_HUMAN_ANDROID_ROBOT_AVATAR_SOCIETY` | **「一人分しか通らない」事件** | one valid continuityだけがfull person statusを持つ |
@@ -113,7 +111,7 @@ Machine source:
 
 `src/game/data/eraMajorIncidentFamilyLens.ts`
 
-These five are:
+These four are:
 
 - fictional
 - exact year Open
@@ -224,7 +222,7 @@ Character hooks:
 
 Important:
 
-> Michiru major incident `一本線計画事件`そのものではない。
+> 60年代の事件 `隣の線路`（旧案の一本線計画事件）そのものではない。
 > Later evidence / supporting mysteryとして接続可能。
 
 ---
@@ -300,7 +298,7 @@ Hooks:
 
 Current integration:
 
-- `一本線計画事件`のS1 evidence seedへ接続可能
+- `隣の線路`（旧案の一本線計画事件）のevidenceへ接続可能
 - Michiru ↔ Gen place lineageへ接続可能
 
 朔夜座ミチグレの「間違う道なら消す」思想へのObject evidence反証にも使える。
@@ -337,7 +335,7 @@ Theme:
 
 > 空白 = 無価値ではない。
 
-May echo Tomori `空欄世帯事件`, but:
+May echo 60s `隣の線路`（旧案のトモリ空欄世帯事件）, but:
 
 - archive preservation
 - scarce-goods eligibility
@@ -490,7 +488,7 @@ Use:
 
 Current major incident:
 
-> `空欄世帯事件`
+> `隣の線路`（旧案：空欄世帯事件。2026-12-14にミチルと統合）
 
 Do not reduce to:
 
@@ -509,7 +507,7 @@ Use:
 
 Current major incident:
 
-> `一本線計画事件`
+> `隣の線路`（旧案：一本線計画事件。2026-12-14にトモリと統合）
 
 Do not reduce to generic 1980s prosperity.
 
@@ -725,7 +723,7 @@ Theme:
 
 High-value next work:
 
-- five Era incident Stage placement
+- four Era incident Stage placement
 - direct Reality witnesses vs Dream responders
 - official record / witness / physical evidence sets
 - existing object lineage IDsへ接続
