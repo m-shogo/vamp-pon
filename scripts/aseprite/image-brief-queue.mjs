@@ -71,9 +71,13 @@ export function briefConsistencyError(brief, labels) {
     if (!labels.gameStyleAnchor || !brief.brief.includes(labels.gameStyleAnchor)) return `${where}: a game sprite brief must name the game style (${labels.gameStyleAnchor}).`;
     const sheet = labels.canonicalSheet01[game];
     if (!sheet) return `${where}: ${game} has no canonical design sheet 01 yet; make sheet 01 first.`;
-    // The first frame follows sheet 01; later frames may follow that person's own game frames.
-    if (brief.reference !== sheet && !brief.reference?.startsWith(`docs/agent-work/originals/yorunoshirube-char-${game}-game-`)) {
-      return `${where}: attach the canonical design sheet 01 (${sheet}) or a game frame of ${game}.`;
+    // The first frame follows one picture with the style sample (the current in-game Yui) beside
+    // sheet 01 of the person (compose-game-style-reference.lua); sheet 01 alone lost the cute look
+    // (Human 2026-12-14). Later frames may follow that person's own game frames.
+    const sample = `docs/agent-work/refs/yorunoshirube-char-${game}-game-reference.png`;
+    const yuiRecord = game === 'yui' && brief.reference === sheet; // Yui v01, made before the sample was decided
+    if (!yuiRecord && brief.reference !== sample && !brief.reference?.startsWith(`docs/agent-work/originals/yorunoshirube-char-${game}-game-`)) {
+      return `${where}: attach the game reference (${sample}) or a game frame of ${game}.`;
     }
     return null;
   }

@@ -461,7 +461,9 @@ describe('brief consistency with the locked style', () => {
     expect(briefConsistencyError({ id: 'enemy-onbu', version: 'v02', brief: 'コマ' }, labels)).toBeNull();
     const game = { ...labels, gameStyleAnchor: '3頭身のドット絵' };
     const sheet = 'docs/agent-work/originals/asa-01-v01.png';
-    expect(briefConsistencyError(brief('char-asa-game-idle-right', '3頭身のドット絵', sheet), game)).toBeNull();
+    const sample = 'docs/agent-work/refs/yorunoshirube-char-asa-game-reference.png';
+    expect(briefConsistencyError(brief('char-asa-game-idle-right', '3頭身のドット絵', sample), game)).toBeNull();
+    expect(briefConsistencyError(brief('char-asa-game-idle-right', '3頭身のドット絵', sheet), game)).toMatch(/game reference/);
     expect(briefConsistencyError(brief('char-asa-game-walk-right', '3頭身のドット絵', 'docs/agent-work/originals/yorunoshirube-char-asa-game-idle-right-v01.png'), game)).toBeNull();
     expect(briefConsistencyError(brief('char-asa-game-walk-right', '3頭身のドット絵', 'docs/agent-work/originals/yorunoshirube-char-yui-game-idle-right-v01.png'), game)).toMatch(/game frame of asa/);
     expect(briefConsistencyError(brief('char-asa-game-idle-right', '紙の絵本のような絵', sheet), game)).toMatch(/game style/);
