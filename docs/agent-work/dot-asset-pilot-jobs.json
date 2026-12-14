@@ -5343,6 +5343,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-michiru-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-michiru-game-idle-right-v01.png",
+            "sizeBytes": 1049781,
+            "sha256": "11d3a6398a7d1eb60e7582552577a720f7029a63c61355ed5eee462d3eea9d7f"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "11d3a6398a7d1eb60e7582552577a720f7029a63c61355ed5eee462d3eea9d7f"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
