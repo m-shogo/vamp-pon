@@ -5601,6 +5601,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-hana-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-hana-game-idle-right-v01.png",
+            "sizeBytes": 953597,
+            "sha256": "28c8dde04690000866db4c56afa8974edd22591d4a83090558c1a018c3242183"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "28c8dde04690000866db4c56afa8974edd22591d4a83090558c1a018c3242183"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
