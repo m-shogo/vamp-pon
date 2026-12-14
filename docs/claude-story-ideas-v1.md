@@ -4,7 +4,7 @@ Date: 2026-12-14
 上流: `00-current-story-world-master.md`、`s1-scene-and-clue-order-v1.md`、`high-school-family-clue-design-v1.md`。
 すべて案。人が選ぶまで正史にしない。かわいさと関係性を、いちばん強く出すための案を選んだ。
 
-# 1. 5つの事件を4つにする：4つにする（おすすめ）
+# 1. 5つの事件を4つにする：**4つにすると決定（Human 2026-12-14）**
 
 | 理由 | 内容 |
 |---|---|

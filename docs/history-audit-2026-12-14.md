@@ -32,7 +32,7 @@ Date: 2026-12-14
 | # | 古い記述 | 場所 | 新しい決定 | 重さ |
 |---|---|---|---|---|
 | 1 | Core5は5つの別の時代 | `core5-era-character-master-v1.md`（注記済み）、`era-incident-evidence-supporting-cast-matrix-v1.md`、`named-object-runtime-connection-core5-stage1-2026-07-29.md`、`world-human-decision-queue-v1.md`、正本の2・4・21章 | 時代は4つ。トモリとミチルが同じ60年代 | ◎ |
-| 2 | 5つのEra大事件（トモリ・ミチル・ナギ・ユイ・アサに1つずつ） | `era-major-incident-family-lens-atlas-v1.md`、`src/game/data/eraMajorIncidentFamilyLens.ts`、`eraIncidentEvidenceSupportingCast.ts`、`sakuyazaEraIncidentStance.ts` | 4つの事件。60年代は2人で1つ | ◎ |
+| 2 | 5つのEra大事件（トモリ・ミチル・ナギ・ユイ・アサに1つずつ）。**4つにすると決定済み（Human 2026-12-14）。データとテストの修正は未実施** | `era-major-incident-family-lens-atlas-v1.md`、`src/game/data/eraMajorIncidentFamilyLens.ts`、`eraIncidentEvidenceSupportingCast.ts`、`sakuyazaEraIncidentStance.ts` | 4つの事件。60年代は2人で1つ | ◎ |
 | 3 | 事件の現実の当事者は、Core5本人だけ。ほかは夢の関与 | `era-incident-evidence-supporting-cast-matrix-v1.md` 0章 | 21人全員がプレイアブルで、同じ時代の人は事件の当事者 | ◎ |
 | 4 | 事件の解決は、事件の中や後（解決でResolution Waking） | 正本9・25章、`cross-era-lineage-memory-bible-v1.md` | 事件の前に目覚めて、現実で解決する | ○ |
 | 5 | 大人として扱う | `character-height-age-era-lineup-v1.md`、ユイの設定資料（`visual/core5-era-life-design-master-v1.md`、`data/visual/*` の `1990s_born_...` という名前） | 5人は17歳。ユイは2009年ごろ生まれ。データの名前は変えていない | ○ |
@@ -55,6 +55,23 @@ Date: 2026-12-14
 **1回目（注記）は2026-12-14に実施済み（Human承認）。** 注記を入れたのは、食い違い1〜3・5・7〜10の10文書（事件の証拠と脇役の表、5つの事件の資料、物の接続、決定の待ち行列、年齢の一覧、物語の本、群青残響録、S2・S3の海外、キャラクターの本、敵の資料）。2・3回目は未実施。
 
 （以下は元の案）
+
+## 3回目（データとテスト）の作業の範囲
+
+5つの事件を4つにするには、次を同時に直す。どれか1つだけ直すと、検査が落ちる。
+
+| 種類 | ファイル | 直すこと |
+|---|---|---|
+| データ | `src/game/data/core5EraCanon.ts` | トモリとミチルの時代を同じ60年代にする（今は別の時代のID） |
+| データ | `src/game/data/eraMajorIncidentFamilyLens.ts` | 事件を5つから4つへ。60年代は1つに統合。S1・S2の事件の割り当てを直す |
+| データ | `src/game/data/eraIncidentEvidenceSupportingCast.ts`、`sakuyazaEraIncidentStance.ts` | 事件の数と、事件IDの参照を直す |
+| データ | `src/game/data/eraHouseholdOrdinaryLifeReservoir.ts`、`storyWorldMasterSource.ts` | 時代IDを直す |
+| データ | `data/character-assets/manifests/visual-pre-game-fixed-master-rows.v1.json` | 時代IDを含む行がある。**絵の作業と関わるので、内容と検査（ハッシュ）を確認してから** |
+| 検査 | `scripts/quality/check-era-major-incidents.ts`、`check-era-incident-evidence-supporting-cast.ts`、`check-sakuyaza-era-incident-stance.ts`、`check-world-setting-expansion.ts`、`check-era-household-ordinary-life-reservoir.ts`、`check-story-temporal-map-read-model.ts` | 「5つ」「5/5」の確認を、4つに直す |
+| 文書 | `docs/world-historical-incident-ledger-v1.md` | 5つの事件名と時代IDの記述を、4つに直す |
+| 検査の設定 | `.github/workflows/era-major-incidents.yml` | 対象ファイルは変わらない。確認のみ |
+
+進め方：①時代IDと事件を設計どおりに決める（60年代の事件名は「隣の線路」）→ ②データ → ③検査 → ④文書 → ⑤すべての検査を実行。ハッシュで固定された文書とHeavy Designの `workflow-state.json` は触らない。
 
 食い違いを、軽い順に3回に分けて直す。
 
