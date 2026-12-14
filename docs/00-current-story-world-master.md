@@ -97,7 +97,7 @@ Status: `DECIDED`（事件の中身・人の分け方・年齢は案）
 
 設計と案：`four-era-incident-foreshadow-design-v1.md`。3作（2026・2027・2028年）の12事件とグッズ案：`twelve-incident-season-plan-and-merch-v1.md`。
 
-5人の主人公は、自分の時代の事件に**高校生のときに**巻き込まれた（Human 2026-12-14）。ユイの生まれ年との食い違いと、21人の家族の余白、推理できる伏線は `high-school-family-clue-design-v1.md`（案。ユイは2009年ごろ生まれに決定）。続編・海外版の型：`series-story-template-v1.md`。
+5人の主人公は、自分の時代の事件に**高校生のときに**巻き込まれた（Human 2026-12-14）。5人の傷と変わる現実は `core5-wound-to-reality-candidates-v1.md`（トモリB・ミチルA・ナギA・ユイA・アサAで決定）。S1の場面の並びは `s1-scene-and-clue-order-v1.md`（案）。ユイの生まれ年との食い違いと、21人の家族の余白、推理できる伏線は `high-school-family-clue-design-v1.md`（案。ユイは2009年ごろ生まれに決定）。続編・海外版の型：`series-story-template-v1.md`。
 
 この章は、2章・4章・21章と下流の文書にある「5つの時代」「トモリ＝戦後復興期」「ミチル＝高度成長末期〜70年代」「一人に一つの事件」より優先する。下流の文書は、事件の案が選ばれてから直す。トモリの「直す人」という役目は変えない。
 
