@@ -1,5 +1,7 @@
 # ヨルノシルベ Named Object Runtime Connection — Core5 / Stage1
 
+> **2026-12-14の更新注記：** Core5の時代は、5つの別の時代から**4つの時代**（トモリとミチルが60年代）に変わった。以下の「5つの時代」は前の版。上流は `00-current-story-world-master.md` 0.2章。
+
 Date: 2026-07-29  
 Status: **PARTIAL RUNTIME CONNECTION COMPLETE / STAGE1 DUAL-READ CONNECTED / ECONOMY CONCEPTS SEPARATED / FULL CURRENT21・SAVE・GLOBAL UI OPEN**
 

@@ -1,5 +1,7 @@
 # ヨルノシルベ — Era Major Incident × Family / Generation Lens Atlas v1
 
+> **2026-12-14の更新注記：** 事件は5つから**4つ**（60年代はトモリとミチルで1つ）になった。事件の流れと風刺の考え方は参考として残る。4つの事件の案は `four-era-incident-foreshadow-design-v1.md`。上流は `00-current-story-world-master.md` 0.2章。
+
 Date: 2026-08-11  
 Status: **CURRENT HIGH-VALUE INCIDENT DESIGN / WORKING NAMES CANDIDATE / EXACT PEOPLE-DATES-LOSSES OPEN**
 

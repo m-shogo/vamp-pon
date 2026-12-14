@@ -1,5 +1,7 @@
 # ヨルノシルベ — Height / Age / Era Lineup v4
 
+> **2026-12-14の更新注記：** 5人は事件のとき**高校生（夢では全員17歳）**になった。ユイは**2009年ごろ生まれ**に変更。以下の年齢の記述（若者寄り、exact age OPEN、1990年代生まれ）は前の版。上流は `00-current-story-world-master.md` と `high-school-family-clue-design-v1.md`。
+
 Date: 2026-08-11  
 Status: **P0 VISUAL PRODUCTION LINEUP / CORE5 ERA BANDS CURRENT / RELATIVE PROPORTIONS CANDIDATE**
 
