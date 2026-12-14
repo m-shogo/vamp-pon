@@ -5300,6 +5300,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-nagi-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-nagi-game-idle-right-v01.png",
+            "sizeBytes": 670301,
+            "sha256": "bc33e66168313ea4e72ae24d053c68bf0a21dfd61c981899975ddb43549955b5"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "bc33e66168313ea4e72ae24d053c68bf0a21dfd61c981899975ddb43549955b5"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
