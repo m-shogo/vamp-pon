@@ -5558,6 +5558,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-gen-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-gen-game-idle-right-v01.png",
+            "sizeBytes": 1034606,
+            "sha256": "73b5faa0533249c91242b1f52aa6d7271f4727694128da0ff439791c00018155"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "73b5faa0533249c91242b1f52aa6d7271f4727694128da0ff439791c00018155"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
