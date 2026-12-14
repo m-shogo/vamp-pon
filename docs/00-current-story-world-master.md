@@ -95,7 +95,7 @@ Status: `DECIDED`（事件の中身・人の分け方・年齢は案）
 - 最後に、年を重ねた過去の仲間が、現代の仲間と現実で会う。
 - 事件の解決後も、寝れば夢の世界の暮らしは続く。
 
-設計と案：`four-era-incident-foreshadow-design-v1.md`。続編・海外版の型：`series-story-template-v1.md`。
+設計と案：`four-era-incident-foreshadow-design-v1.md`。3作（2026・2027・2028年）の12事件とグッズ案：`twelve-incident-season-plan-and-merch-v1.md`。続編・海外版の型：`series-story-template-v1.md`。
 
 この章は、2章・4章・21章と下流の文書にある「5つの時代」「トモリ＝戦後復興期」「ミチル＝高度成長末期〜70年代」「一人に一つの事件」より優先する。下流の文書は、事件の案が選ばれてから直す。トモリの「直す人」という役目は変えない。
 
