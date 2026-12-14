@@ -1,5 +1,7 @@
 # ヨルノシルベ Character Book v1
 
+> **2026-12-14の更新注記：** 5人の主人公は17歳の高校生になった。**5人の間の恋愛は主軸にしない**（友情・仲間が軸）。以下の「恋愛は存在してよい」は、成人の人物の間の話として読む。上流は `high-school-family-clue-design-v1.md`。
+
 Date: 2026-07-28  
 Status: **ADOPTED STORY / CHARACTER / RELATIONSHIP REFERENCE**  
 Runtime boundary: this book does not make seed/reserve characters playable and does not promote visual assets.

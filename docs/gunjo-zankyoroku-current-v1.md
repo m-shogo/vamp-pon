@@ -1,5 +1,7 @@
 # ヨルノシルベ — 群青残響録 Current Definition v1
 
+> **2026-12-14の更新注記：** 時代は4つ（60年代・90年代・現代・2160年代）に決まった。以下の時代の例（1940年代系・1980年代系・2000年代系）は前の版。上流は `00-current-story-world-master.md` 0.2章。
+
 Date: 2026-08-11  
 Status: **CURRENT NAME / ROLE DEFINITION / MEMBERS OPEN**
 

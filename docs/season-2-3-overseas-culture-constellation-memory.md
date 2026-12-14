@@ -1,5 +1,7 @@
 # ヨルノシルベ — Overseas / Constellation Memory
 
+> **2026-12-14の更新注記：** S2・S3の地域は、国内の案（S2京浜、S3新宿）が出ている。海外は、国ごとの続編の型（`series-story-template-v1.md`）で作る。以下のS2〜3は海外を主舞台にする案は、この更新とあわせて読む。上流は `twelve-incident-season-plan-and-merch-v1.md`。
+
 Date: 2026-08-12  
 Status: **CURRENT USER-DIRECTED SERIES MEMORY / S1 FOREIGN CAST ALLOWED / OVERSEAS INCIDENTS LATER**
 

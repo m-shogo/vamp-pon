@@ -1,5 +1,7 @@
 # ヨルノシルベ — World Human Decision Queue v3
 
+> **2026-12-14の更新注記：** 時代は**60年代・90年代・現代・2160年代の4つ**に決まった（Human 2026-12-14）。以下の「1940年代系・1980年代系・2000年代系」などの時代の例と、5つの時代の前提は前の版。上流は `00-current-story-world-master.md` 0.2章。
+
 Date: 2026-08-11  
 Status: **HUMAN CONSULTATION ROUTER / MASTER-ALIGNED**
 

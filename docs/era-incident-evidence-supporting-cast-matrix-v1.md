@@ -1,5 +1,7 @@
 # ヨルノシルベ — Era Incident Evidence × Supporting Cast Matrix v1
 
+> **2026-12-14の更新注記：** 時代は4つ（60年代・90年代・現代・2160年代）になり、事件は4つ、**21人全員がプレイアブルで、同じ時代の人は事件の当事者**になった。下の「5つの事件」「現実の当事者はCore5本人だけ」は前の版。上流は `00-current-story-world-master.md` 0.2章、一覧は `history-audit-2026-12-14.md`。
+
 Date: 2026-08-11  
 Status: **CURRENT STORY DESIGN / SUPPORT ROLES DERIVED / DIRECT REALITY CAST KEPT MINIMAL / FUTURE15 NOT PROMOTED**
 

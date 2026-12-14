@@ -1,5 +1,7 @@
 # ヨルノシルベ Enemy / Kagemono Master
 
+> **2026-12-14の更新注記：** 事件は社会の仕組みを風刺したもので、主役はその世代の人たち。敵（朔夜座）が事件の戦闘役かは、未決定のまま。上流は `00-current-story-world-master.md` 0.2章、一覧は `history-audit-2026-12-14.md`。
+
 Date: 2026-07-29  
 Status: **CURRENT ENEMY ENTRYPOINT / CURRENT 48 IDENTITY + LEGACY MIGRATION MAP**
 
