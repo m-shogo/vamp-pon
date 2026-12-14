@@ -10,6 +10,8 @@ Status: **CURRENT CORE5 ERA AUTHORITY / RESEARCH-BACKED ERA BANDS / EXACT YEAR O
 
 ---
 
+> **2026-12-14：時代は4つ（60年代・90年代・現代・2160年代）に変わった。** 上流の0.2章と `four-era-incident-foreshadow-design-v1.md` を優先する。以下の5つのEra bandは前の版。
+
 # 1. Current research-backed assignment
 
 | Character | Current Reality Era band | 主要な時代pressure | Character Coreとの接続 |
