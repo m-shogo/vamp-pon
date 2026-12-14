@@ -6074,6 +6074,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-ren-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-ren-game-idle-right-v01.png",
+            "sizeBytes": 695572,
+            "sha256": "d6995f0f42cc0da9e7108540098809533ae01f1701f9baf8403b6ae24a6e9f50"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "d6995f0f42cc0da9e7108540098809533ae01f1701f9baf8403b6ae24a6e9f50"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
