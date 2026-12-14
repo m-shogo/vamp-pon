@@ -83,6 +83,23 @@
       "workTableRef": "docs/agent-work/dot-asset-pilot-jobs.json#pickup-exp",
       "productionGuidPreserved": "fee555f2da5a59148170336f1ee788ef",
       "importSettingsPreserved": true
+    },
+    {
+      "assetGroup": "player-yui",
+      "decidedAt": "2026-12-14",
+      "decidedBy": "Human",
+      "decisionText": "「ゆいも治してね」（2026-12-14）。今の雰囲気は変えない（「元の感じが良かった」2026-12-13）。",
+      "scope": "ゲームで使う14コマだけ。炎の穴埋め、髪とランタンの横の切り抜き残りの除去、足元の灰色の切れ端を薄い暗い影へ、紺の布を明るく。walk_l_01 はランタンが無いため walk_r_01 の左右反転に、hurt_r_00 と recoil_r_00 は左を向いていたため左右反転に替えた。ほかの34コマの画素は同じ。",
+      "supersededCandidateId": "player-yui-c-lantern-bag",
+      "supersededProductionSha256": "e7a84505cacf22b82f988a5bbf5e926775e69c3390af1a6f79dc978336fd11ca",
+      "sourcePath": "docs/design-targets/generated/unity-u48/human-overrides/player-yui-repaired.png",
+      "sourceSha256": "33b7ec7c02ad2a315468ca256b8bd3f20b034142be74c4f4319817e291060818",
+      "originalPath": "unity/VampPonUnity/Assets/_Project/Art/Candidates/U48/BatchA/player-yui/player-yui-c-lantern-bag.png",
+      "originalSha256": "e7a84505cacf22b82f988a5bbf5e926775e69c3390af1a6f79dc978336fd11ca",
+      "workTableRef": "docs/agent-work/GAME_DESIGN_INVENTORY.md",
+      "tool": "scripts/aseprite/fix-player-yui-cells.py",
+      "productionGuidPreserved": "88806a2d42f354c582d11578d77f276a",
+      "importSettingsPreserved": true
     }
   ]
 }

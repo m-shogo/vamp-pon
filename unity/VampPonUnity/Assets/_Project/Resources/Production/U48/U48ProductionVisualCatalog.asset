@@ -146,7 +146,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 5666aaad24bc507eb4e8824dfd5df316, type: 3}
   - assetGroup: player-yui
     productionPath: unity/VampPonUnity/Assets/_Project/Art/Production/U48/Gameplay/player-yui.png
-    productionSha256: e7a84505cacf22b82f988a5bbf5e926775e69c3390af1a6f79dc978336fd11ca
+    productionSha256: 33b7ec7c02ad2a315468ca256b8bd3f20b034142be74c4f4319817e291060818
     primary: {fileID: 627044611, guid: 88806a2d42f354c582d11578d77f276a, type: 3}
     sprites:
     - {fileID: 627044611, guid: 88806a2d42f354c582d11578d77f276a, type: 3}
