@@ -5257,6 +5257,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-asa-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-asa-game-idle-right-v01.png",
+            "sizeBytes": 1021844,
+            "sha256": "11a9ab89a3be7ec5441b2897ba4c8977a6d3cb6bcd3745f7ed251d01f4e956f4"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "11a9ab89a3be7ec5441b2897ba4c8977a6d3cb6bcd3745f7ed251d01f4e956f4"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
