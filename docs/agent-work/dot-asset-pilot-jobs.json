@@ -5816,6 +5816,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-nemu-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-nemu-game-idle-right-v01.png",
+            "sizeBytes": 1073708,
+            "sha256": "f6798ae08092ed097c60079d2550c828a00b1d2ae4b32c6ba0fa747868c78fea"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "f6798ae08092ed097c60079d2550c828a00b1d2ae4b32c6ba0fa747868c78fea"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
