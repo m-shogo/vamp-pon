@@ -5902,6 +5902,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kaname-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kaname-game-idle-right-v01.png",
+            "sizeBytes": 766602,
+            "sha256": "c2805811ae507d48f14a238498445471582215cdafb0ea067e11eb5be51f3f32"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "c2805811ae507d48f14a238498445471582215cdafb0ea067e11eb5be51f3f32"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
