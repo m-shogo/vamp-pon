@@ -97,7 +97,7 @@ Status: `DECIDED`（事件の中身・人の分け方・年齢は案）
 
 設計と案：`four-era-incident-foreshadow-design-v1.md`。3作（2026・2027・2028年）の12事件とグッズ案：`twelve-incident-season-plan-and-merch-v1.md`。
 
-5人の主人公は、自分の時代の事件に**高校生のときに**巻き込まれた（Human 2026-12-14）。ユイの生まれ年との食い違いと、21人の家族の余白、推理できる伏線は `high-school-family-clue-design-v1.md`（案。ユイの「1990年代生まれ」は人が決めるまで変えない）。続編・海外版の型：`series-story-template-v1.md`。
+5人の主人公は、自分の時代の事件に**高校生のときに**巻き込まれた（Human 2026-12-14）。ユイの生まれ年との食い違いと、21人の家族の余白、推理できる伏線は `high-school-family-clue-design-v1.md`（案。ユイは2009年ごろ生まれに決定）。続編・海外版の型：`series-story-template-v1.md`。
 
 この章は、2章・4章・21章と下流の文書にある「5つの時代」「トモリ＝戦後復興期」「ミチル＝高度成長末期〜70年代」「一人に一つの事件」より優先する。下流の文書は、事件の案が選ばれてから直す。トモリの「直す人」という役目は変えない。
 
@@ -153,7 +153,7 @@ Core5 distinct era count = 5 / 5
 | **トモリ** | **戦後復興・物資不足期** | scarcity / distribution / reconstruction / repair |
 | **ミチル** | **高度成長末期〜公害・石油危機の転換期** | development / pollution / urban planning / energy |
 | **ナギ** | **バブル崩壊後〜携帯Internet初期** | unstable employment / early network / privacy / identity exposure |
-| **ユイ** | **1990年代生まれ / 2026現代日本** | information excess / misinformation / algorithm / loneliness / analog→digital transition memory |
+| **ユイ** | **2009年ごろ生まれ / 2026現代日本**（前の版は1990年代生まれ） | information excess / misinformation / algorithm / loneliness / analog→digital transition memory |
 | **アサ** | **遠未来 Human / Android / Robot / Avatar共存社会** | personhood / body / copy / digital identity / ownership |
 
 ### Important
@@ -170,7 +170,7 @@ Core5 distinct era count = 5 / 5
 
 現在はExact decadeを先に固定せず、**その人物のCoreと最も噛み合う社会の転換期**をCurrent Era bandとして使う。
 
-例外として、**ユイは1990年代生まれがUSER-DECIDED**。Exact birth yearはOpenだが、birth decadeを再びOpenへ戻さない。
+例外として、**ユイは2009年ごろ生まれがUSER-DECIDED（2026-12-14。前の1990年代生まれを変更）**。Exact birth yearはOpenだが、birth decadeを再びOpenへ戻さない。
 
 ---
 
@@ -296,7 +296,7 @@ Current fictional-incident lane Candidate:
 
 Presentのalgorithm / deepfakeをこのEraの主題へ奪わない。
 
-## ユイ — 1990年代生まれ / 東京都荒川区の下町育ち / 2026現代日本
+## ユイ — 2009年ごろ生まれ（USER-DECIDED 2026-12-14） / 東京都荒川区の下町育ち / 2026現代日本
 
 Status: `USER-DECIDED / MASTER`
 
@@ -310,8 +310,9 @@ Status: `USER-DECIDED / MASTER`
 - **下町育ち**。
 - Exact neighborhood / nearest station / exact home addressはOpen。
 - 誕生日は既存の **11/07** を維持。
-- **1990年代生まれ**。Exact birth yearはOpen。
-- 2026年現在を生きる成人として扱う。
+- **2009年ごろ生まれ**（Human 2026-12-14、前の「1990年代生まれ」を変更）。Exact birth yearはOpen。
+- 2026年は**17歳（高校2年）**。高校生のときに現代の事件に巻き込まれる。ナギ（1998年に17歳、1981年ごろ生まれ）とは28歳差で、親子候補と年が合う。
+- 前の「1990年代生まれ」「アナログからデジタルへの移り変わりの記憶を持つ世代」の記述は、この変更より前の版。デジタルが生まれた時からある世代として読み直す（人が確認する）。
 - 「昭和レトロ好きだから下町」ではなく、古い生活の痕跡が残る場所で完全に現代を生きている人物。
 
 ### 世代として経験している変化
@@ -947,7 +948,7 @@ Party / food / alcohol / smoke break / joke等の日常反復を終盤の感情�
 
 AI単独でCanon化しない:
 
-- Core5 exact year / exact chronological age。ただし**ユイのbirth decade = 1990sはDECIDED**。
+- Core5 exact year / exact chronological age。ただし**ユイのbirth = 2009年ごろ（2026-12-14に1990sから変更）はDECIDED**。
 - ユイのexact neighborhood / nearest station / school / work / household。
 - ユイ以外のCore5 exact city / school / work / household。
 - S1で登場する外国籍 / 海外出生 / 海外育ちCharacterのexact country / city / nationality / family history。既存Characterの人生に接続して決める。
@@ -965,7 +966,7 @@ AI単独でCanon化しない:
 - final smoker identities / adult legality
 - each cross-form CharacterのDream bodyがなぜその形になるか。理由不要のDream logicも許可する。
 
-時代は0.2章の4つがCurrent（以下の5つは前の版）。ユイは`1990年代生まれ / 現代日本`までDECIDED、他のexact decade / yearはOpen。
+時代は0.2章の4つがCurrent（以下の5つは前の版）。ユイは`2009年ごろ生まれ / 現代日本`までDECIDED、他のexact decade / yearはOpen。
 
 ---
 
