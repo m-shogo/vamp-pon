@@ -5687,6 +5687,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-madoka-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-madoka-game-idle-right-v01.png",
+            "sizeBytes": 805730,
+            "sha256": "4bf093bd73305c4c9e0f23a58beab351d6a8ecb9742ef5b42998899cfd15cd6d"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "4bf093bd73305c4c9e0f23a58beab351d6a8ecb9742ef5b42998899cfd15cd6d"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
