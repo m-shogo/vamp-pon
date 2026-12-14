@@ -5945,6 +5945,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kasumi-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kasumi-game-idle-right-v01.png",
+            "sizeBytes": 744954,
+            "sha256": "fa7084b087ad83c0e5b01a4d247441bfe510e0eb1591f07f0885aaaa21085823"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "fa7084b087ad83c0e5b01a4d247441bfe510e0eb1591f07f0885aaaa21085823"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
