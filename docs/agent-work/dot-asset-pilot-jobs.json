@@ -5644,6 +5644,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-yubi-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-yubi-game-idle-right-v01.png",
+            "sizeBytes": 826843,
+            "sha256": "8a9ed789d2bfc82cf9cf0b9e676b8e1461506ad9c0c5be10a2c67cf062193f08"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "8a9ed789d2bfc82cf9cf0b9e676b8e1461506ad9c0c5be10a2c67cf062193f08"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
