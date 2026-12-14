@@ -287,7 +287,7 @@ Growth proof in daily life:
 
 ---
 
-# 5. ユイ — 1990年代生まれ / 2026現代日本 / 荒川区下町育ち
+# 5. ユイ — 1990年代生まれ（2026-12-14に2009年ごろ生まれへ変更。上流 `00-current-story-world-master.md`） / 2026現代日本 / 荒川区下町育ち
 
 ## 5.1 World / ordinary life
 
