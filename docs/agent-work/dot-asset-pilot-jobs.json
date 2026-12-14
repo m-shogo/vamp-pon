@@ -5730,6 +5730,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-shiro-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-shiro-game-idle-right-v01.png",
+            "sizeBytes": 646019,
+            "sha256": "3f1ad3367faa5eae110dcac80685b3242440a8242b64beffeda1f9ee32d5c9c7"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "3f1ad3367faa5eae110dcac80685b3242440a8242b64beffeda1f9ee32d5c9c7"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
