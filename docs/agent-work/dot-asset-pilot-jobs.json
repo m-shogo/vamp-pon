@@ -5429,6 +5429,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-sen-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-sen-game-idle-right-v01.png",
+            "sizeBytes": 847058,
+            "sha256": "77a858b8755ffbc0d22bfbc345d720475cd786cc9f7736bf3a58db619c62ebc3"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "77a858b8755ffbc0d22bfbc345d720475cd786cc9f7736bf3a58db619c62ebc3"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
