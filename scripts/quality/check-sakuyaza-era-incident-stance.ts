@@ -112,11 +112,11 @@ assert(!SAKUYAZA_ERA_INCIDENT_RULES.season2UsesSamePrimaryTeam && !SAKUYAZA_ERA_
 assert(!SAKUYAZA_ERA_INCIDENT_RULES.runtimeAutoPromotionAllowed, 'stance source cannot auto-promote runtime');
 
 assert(sakuyazaEraIncidentStanceSummary.seasonScope === 'S1', 'stance summary scope drift');
-assert(sakuyazaEraIncidentStanceSummary.incidentCount === 3, 'S1 Sakuyaza must cover 3 primary incident lanes');
+assert(sakuyazaEraIncidentStanceSummary.incidentCount === 4, 'S1 Sakuyaza must cover 4 incidents (Human 2026-12-14)');
 assert(sakuyazaEraIncidentStanceSummary.memberCount === 8 && sakuyazaEraIncidentStanceSummary.uniqueMemberCount === 8, 'stance source must retain all 8 members');
-assert(sakuyazaEraIncidentStanceSummary.totalStanceCount === 24, 'expected 8 x 3 = 24 S1 stance slots');
-assert(sakuyazaEraIncidentStanceSummary.incidentsWithAllEightStances === 3, 'all three S1 lanes need eight stance analyses');
-assert(sakuyazaEraIncidentStanceSummary.primaryIncidentPairCandidateCount === 3, 'S1 needs three primary pair candidates');
+assert(sakuyazaEraIncidentStanceSummary.totalStanceCount === 32, 'expected 8 x 4 = 32 S1 stance slots');
+assert(sakuyazaEraIncidentStanceSummary.incidentsWithAllEightStances === 4, 'all four S1 incidents need eight stance analyses');
+assert(sakuyazaEraIncidentStanceSummary.primaryIncidentPairCandidateCount === 4, 'S1 needs four primary pair candidates');
 assert(sakuyazaEraIncidentStanceSummary.permanentPairCount === 0, 'pair candidates may not create permanent pairs');
 assert(sakuyazaEraIncidentStanceSummary.allPresenceUnrequired, 'all stance presence must remain optional');
 assert(sakuyazaEraIncidentStanceSummary.allS1IncidentsHaveCounterOrMitigation, 'every S1 lane needs counter/mitigation possibility');
@@ -126,24 +126,26 @@ const currentMemberNames = new Set(sakumeiCandidateMembers.map((member) => membe
 assert(SAKUYAZA_MEMBER_IDS.length === 8 && new Set(SAKUYAZA_MEMBER_IDS).size === 8, 'Sakuyaza ID projection must be 8 unique names');
 for (const member of SAKUYAZA_MEMBER_IDS) assert(currentMemberNames.has(member), `unknown S1 member: ${member}`);
 
-const expectedS1Ids = new Set(['ERA-INC-NAGI-01', 'ERA-INC-YUI-01', 'ERA-INC-ASA-01']);
+const expectedS1Ids = new Set(['ERA-INC-60S-01', 'ERA-INC-NAGI-01', 'ERA-INC-YUI-01', 'ERA-INC-ASA-01']);
 const allMajorIds = new Set(ERA_MAJOR_INCIDENTS.map((incident) => incident.id));
 for (const incident of SAKUYAZA_ERA_INCIDENT_STANCES) {
   assert(allMajorIds.has(incident.incidentId), `unknown incident: ${incident.incidentId}`);
-  assert(expectedS1Ids.has(incident.incidentId), `S2 primary incident leaked into S1 Sakuyaza: ${incident.incidentId}`);
+  assert(expectedS1Ids.has(incident.incidentId), `non-S1 incident leaked into S1 Sakuyaza: ${incident.incidentId}`);
   assert(incident.memberStances.length === 8 && new Set(incident.memberStances.map((stance) => stance.member)).size === 8, `8-member stance coverage drift: ${incident.incidentId}`);
   assert(incident.memberStances.every((stance) => !stance.presenceRequired), `S1 stance unexpectedly requires physical presence: ${incident.incidentId}`);
   assert(incident.counterOrMitigationMembers.length >= 1, `counter/mitigation missing: ${incident.incidentId}`);
   assert(!incident.primaryPairCandidate.officialMissionFrozen && !incident.primaryPairCandidate.permanentPair, `pair boundary drift: ${incident.incidentId}`);
 }
-assert(!SAKUYAZA_ERA_INCIDENT_STANCES.some((entry) => entry.incidentId === 'ERA-INC-TOMORI-01' || entry.incidentId === 'ERA-INC-MICHIRU-01'), 'S2 Tomori/Michiru primaries cannot belong to S1 Sakuyaza matrix');
+assert(!SAKUYAZA_ERA_INCIDENT_STANCES.some((entry) => entry.incidentId === 'ERA-INC-TOMORI-01' || entry.incidentId === 'ERA-INC-MICHIRU-01'), 'retired five-incident IDs (Tomori/Michiru separate) must not return');
+assert(allMajorIds.size === 4 && [...expectedS1Ids].every((id) => allMajorIds.has(id)), 'S1 Sakuyaza must cover every one of the four incidents');
 
 const expectedPairs = new Map([
+  ['ERA-INC-60S-01', ['アサトジ', 'ミチグレ']],
   ['ERA-INC-NAGI-01', ['オリネ', 'ペタ']],
   ['ERA-INC-YUI-01', ['ハクマ', 'ペタ']],
   ['ERA-INC-ASA-01', ['ナシロ', 'ツグリ']],
 ]);
-assert(new Set(SAKUYAZA_INCIDENT_PAIR_CANDIDATES.map((pair) => pair.id)).size === 3, 'S1 pair IDs must be unique');
+assert(new Set(SAKUYAZA_INCIDENT_PAIR_CANDIDATES.map((pair) => pair.id)).size === 4, 'S1 pair IDs must be unique');
 for (const incident of SAKUYAZA_ERA_INCIDENT_STANCES) {
   const pair = expectedPairs.get(incident.incidentId);
   assert(pair && incident.primaryPairCandidate.members[0] === pair[0] && incident.primaryPairCandidate.members[1] === pair[1], `S1 pair drift: ${incident.incidentId}`);

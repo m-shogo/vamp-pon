@@ -60,10 +60,10 @@ assert(!ERA_MAJOR_INCIDENT_RULES.exactFamilyTraumaAutoCreatedByIncident, 'incide
 assert(!ERA_MAJOR_INCIDENT_RULES.dreamErasesRealityHistory, 'Dream must not erase Reality history');
 assert(!ERA_MAJOR_INCIDENT_RULES.runtimeAutoPromotionAllowed, 'Era incidents may not auto-promote runtime');
 
-assert(eraMajorIncidentSummary.incidentCount === 5, `expected five Core5 incident lanes, got ${eraMajorIncidentSummary.incidentCount}`);
-assert(eraMajorIncidentSummary.uniqueIncidentIdCount === 5, 'Era incident IDs must be unique');
-assert(eraMajorIncidentSummary.uniqueCore5Count === 5, 'all five Core5 must own one distinct incident lane');
-assert(eraMajorIncidentSummary.uniqueEraCount === 5, 'all five incident lanes must use distinct Eras');
+assert(eraMajorIncidentSummary.incidentCount === 4, `expected four Era incidents (Human 2026-12-14), got ${eraMajorIncidentSummary.incidentCount}`);
+assert(eraMajorIncidentSummary.uniqueIncidentIdCount === 4, 'Era incident IDs must be unique');
+assert(eraMajorIncidentSummary.uniqueCore5Count === 5, 'all five Core5 must belong to an incident (Tomori and Michiru share the 1960s incident)');
+assert(eraMajorIncidentSummary.uniqueEraCount === 4, 'the four incidents must use four distinct Eras');
 assert(eraMajorIncidentSummary.allHaveFivePlusLenses, 'each Era incident needs 5+ generation/social lenses');
 assert(eraMajorIncidentSummary.allHaveThirdOption, 'each Era incident needs a Third Option');
 assert(eraMajorIncidentSummary.allEraSpecific, 'each Era incident must fail transfer test');
@@ -73,7 +73,8 @@ assert(!eraMajorIncidentSummary.runtimeAutoPromotionAllowed, 'summary may not au
 
 const expected = new Map(CORE5_ERA_ASSIGNMENTS.map((entry) => [entry.characterId, entry.realityEra]));
 for (const incident of ERA_MAJOR_INCIDENTS) {
-  assert(expected.get(incident.core5Id) === incident.era, `Era mismatch for ${incident.core5Id}: ${incident.era}`);
+  const leadIds = 'core5Ids' in incident ? incident.core5Ids : [incident.core5Id];
+  for (const leadId of leadIds) assert(expected.get(leadId) === incident.era, `Era mismatch for ${leadId}: ${incident.era}`);
   assert(incident.status.includes('CANDIDATE'), `${incident.id} must remain Candidate-level`);
   assert(!incident.exactYearFrozen, `${incident.id} exact year unexpectedly frozen`);
   assert(!incident.exactPlaceFrozen, `${incident.id} exact place unexpectedly frozen`);
@@ -87,37 +88,39 @@ for (const incident of ERA_MAJOR_INCIDENTS) {
   assert(incident.sakuyazaRelation.includes('OPEN'), `${incident.id} prematurely fixes Sakuyaza role`);
 }
 
-const tomori = ERA_MAJOR_INCIDENTS.find((entry) => entry.core5Id === 'tomori');
-const michiru = ERA_MAJOR_INCIDENTS.find((entry) => entry.core5Id === 'michiru');
+const sixties = ERA_MAJOR_INCIDENTS.find((entry) => entry.id === 'ERA-INC-60S-01');
 const nagi = ERA_MAJOR_INCIDENTS.find((entry) => entry.core5Id === 'nagi');
 const yui = ERA_MAJOR_INCIDENTS.find((entry) => entry.core5Id === 'yui');
 const asa = ERA_MAJOR_INCIDENTS.find((entry) => entry.core5Id === 'asa');
-assert(tomori?.failureMode === 'NOT_RECORDED_BECOMES_NOT_ELIGIBLE', 'Tomori incident domain drift');
-assert(michiru?.failureMode === 'OFF_PRIORITY_ROUTE_BECOMES_INVISIBLE_COST', 'Michiru incident domain drift');
+assert(sixties?.failureMode === 'OWN_POST_STOPPED_BUT_NEIGHBOR_LINE_NOT_NOTIFIED', '1960s incident domain drift');
+assert(sixties?.workingPublicName === '隣の線路', '1960s incident working name must be 隣の線路');
+assert(sixties?.core5Ids.join(',') === 'tomori,michiru', 'Tomori and Michiru must share the 1960s incident');
 assert(nagi?.failureMode === 'WARNING_COPIES_TRAVEL_FASTER_THAN_CORRECTIONS', 'Nagi incident domain drift');
 assert(yui?.failureMode === 'UNVERIFIED_TRUE_SOS_DISAPPEARS_FROM_TRUSTED_ATTENTION_SURFACE', 'Yui incident domain drift');
 assert(asa?.failureMode === 'ONLY_ONE_ACTIVE_CONTINUITY_IS_ALLOWED_TO_HAVE_FULL_PERSON_STATUS', 'Asa incident domain drift');
-assert(new Set(ERA_MAJOR_INCIDENTS.map((entry) => entry.failureMode)).size === 5, 'all five incidents need distinct failure mechanisms');
-assert(new Set(ERA_MAJOR_INCIDENTS.map((entry) => entry.usefulSystem)).size === 5, 'all five incidents need distinct useful systems');
+assert(new Set(ERA_MAJOR_INCIDENTS.map((entry) => entry.failureMode)).size === 4, 'all four incidents need distinct failure mechanisms');
+assert(new Set(ERA_MAJOR_INCIDENTS.map((entry) => entry.usefulSystem)).size === 4, 'all four incidents need distinct useful systems');
 
 assert(nagi?.forbiddenShortcuts.includes('GENERATIVE_AI_OR_DEEPFAKE_PRIMARY'), 'Nagi must not steal present-day gen-AI/deepfake theme');
 assert(yui?.forbiddenShortcuts.includes('REAL_DISASTER_RENAME_COPY'), 'Yui incident must guard against real-disaster rename-copy');
 assert(asa?.forbiddenShortcuts.includes('COPY_GHOST_IN_THE_SHELL_TERMS_OR_PLOT'), 'Asa incident must guard franchise copying');
-assert(tomori?.forbiddenShortcuts.includes('AUTO_WAR_TRAUMA_FOR_TOMORI'), 'Tomori may not auto-acquire war trauma');
-assert(michiru?.forbiddenShortcuts.includes('STOP_ALL_INDUSTRY_AS_RESOLUTION'), 'Michiru resolution may not be stop-all-development');
+assert(sixties?.forbiddenShortcuts.includes('AUTO_WAR_TRAUMA_FOR_TOMORI'), 'Tomori may not auto-acquire war trauma');
+assert(sixties?.forbiddenShortcuts.includes('REAL_RAIL_ACCIDENT_RENAME_COPY'), '1960s incident must guard against real rail-accident rename-copy');
+assert(sixties?.forbiddenShortcuts.includes('MULTI_TRAIN_COLLISION_REENACTMENT'), '1960s incident must not reenact a real multi-train collision');
 
 assert(SERIES_SEASON_RULES.seasonEqualsEra === false, 'Season must remain distinct from Era');
 assert(SERIES_SEASON_RULES.core5RecurringAcrossSeasons, 'Core5 must recur across Seasons');
 assert(!SERIES_SEASON_RULES.characterGrowthResetsBetweenSeasons, 'growth may not reset between Seasons');
 assert(!SERIES_SEASON_RULES.everySeasonMustFullySolveMacroProblem, 'every Season may not fully solve macro problem');
 assert(ERA_MAJOR_INCIDENT_SEASON_WEAVE.season1.theme === 'RECOGNITION_RECORD_BELONGING', 'S1 incident weave theme drift');
-assert(ERA_MAJOR_INCIDENT_SEASON_WEAVE.season1.primaryIncidentIds.length === 3, 'S1 should have three primary incident lanes');
-assert(ERA_MAJOR_INCIDENT_SEASON_WEAVE.season1.evidenceSeedIncidentIds.length === 2, 'S1 should seed two later Era incidents');
+assert(ERA_MAJOR_INCIDENT_SEASON_WEAVE.season1.primaryIncidentIds.length === 4, 'S1 should have four incidents (Human 2026-12-14)');
+assert(ERA_MAJOR_INCIDENT_SEASON_WEAVE.season1.primaryIncidentIds.join(',') === 'ERA-INC-60S-01,ERA-INC-NAGI-01,ERA-INC-YUI-01,ERA-INC-ASA-01', 'S1 play order must follow Era year order (60s, 90s, present, 2160s)');
 assert(!ERA_MAJOR_INCIDENT_SEASON_WEAVE.season1.exactBloodRevealAllowed, 'S1 exact blood reveal remains forbidden');
 assert(ERA_MAJOR_INCIDENT_SEASON_WEAVE.season1.endingDirection === 'UNEASY_PARTIAL_VICTORY', 'S1 ending direction drift');
-assert(ERA_MAJOR_INCIDENT_SEASON_WEAVE.season2.primaryIncidentIds.length === 3, 'S2 should have three primary incident lanes');
+assert(ERA_MAJOR_INCIDENT_SEASON_WEAVE.season2.primaryIncidentIds.length === 0 && !ERA_MAJOR_INCIDENT_SEASON_WEAVE.season2.newIncidentsRegisteredYet, 'S2 new incidents are not registered yet; S1 incidents are carryover only');
+assert(ERA_MAJOR_INCIDENT_SEASON_WEAVE.season2.carryoverIncidentIds.length === 4, 'S2 should carry over the four S1 incidents');
 assert(!ERA_MAJOR_INCIDENT_SEASON_WEAVE.season2.macroProblemFullySolvedRequired, 'S2 must not be forced to solve series problem unless final');
-assert(!ERA_MAJOR_INCIDENT_SEASON_WEAVE.optionalSeason3.repeatAllFiveIncidents, 'S3 may not simply repeat five incident arcs');
+assert(!ERA_MAJOR_INCIDENT_SEASON_WEAVE.optionalSeason3.repeatAllFourIncidents, 'S3 may not simply repeat four incident arcs');
 
 assert(CROSS_ERA_REVEAL_BUDGET.season1ExactBloodRevealMaximum === 0, 'S1 lineage budget and incident weave disagree');
 const nagiYui = CROSS_ERA_BLOODLINE_CANDIDATES.find((entry) => entry.id === 'candidate_parent_nagi_yui');
@@ -136,15 +139,14 @@ assert(historicalLedger.includes('Historical Incident Ledger v3'), 'historical i
 assert(historicalLedger.includes('docs/era-major-incident-family-lens-atlas-v1.md'), 'historical ledger must route Core5 major incidents to current Atlas');
 assert(historicalLedger.includes('docs/research/era-major-incident-social-sourcebook-v1.md'), 'historical ledger must route historical plausibility to current Research Source');
 for (const currentEraId of [
-  'POSTWAR_RECOVERY_SCARCITY_JAPAN',
-  'LATE_HIGH_GROWTH_POLLUTION_ENERGY_TRANSITION_JAPAN',
+  'HIGH_GROWTH_1960S_FACTORY_RAIL_TOWN_JAPAN',
   'POST_BUBBLE_EARLY_MOBILE_INTERNET_JAPAN',
   'PRESENT_DAY_JAPAN',
   'FAR_FUTURE_HUMAN_ANDROID_ROBOT_AVATAR_SOCIETY',
 ]) {
   assert(historicalLedger.includes(currentEraId), `historical ledger missing Current Era ID: ${currentEraId}`);
 }
-for (const incidentName of ['空欄世帯事件', '一本線計画事件', '安心共有名簿事件', '消えたSOS事件', '一人分しか通らない']) {
+for (const incidentName of ['隣の線路', '安心共有名簿事件', '消えたSOS事件', '一人分しか通らない']) {
   assert(historicalLedger.includes(incidentName), `historical ledger missing Current incident overlay: ${incidentName}`);
 }
 for (const supportingIncidentId of [
@@ -169,10 +171,10 @@ assert(historicalLedger.includes('Tomori ↔ Yui lantern chainはnon-blood objec
 assert(historicalLedger.includes('Current Yui `消えたSOS事件`のexact emergencyへ自動統合しない'), 'supporting civic incident must not auto-merge into Yui major incident');
 
 assert(master.includes('実在の大事件は背景研究に使う') && master.includes('Era大事件は架空'), 'highest master must separate real research from fictional incidents');
-assert(master.includes('Core5 distinct era count = 5 / 5'), 'highest master must retain Core5 five distinct Eras');
+assert(master.includes('時代は**60年代・90年代・現代・2160年代の4つ**') && master.includes('S1の大事件は5つでなく4つ'), 'highest master must record the four Eras and four S1 incidents (0.2, Human 2026-12-14)');
 assert(research.includes('実在事件の名前・被害者・犠牲者構造・企業・地域をコピーしてゲーム事件へ置換しない'), 'research source must retain real-history guard');
 assert(research.includes('平成13年版情報通信白書') && research.includes('Digital Identity Wallet'), 'research source must cover early Internet and future identity anchors');
-assert(atlas.includes('空欄世帯事件') && atlas.includes('一本線計画事件') && atlas.includes('安心共有名簿事件') && atlas.includes('消えたSOS事件') && atlas.includes('一人分しか通らない'), 'human atlas must contain all five working incident names');
+assert(atlas.includes('空欄世帯事件') && atlas.includes('一本線計画事件') && atlas.includes('安心共有名簿事件') && atlas.includes('消えたSOS事件') && atlas.includes('一人分しか通らない'), 'human atlas must keep the original five working incident names as legacy text (superseded by four-era design)');
 assert(atlas.includes('Child Lens') && atlas.includes('Parent-age Adult Lens'), 'human atlas must include family/generation lenses');
 assert(atlas.includes('unverified != false') || atlas.includes('UNVERIFIED'), 'human atlas must preserve Yui verification distinction');
 assert(generationLens.includes('Eraを一人で代表させない'), 'generation lens source must reject one-person Era representation');

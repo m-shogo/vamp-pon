@@ -23,7 +23,8 @@ for (const path of [
 ]) assert(fs.existsSync(path), `missing Era household source: ${path}`);
 
 assert(ERA_HOUSEHOLD_ORDINARY_LIFE_RULES.status === 'AUTHOR_RESERVOIR_NON_CANON', 'Era household layer must remain reservoir');
-assert(ERA_HOUSEHOLD_ORDINARY_LIFE_RULES.eraCountRequired === 5, 'Era household target must remain 5 Eras');
+assert(ERA_HOUSEHOLD_ORDINARY_LIFE_RULES.characterEntryCountRequired === 5, 'Era household target must remain 5 Core5 entries');
+assert(ERA_HOUSEHOLD_ORDINARY_LIFE_RULES.eraCountRequired === 4, 'Era household target must be 4 Eras (Human 2026-12-14)');
 assert(ERA_HOUSEHOLD_ORDINARY_LIFE_RULES.lensCountPerEraRequired === 6, 'Era household lens target must remain 6 per Era');
 assert(ERA_HOUSEHOLD_ORDINARY_LIFE_RULES.sceneSeedsPerLensRequired === 4, 'Era household seeds per lens must remain 4');
 assert(ERA_HOUSEHOLD_ORDINARY_LIFE_RULES.totalSceneSeedCountRequired === 120, 'Era household seed target must remain 120');
@@ -45,7 +46,7 @@ assert(!ERA_HOUSEHOLD_ORDINARY_LIFE_RULES.realTragedyRenameCopyAllowed, 'real tr
 assert(!ERA_HOUSEHOLD_ORDINARY_LIFE_RULES.physicalSunriseReturnsToReality, 'physical sunrise may not become Reality return');
 assert(!ERA_HOUSEHOLD_ORDINARY_LIFE_RULES.runtimeAutoPromotionAllowed, 'Era household reservoir may not auto-promote runtime');
 
-assert(CORE5_ERA_CANON.allFiveDistinctRealityErasRequired, 'Core5 must retain five distinct Reality Eras');
+assert(CORE5_ERA_CANON.allFourDistinctRealityErasRequired && CORE5_ERA_CANON.tomoriAndMichiruShareOneEra, 'Core5 must retain four distinct Reality Eras (Tomori and Michiru share the 1960s)');
 assert(!CORE5_ERA_CANON.exactYearsFrozen, 'Core5 exact years must remain Open');
 assert(!CORE5_ERA_CANON.newerEraMeansSuperiorPerson, 'newer Era may not imply superior person');
 assert(!CORE5_ERA_CANON.realHistoricalIncidentMayBeRenamedAndCopied, 'real historical incident rename-copy must remain forbidden');
@@ -56,9 +57,10 @@ function core5EraAssignmentsAreHumanWhereRequired(): boolean {
   return Boolean(asa && asa.species === 'HUMAN' && asa.realityEra === 'FAR_FUTURE_HUMAN_ANDROID_ROBOT_AVATAR_SOCIETY');
 }
 
-assert(eraHouseholdOrdinaryLifeSummary.eraCount === 5, 'Era household index must cover 5 Eras');
+assert(eraHouseholdOrdinaryLifeSummary.characterEntryCount === 5, 'Era household index must cover 5 Core5 entries');
+assert(eraHouseholdOrdinaryLifeSummary.eraCount === 4, 'Era household index must cover 4 Eras');
 assert(eraHouseholdOrdinaryLifeSummary.uniqueCharacterCount === 5, 'Era household Core5 IDs must be unique');
-assert(eraHouseholdOrdinaryLifeSummary.uniqueEraCount === 5, 'Era household Era codes must be unique');
+assert(eraHouseholdOrdinaryLifeSummary.uniqueEraCount === 4, 'Era household Era codes must be four (Tomori and Michiru share one)');
 assert(eraHouseholdOrdinaryLifeSummary.lensCountPerEra === 6, 'Era household lens vocabulary drift');
 assert(eraHouseholdOrdinaryLifeSummary.totalLensEntries === 30, 'Era household lens entry total must be 30');
 assert(eraHouseholdOrdinaryLifeSummary.totalSceneSeeds === 120, `Era household scene seed count drift: ${eraHouseholdOrdinaryLifeSummary.totalSceneSeeds}`);

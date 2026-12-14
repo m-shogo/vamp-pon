@@ -28,6 +28,21 @@ export const SAKUYAZA_MEMBER_IDS = sakumeiCandidateMembers.map((entry) => entry.
 
 export const SAKUYAZA_S1_INCIDENT_STANCES = [
   {
+    incidentId: 'ERA-INC-60S-01',
+    memberStances: [
+      { member: 'ナシロ', resonance: 'SECONDARY_RESONANCE', direction: 'KEEP_EACH_POST_RESPONSIBILITY_CLEAR_WITHOUT_ASKING_WHO_TELLS_THE_NEIGHBOR', presenceRequired: false },
+      { member: 'アサトジ', resonance: 'PRIMARY_RESONANCE', direction: 'CLOSE_OWN_LINE_FAST_AND_TREAT_THE_NEIGHBOR_LINE_AS_SOMEONE_ELSES_PROBLEM', presenceRequired: false },
+      { member: 'ミチグレ', resonance: 'PRIMARY_RESONANCE', direction: 'REMOVE_THE_RISKY_ROUTE_WITHOUT_ASKING_WHICH_OTHER_PEOPLE_USE_IT', presenceRequired: false },
+      { member: 'オリネ', resonance: 'LOW_PRIORITY', direction: 'HIDE_DANGER_FROM_PANIC_AND_ACCIDENTALLY_HIDE_THE_NOTICE', presenceRequired: false },
+      { member: 'ハクマ', resonance: 'SECONDARY_RESONANCE', direction: 'BLANK_THE_UNCLEAR_SIGNAL_AND_THE_PERSON_WHO_SAW_IT', presenceRequired: false },
+      { member: 'ツグリ', resonance: 'SECONDARY_RESONANCE', direction: 'REPAIR_THE_SEPARATE_RULES_INTO_ONE_TIDY_RULE_WITHOUT_ASKING_THE_POSTS', presenceRequired: false },
+      { member: 'ユラネ', resonance: 'COUNTER_RESONANCE', direction: 'CALM_THE_CROWD_BUT_RISK_DELAYING_THE_NOTICE_TO_THE_NEXT_POST', presenceRequired: false },
+      { member: 'ペタ', resonance: 'SECONDARY_RESONANCE', direction: 'LABEL_EACH_POST_DONE_AND_STOP_ASKING_ABOUT_THE_NEXT', presenceRequired: false },
+    ] as const,
+    primaryPairCandidate: { members: ['アサトジ', 'ミチグレ'] as const, id: 'PAIR-60S-CLOSE-AND-REMOVE-LINE', officialMissionFrozen: false, permanentPair: false },
+    counterOrMitigationMembers: ['ユラネ', 'ナシロ'] as const,
+  },
+  {
     incidentId: 'ERA-INC-NAGI-01',
     memberStances: [
       { member: 'ナシロ', resonance: 'PRIMARY_RESONANCE', direction: 'STRICT_IDENTITY_CAN_PROTECT_THEN_OPPOSE_STALE_WRONG_NAME', presenceRequired: false },

@@ -1,21 +1,23 @@
 # Story Temporal Map Read Model v1
 
-Status: **CURRENT AUTHORING TEMPORAL MAP / 5 REALITY ERA LANES + DREAM OVERLAY / EXACT YEARS OPEN**
+Status: **CURRENT AUTHORING TEMPORAL MAP / 4 REALITY ERAS (5 CORE5 LEADS) + DREAM OVERLAY / EXACT YEARS OPEN**
+
+> 2026-12-14（Human決定）：時代は60年代・90年代・現代・2160年代の4つ。トモリとミチルは同じ60年代。上流は `00-current-story-world-master.md` 0.2。以下の「5つのlane」は、Core5の5人のleadを指す（時代は4つ）。
 
 ## Purpose
 
 ヨルノシルベの複数時代構造を、作者用プロフィールBookでひと目で追えるようにするread-model。
 
-これは西暦を埋めるための確定年表ではない。現在のAuthorityが持つ **5つのReality Era lane** と、そこを横断して人物が交差する **Dream World overlay** を表示可能な形へ投影する。
+これは西暦を埋めるための確定年表ではない。現在のAuthorityが持つ **4つのReality Era（Core5の5人のlead lane）** と、そこを横断して人物が交差する **Dream World overlay** を表示可能な形へ投影する。
 
 ## Reality chronology
 
-The five Core5 reality lanes are ordered in chronological direction:
+The five Core5 lead lanes (four reality eras; Tomori and Michiru share the 1960s) are ordered in chronological direction:
 
-1. トモリ — 戦後復興・物資不足期
-   - rough historical band: `POST_1945_TO_EARLY_1950S_LIKE`
-2. ミチル — 高度成長末期〜公害・石油危機の転換期
-   - rough historical band: `LATE_1960S_TO_1970S_LIKE`
+1. トモリ — 60年代・工場街と鉄道の下町
+   - rough historical band: `1960S_LIKE`
+2. ミチル — 60年代・工場街と鉄道の下町（トモリと同じ時代）
+   - rough historical band: `1960S_LIKE`
 3. ナギ — バブル崩壊後〜携帯Internet初期
    - rough historical band: `LATE_1990S_TO_EARLY_2000S_LIKE`
 4. ユイ — 現代日本
@@ -31,8 +33,7 @@ The rough historical bands are authoring/display reference bands, not exact date
 
 Recommended display:
 
-- `戦後復興・物資不足期 — おおよそ1945年以後〜1950年代初頭相当`
-- `高度成長末期〜公害・石油危機の転換期 — 1960年代末〜1970年代相当`
+- `60年代・工場街と鉄道の下町 — 1960年代相当（トモリ・ミチル共通）`
 - `バブル崩壊後〜携帯Internet初期 — 1990年代末〜2000年代初頭相当`
 - `現代日本 — 2020年代現在相当`
 - `遠未来 — exact year Open`
@@ -54,7 +55,7 @@ Each lane keeps its current fictional incident direction and `forbiddenAutoCanon
 
 **Dream World is not a sixth physical era.**
 
-ヨルノシルベ overlays the five reality lanes so people from different eras can coexist inside a shared dream-like space.
+ヨルノシルベ overlays the four reality eras (five Core5 lead lanes) so people from different eras can coexist inside a shared dream-like space.
 
 Important boundaries:
 
@@ -89,7 +90,7 @@ Recommended authoring visualization:
 - horizontal reality lanes in chronological direction
 - each lane card shows lead, rough band, status and fictional incident direction
 - exact year area explicitly says `Open`
-- Dream overlay spans all five lanes
+- Dream overlay spans all four eras (five Core5 lead lanes)
 - sky/constellation overlay may sit above the timeline
 - source/provenance should be inspectable
 

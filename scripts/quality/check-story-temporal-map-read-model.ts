@@ -9,9 +9,10 @@ import {
 
 function assert(condition: unknown, message: string): asserts condition { if (!condition) throw new Error(message); }
 
-assert(STORY_TEMPORAL_MAP_RULES.status === 'AUTHORING_READ_MODEL_FIVE_REALITY_ERA_LANES_PLUS_DREAM_OVERLAY', 'temporal map status drift');
+assert(STORY_TEMPORAL_MAP_RULES.status === 'AUTHORING_READ_MODEL_FOUR_REALITY_ERAS_FIVE_CORE5_LEAD_LANES_PLUS_DREAM_OVERLAY', 'temporal map status drift');
 assert(STORY_TEMPORAL_MAP_RULES.authorFacingOnly, 'temporal map must remain author-facing');
-assert(STORY_TEMPORAL_MAP_RULES.laneCountRequired === 5, 'temporal map lane target drift');
+assert(STORY_TEMPORAL_MAP_RULES.laneCountRequired === 5, 'temporal map lead lane target drift');
+assert(STORY_TEMPORAL_MAP_RULES.realityEraCountRequired === 4, 'temporal map reality era target drift (four eras, Human 2026-12-14)');
 assert(STORY_TEMPORAL_MAP_RULES.laneOrderIsChronologicalDirection, 'temporal lane order must remain chronological direction');
 assert(!STORY_TEMPORAL_MAP_RULES.exactYearsFrozen, 'exact years must remain Open');
 assert(!STORY_TEMPORAL_MAP_RULES.roughHistoricalBandsAreExactAuthority, 'rough historical bands may not become exact date authority');
@@ -28,22 +29,22 @@ assert(!STORY_TEMPORAL_MAP_RULES.finalConstellationChangeCauseFrozenHere, 'final
 assert(!STORY_TEMPORAL_MAP_RULES.runtimeAutoPromotionAllowed, 'temporal map may not auto-promote runtime');
 
 const expectedLaneIds = [
-  'POSTWAR_RECOVERY_SCARCITY_JAPAN',
-  'LATE_HIGH_GROWTH_POLLUTION_ENERGY_TRANSITION_JAPAN',
+  'HIGH_GROWTH_1960S_FACTORY_RAIL_TOWN_JAPAN',
+  'HIGH_GROWTH_1960S_FACTORY_RAIL_TOWN_JAPAN',
   'POST_BUBBLE_EARLY_MOBILE_INTERNET_JAPAN',
   'PRESENT_DAY_JAPAN',
   'FAR_FUTURE_HUMAN_ANDROID_ROBOT_AVATAR_SOCIETY',
 ] as const;
 const expectedCharacterIds = ['tomori','michiru','nagi','yui','asa'] as const;
 
-assert(storyTemporalMapSummary.laneCount === 5, 'temporal map lane count drift');
-assert(storyTemporalMapSummary.uniqueLaneCount === 5, 'temporal map lanes must be unique');
+assert(storyTemporalMapSummary.laneCount === 5, 'temporal map lead lane count drift');
+assert(storyTemporalMapSummary.uniqueLaneCount === 4, 'temporal map must have four unique reality eras (Tomori and Michiru share the 1960s)');
 assert(storyTemporalMapSummary.uniqueLeadCount === 5, 'temporal map Core5 leads must be unique');
 assert(storyTemporalMapSummary.exactYearFrozenCount === 0, 'temporal map exact year unexpectedly frozen');
 assert(storyTemporalMapSummary.presentLaneCount === 1, 'temporal map present lane count drift');
 assert(storyTemporalMapSummary.futureLaneCount === 1, 'temporal map future lane count drift');
 assert(storyTemporalMapSummary.humanLeadCount === 5, 'all Core5 temporal leads must remain Human');
-assert(storyTemporalMapSummary.core5SourceUniqueEraCount === 5, 'Core5 source unique era count drift');
+assert(storyTemporalMapSummary.core5SourceUniqueEraCount === 4, 'Core5 source unique era count drift');
 assert(!storyTemporalMapSummary.core5ExactYearsFrozen, 'Core5 exact years must remain Open');
 assert(!storyTemporalMapSummary.dreamIsChronologicalEra, 'dream may not become sixth chronological era');
 assert(!storyTemporalMapSummary.constellationSameAcrossErasRequired, 'same constellation set may not be required across eras');
@@ -80,7 +81,7 @@ assert(!STORY_TEMPORAL_MAP_SKY_OVERLAY.realAstronomyIsDreamAbsoluteConstraint, '
 
 const doc = fs.readFileSync('docs/story-temporal-map-read-model-v1.md', 'utf8');
 for (const token of [
-  'CURRENT AUTHORING TEMPORAL MAP / 5 REALITY ERA LANES + DREAM OVERLAY / EXACT YEARS OPEN',
+  'CURRENT AUTHORING TEMPORAL MAP / 4 REALITY ERAS (5 CORE5 LEADS) + DREAM OVERLAY / EXACT YEARS OPEN',
   'The rough historical bands are authoring/display reference bands, not exact date authority.',
   'Dream World is not a sixth physical era.',
   'their own reality era',
@@ -89,4 +90,4 @@ for (const token of [
   '「年表」は年号を埋めるためではなく、同じ星空の下で何が違い、夢の中で何が交差するかを見せる地図にする。',
 ]) assert(doc.includes(token), `temporal map doc guard missing: ${token}`);
 
-console.log(JSON.stringify({lanes:5,uniqueEras:5,exactYearsFrozen:0,dreamIsSixthEra:false,returnsToOwnRealityEra:true,constellationsMayDifferAcrossEras:true,runtimeAutoPromotionAllowed:false}, null, 2));
+console.log(JSON.stringify({leadLanes:5,uniqueEras:4,exactYearsFrozen:0,dreamIsSixthEra:false,returnsToOwnRealityEra:true,constellationsMayDifferAcrossEras:true,runtimeAutoPromotionAllowed:false}, null, 2));

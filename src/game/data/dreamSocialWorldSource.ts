@@ -15,7 +15,7 @@ export const CORE5_DISTINCT_ERA_CHARACTER_IDS = [
 export const DREAM_SOCIAL_WORLD_RULES = {
   authority: 'DERIVED_FROM_CURRENT_STORY_WORLD_MASTER',
   core5DistinctRealityEraRequired: true,
-  core5DistinctEraCount: 5,
+  core5DistinctEraCount: 4,
   core5EraAssignments: CORE5_ERA_ASSIGNMENTS,
   core5EraAssignmentLockedAtLaneLevel: true,
   core5ExactYearsLocked: false,

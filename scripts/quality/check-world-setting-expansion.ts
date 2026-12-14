@@ -101,8 +101,8 @@ assert(source.reality.fictionalMajorIncidentsRequired, 'Era major incidents must
 
 // Core5 Era bands.
 const expectedAssignments = new Map([
-  ['tomori', 'POSTWAR_RECOVERY_SCARCITY_JAPAN'],
-  ['michiru', 'LATE_HIGH_GROWTH_POLLUTION_ENERGY_TRANSITION_JAPAN'],
+  ['tomori', 'HIGH_GROWTH_1960S_FACTORY_RAIL_TOWN_JAPAN'],
+  ['michiru', 'HIGH_GROWTH_1960S_FACTORY_RAIL_TOWN_JAPAN'],
   ['nagi', 'POST_BUBBLE_EARLY_MOBILE_INTERNET_JAPAN'],
   ['yui', 'PRESENT_DAY_JAPAN'],
   ['asa', 'FAR_FUTURE_HUMAN_ANDROID_ROBOT_AVATAR_SOCIETY'],
@@ -113,7 +113,7 @@ assert(!source.era.laneCountFrozen, 'Era lane count must remain extensible');
 assert(!source.era.exactYearsFrozen, 'exact years must remain Open');
 assert(source.era.exactDecadesAreExamplesNotAuthority, 'exact decade examples must not become authority');
 assert(source.era.explicitTimeTagsWeakInDream, 'Dream time tags must remain weak');
-assert(source.era.core5DistinctRealityEraRequired && source.era.core5DistinctEraCount === 5, 'Core5 must remain 5/5 distinct Era bands');
+assert(source.era.core5DistinctRealityEraRequired && source.era.core5DistinctEraCount === 4, 'Core5 must be 4 distinct Era bands (Tomori and Michiru share the 1960s, Human 2026-12-14)');
 assert(source.era.core5EraBandsCurrent, 'Core5 Era bands must remain Current');
 assert(!source.era.core5ExactYearsFrozen, 'Core5 exact years must remain Open');
 assert(source.era.yuiOverallViewpoint, 'Yui must remain overall viewpoint');
@@ -130,7 +130,7 @@ assert(CORE5_ERA_CANON.fictionalIncidentsMustBeEraSpecific, 'fictional incidents
 assert(CORE5_ERA_CANON.fictionalIncidentsMustIncludeOrdinaryLifeContext, 'fictional incidents must include ordinary-life context');
 
 assert(core5EraCanonSummary.characterCount === 5 && core5EraCanonSummary.uniqueCharacterCount === 5, 'Core5 Era source must contain five unique characters');
-assert(core5EraCanonSummary.uniqueEraCount === 5, 'Core5 Era assignments must be 5/5 unique');
+assert(core5EraCanonSummary.uniqueEraCount === 4, 'Core5 Era assignments must be 4 unique Eras (5 characters)');
 assert(core5EraCanonSummary.uniquePrimaryPressureCount === 5, 'Core5 primary Era pressures must be distinct');
 assert(core5EraCanonSummary.futureHumanCount === 1, 'Far Future Core5 must contain one Human Asa');
 assert(core5EraCanonSummary.allExactYearsOpen, 'all Core5 exact years must remain Open');
@@ -144,7 +144,7 @@ for (const entry of CORE5_ERA_ASSIGNMENTS) {
 assert(CORE5_DISTINCT_ERA_CHARACTER_IDS.length === 5 && new Set(CORE5_DISTINCT_ERA_CHARACTER_IDS).size === 5, 'Dream social source must retain five unique Core5 IDs');
 assert(DREAM_SOCIAL_WORLD_RULES.core5EraAssignmentLockedAtLaneLevel, 'Dream social source must preserve Current Core5 Era bands');
 assert(!DREAM_SOCIAL_WORLD_RULES.core5ExactYearsLocked, 'Dream social source may not freeze exact Core5 years');
-assert(DREAM_SOCIAL_WORLD_SUMMARY.assignedCore5EraCount === 5 && DREAM_SOCIAL_WORLD_SUMMARY.uniqueAssignedCore5EraCount === 5, 'Dream social source must preserve five unique assigned Eras');
+assert(DREAM_SOCIAL_WORLD_SUMMARY.assignedCore5EraCount === 5 && DREAM_SOCIAL_WORLD_SUMMARY.uniqueAssignedCore5EraCount === 4, 'Dream social source must preserve four unique assigned Eras');
 
 const humanEraLabels = [
   ['トモリ', '戦後復興・物資不足期'],
@@ -174,7 +174,7 @@ assert(lorebookEra.schemaVersion >= 2, 'Lorebook Core5 Era schema must be v2+');
 assert(!lorebookEra.exactYearsFrozen && lorebookEra.exactDecadesAreExamplesNotAuthority, 'Lorebook must keep exact years Open and decade examples non-authoritative');
 assert(lorebookEra.assignments.length === 5, 'Lorebook must contain five Core5 Era assignments');
 assert(new Set(lorebookEra.assignments.map((entry) => entry.id)).size === 5, 'Lorebook Core5 IDs must be unique');
-assert(new Set(lorebookEra.assignments.map((entry) => entry.era)).size === 5, 'Lorebook Core5 Eras must be unique');
+assert(new Set(lorebookEra.assignments.map((entry) => entry.era)).size === 4, 'Lorebook Core5 Eras must be four (Tomori and Michiru share one)');
 for (const entry of lorebookEra.assignments) {
   assert(expectedAssignments.get(entry.id) === entry.era, `Lorebook Era mismatch: ${entry.id}`);
   assert(entry.species === 'HUMAN', `Lorebook species drift: ${entry.id}`);
@@ -290,12 +290,12 @@ assert(!source.ending.permanentDeathPrimaryTearDevice, 'permanent death must not
 assert(STORY_WORLD_MASTER_OPEN_FIELDS.includes('final season count: 2 or 3'), 'final Season count must remain Open');
 assert(STORY_WORLD_MASTER_SUPERSEDED.includes('initial 1940/1980/2000 decade examples are exact Canon'), 'decade-example lock must remain superseded');
 assert(STORY_WORLD_MASTER_SUPERSEDED.includes('every Season must end with a complete Happy End'), 'per-Season complete Happy End must remain superseded');
-assert(storyWorldMasterSummary.core5AssignedEraCount === 5 && storyWorldMasterSummary.core5UniqueAssignedEraCount === 5, 'Story master summary must report five unique Core5 Era bands');
+assert(storyWorldMasterSummary.core5AssignedEraCount === 5 && storyWorldMasterSummary.core5UniqueAssignedEraCount === 4, 'Story master summary must report five Core5 assignments over four unique Era bands');
 assert(storyWorldMasterSummary.generationLensCount >= 6, 'Story master summary must retain broad generation lenses');
 assert(storyWorldMasterSummary.allowedFinalSeasonCountOptions === 2, 'Story master must retain 2/3 final Season options');
 assert(storyWorldMasterSummary.unresolvedHardContradictionCount === 0, 'Story / World master must report zero hard contradictions');
 assert(!storyWorldMasterSummary.runtimeAutoPromotionAllowed, 'Story / World master may not auto-promote runtime');
 
 console.log(
-  `story/world master OK: ${worldSettingExpansionSummary.total} areas / Core5 5 Era bands / Era×Generation×Household / 36 S1-S2 assignments / S1 uneasy partial victory / final Happy End in S2 or optional S3 / 朔夜座 ${sakuyazaCurrentSummary.memberCount} / Stage ${stageWorldLoreSummary.integrationStageCount}`,
+  `story/world master OK: ${worldSettingExpansionSummary.total} areas / Core5 4 Era bands / Era×Generation×Household / 36 S1-S2 assignments / S1 uneasy partial victory / final Happy End in S2 or optional S3 / 朔夜座 ${sakuyazaCurrentSummary.memberCount} / Stage ${stageWorldLoreSummary.integrationStageCount}`,
 );

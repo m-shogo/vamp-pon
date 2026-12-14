@@ -3,9 +3,10 @@ import { STORY_WORLD_MASTER_SOURCE } from './storyWorldMasterSource.ts';
 
 export const STORY_TEMPORAL_MAP_RULES = {
   authority: 'docs/story-temporal-map-read-model-v1.md',
-  status: 'AUTHORING_READ_MODEL_FIVE_REALITY_ERA_LANES_PLUS_DREAM_OVERLAY',
+  status: 'AUTHORING_READ_MODEL_FOUR_REALITY_ERAS_FIVE_CORE5_LEAD_LANES_PLUS_DREAM_OVERLAY',
   authorFacingOnly: true,
   laneCountRequired: 5,
+  realityEraCountRequired: 4,
   laneOrderIsChronologicalDirection: true,
   exactYearsFrozen: false,
   roughHistoricalBandsAreExactAuthority: false,
