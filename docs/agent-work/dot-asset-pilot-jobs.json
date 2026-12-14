@@ -5859,6 +5859,25 @@
       "activation": "human-approved-single-candidate",
       "progress": {
         "state": "revise",
+        "candidateV01": {
+          "version": "v01",
+          "storage": {
+            "status": "verified",
+            "provider": "git",
+            "candidateKey": "yorunoshirube-char-kuroori-game-idle-right-v01.png",
+            "path": "docs/agent-work/originals/yorunoshirube-char-kuroori-game-idle-right-v01.png",
+            "sizeBytes": 706099,
+            "sha256": "a8288f3fc5bc1f6503eeb92b88075a53186d600bdaabe203e61c292ac104b829"
+          },
+          "processing": {
+            "status": "stored-original",
+            "sizePx": [
+              1254,
+              1254
+            ],
+            "pngSha256": "a8288f3fc5bc1f6503eeb92b88075a53186d600bdaabe203e61c292ac104b829"
+          }
+        },
         "approvedRun": {
           "version": "v01",
           "count": 1,
