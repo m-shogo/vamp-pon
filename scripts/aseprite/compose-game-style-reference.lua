@@ -12,14 +12,16 @@ local function crop(path,x,y,w,h,scale,rs)
   local c=Image(t,Rectangle(x,y,w,h)); c:resize{width=math.floor(w*scale),height=math.floor(h*scale),method=rs}; s:close(); return c end
 local p=app.params
 img:drawImage(crop(p.yui,tonumber(p.x),tonumber(p.y),180,180,3.5,"nearest"),Point(0,135))
+-- Both body views share one height (at most 850) that leaves room for the held item.
+local function rect(r) local x,y,w,h=(r or ""):match("(%d+),(%d+),(%d+),(%d+)"); if x then return {tonumber(x),tonumber(y),tonumber(w),tonumber(h)} end end
+local a,b,c=rect(p.a),rect(p.b),rect(p.c)
+local itemScale=c and math.min(0.65,130/c[3]) or 0
+local room=W-590-20-20-(c and math.floor(c[3]*itemScale)+10 or 0)
+local height=math.min(850,math.floor(room/(a[3]/a[4]+b[3]/b[4])))
 local X=590
-for _,r in ipairs{p.a,p.b,p.c or ""} do
-  local x,y,w,h=r:match("(%d+),(%d+),(%d+),(%d+)")
-  if x then
-    local scale=r==p.c and 0.65 or 850/tonumber(h)
-    local c=crop(p.sheet,tonumber(x),tonumber(y),tonumber(w),tonumber(h),scale,"bilinear")
-    img:drawImage(c,Point(X,H-25-c.height)); X=X+c.width+20
-  end
+for _,r in ipairs{a,b,c} do
+  local part=crop(p.sheet,r[1],r[2],r[3],r[4],r==c and itemScale or height/r[4],"bilinear")
+  img:drawImage(part,Point(X,H-25-part.height)); X=X+part.width+20
 end
 o.cels[1].image=img
 o:saveCopyAs(p.out)
