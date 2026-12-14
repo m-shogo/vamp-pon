@@ -9,6 +9,10 @@ Scope: design understanding only. This document does not automatically change Un
 
 ---
 
+> **優先順位の更新（USER-DECIDED 2026-12-14）**：作品のいちばんの目的は、戦闘の面白さではなく、**キャラクターのかわいさと関係性**（`00-current-story-world-master.md` 0.1章）。この文書の「最初に面白いのは戦闘とbuild」「Storyより先に成立させる」は、遊びの作りの説明として残すが、作品の優先順位ではない。戦闘は、キャラと関係を見せる手段として作る。
+
+---
+
 # 1. 一文で言うと
 
 ## CURRENT / USER DIRECTION
